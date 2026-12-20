@@ -1,0 +1,24 @@
+<button
+  #menuButton
+  type="button"
+  class="btn btn-outline-secondary d-lg-none"
+  [attr.aria-expanded]="sidebarOpen()"
+  [attr.aria-controls]="sidebarId()"
+  (click)="menuToggle.emit()"
+>
+  منو
+</button>
+
+<a class="app-header__brand" routerLink="/" dir="ltr" lang="en">
+  <span class="app-header__mark" aria-hidden="true">F</span>
+  <span>FinLARES</span>
+</a>
+
+<button
+  type="button"
+  class="btn btn-outline-secondary ms-auto"
+  [attr.aria-pressed]="colorMode.mode() === 'dark'"
+  (click)="colorMode.toggle()"
+>
+  {{ colorMode.mode() === 'dark' ? 'حالت روشن' : 'حالت تاریک' }}
+</button>

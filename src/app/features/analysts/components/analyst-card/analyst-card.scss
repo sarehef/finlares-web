@@ -1,0 +1,14 @@
+@use "abstracts" as ds;
+
+.fl-analyst-card {
+  transition: border-color ds.duration("fast") ds.easing("standard");
+}
+
+.fl-analyst-card--selected {
+  border-color: ds.color-token("primary");
+  box-shadow: ds.shadow("sm");
+}
+
+.fl-analyst-metrics {
+  margin-inline: 0;
+}

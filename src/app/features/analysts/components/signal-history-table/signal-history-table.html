@@ -1,0 +1,90 @@
+@if (signals().length === 0) {
+  <app-empty-state
+    [headingLevel]="3"
+    title="رکوردی با فیلتر انتخاب‌شده یافت نشد"
+    description="برای مشاهده تاریخچه کامل و بدون گزینش سیگنال‌ها، فیلتر تحلیلگر یا وضعیت را بازنشانی کنید."
+  >
+    <button
+      emptyStateActions
+      type="button"
+      class="btn btn-outline-primary btn-sm"
+      (click)="resetFilters.emit()"
+    >
+      نمایش همه رکوردها
+    </button>
+  </app-empty-state>
+} @else {
+  <div class="table-responsive border rounded">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">شناسه</th>
+          <th scope="col">زمان ثبت</th>
+          @if (showAnalystColumn()) {
+            <th scope="col">تحلیلگر مجازی</th>
+          }
+          <th scope="col">نماد / شاخص</th>
+          <th scope="col">سناریوی تحلیلی</th>
+          <th scope="col">وضعیت</th>
+          <th scope="col">خلاصه ارزیابی و سابقه تغییر</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (signal of signals(); track signal.id) {
+          <tr [attr.data-signal-status]="signal.status">
+            <td class="text-nowrap">
+              <code class="ds-numeric" lang="en" dir="ltr">{{ signal.id }}</code>
+            </td>
+            <td class="text-nowrap ds-type-body-sm ds-numeric">
+              {{ signal.timestampLabel }}
+            </td>
+            @if (showAnalystColumn()) {
+              <td class="ds-type-body-sm text-nowrap">
+                {{ signal.analystName }}
+              </td>
+            }
+            <td class="text-nowrap">
+              <div class="d-flex flex-column">
+                @if (signal.isLatinSymbol) {
+                  <span class="fw-semibold" lang="en" dir="ltr">{{ signal.symbol }}</span>
+                } @else {
+                  <span class="fw-semibold">{{ signal.symbol }}</span>
+                }
+                <span class="ds-type-caption text-body-secondary">{{ signal.symbolName }}</span>
+              </div>
+            </td>
+            <td class="ds-type-body-sm text-nowrap">
+              {{ signal.biasLabel }}
+            </td>
+            <td class="text-nowrap">
+              <span class="badge" [class]="statusBadgeClass(signal.status)">
+                {{ signal.statusLabel }}
+              </span>
+            </td>
+            <td class="ds-type-body-sm">
+              <div class="d-flex flex-column gap-1">
+                <span>{{ signal.referenceLevel }}</span>
+                <span class="text-body-secondary">{{ signal.outcomeSummary }}</span>
+                @if (signal.status === 'modified' && (signal.originalNote || signal.modificationNote)) {
+                  <div class="mt-1 p-2 border rounded bg-body-tertiary ds-type-caption">
+                    @if (signal.originalNote) {
+                      <div><strong>ثبت اولیه:</strong> {{ signal.originalNote }}</div>
+                    }
+                    @if (signal.modificationNote) {
+                      <div><strong>یادداشت اصلاح:</strong> {{ signal.modificationNote }}</div>
+                    }
+                    @if (signal.modifiedAtLabel) {
+                      <div class="text-body-secondary ds-numeric">
+                        زمان اصلاح: {{ signal.modifiedAtLabel }}
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

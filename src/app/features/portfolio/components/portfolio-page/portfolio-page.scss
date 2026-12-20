@@ -1,0 +1,51 @@
+@use "abstracts" as ds;
+
+.fl-allocation-bar {
+  display: flex;
+  inline-size: 100%;
+  block-size: ds.space(6);
+  border-radius: ds.radius("control");
+  overflow: hidden;
+  border: ds.border-width("thin") solid ds.color-token("border-subtle");
+  gap: ds.border-width("thin");
+  background-color: ds.color-token("surface-sunken");
+}
+
+.fl-allocation-bar__segment {
+  min-inline-size: ds.space(1);
+}
+
+.fl-legend-swatch {
+  display: inline-block;
+  inline-size: ds.space(3);
+  block-size: ds.space(3);
+  border-radius: ds.radius("xs");
+}
+
+.fl-segment--fixed-income {
+  background-color: ds.color-token("primary");
+}
+
+.fl-segment--gold {
+  background-color: ds.color-token("warning");
+}
+
+.fl-segment--equities {
+  background-color: ds.color-token("secondary");
+}
+
+.fl-segment--cash {
+  background-color: ds.color-token("info");
+}
+
+.fl-segment--digital-assets {
+  background-color: ds.color-token("danger");
+}
+
+.fl-verifier-card {
+  border-block-start: ds.border-width("thick") solid ds.color-token("secondary");
+}
+
+.fl-check-item {
+  background-color: ds.color-token("surface-subtle");
+}

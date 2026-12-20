@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>FinLARES — پلتفرم هوش مالی و مدیریت سبد سرمایه‌گذاری</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="پلتفرم پشتیبانی تصمیم‌گیری سرمایه‌گذاری و مدیریت سبد مبتنی بر هوش مصنوعی FinLARES"
+    />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('color-mode');
+          const mode =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-bs-theme', mode);
+        } catch {
+          document.documentElement.setAttribute('data-bs-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

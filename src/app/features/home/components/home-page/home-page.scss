@@ -1,0 +1,51 @@
+@use "abstracts" as ds;
+
+.fl-hero {
+  background-color: ds.color-token("surface-subtle");
+  border: ds.border-width("thin") solid ds.color-token("border-subtle");
+  border-radius: ds.radius("lg");
+  padding: ds.space(6);
+
+  @include ds.media-up("md") {
+    padding: ds.space(10);
+  }
+}
+
+.fl-hero__telegram {
+  cursor: default;
+}
+
+.fl-icon-directional {
+  :dir(rtl) & {
+    transform: scaleX(-1);
+  }
+}
+
+.fl-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: ds.space(8);
+  block-size: ds.space(8);
+  border-radius: ds.radius("control");
+  background-color: ds.color-token("primary-subtle");
+  color: ds.color-token("primary-text");
+  font-weight: ds.font-weight("bold");
+  font-size: ds.font-size("sm");
+}
+
+.fl-check-dot {
+  inline-size: ds.space(2);
+  block-size: ds.space(2);
+  border-radius: ds.radius("circle");
+  background-color: ds.color-token("secondary");
+}
+
+.fl-channel-card--active {
+  border-block-start: ds.border-width("thick") solid ds.color-token("success");
+}
+
+.fl-channel-card--upcoming {
+  border-block-start: ds.border-width("thick") solid ds.color-token("border-strong");
+  background-color: ds.color-token("surface-subtle");
+}

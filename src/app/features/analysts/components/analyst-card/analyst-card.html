@@ -1,0 +1,55 @@
+<article class="card h-100 fl-analyst-card" [class.fl-analyst-card--selected]="selected()">
+  <div class="card-body d-flex flex-column gap-3">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <span class="badge text-bg-secondary">تولید شده توسط هوش مصنوعی</span>
+      <span class="badge text-bg-light border ds-type-caption" lang="en" dir="ltr">
+        {{ analyst().strategyCode }}
+      </span>
+    </div>
+
+    <div class="d-flex flex-column gap-1">
+      <h3 class="ds-type-h5 card-title mb-0">{{ analyst().name }}</h3>
+      <p class="ds-type-caption text-body-secondary mb-0">{{ analyst().strategyTitle }}</p>
+    </div>
+
+    <p class="ds-type-body-sm text-body-secondary mb-0">{{ analyst().description }}</p>
+
+    <dl class="row row-cols-3 g-2 mb-0 pt-2 border-top fl-analyst-metrics">
+      <div class="col">
+        <dt class="ds-type-caption text-body-secondary fw-normal">نرخ موفقیت</dt>
+        <dd class="ds-type-body fw-semibold ds-numeric mb-0">
+          {{ analyst().metrics.winRatePercent | faNumber }}٪
+        </dd>
+      </div>
+      <div class="col">
+        <dt class="ds-type-caption text-body-secondary fw-normal">کل سیگنال‌ها</dt>
+        <dd class="ds-type-body fw-semibold ds-numeric mb-0">
+          {{ analyst().metrics.totalSignals | faNumber }}
+        </dd>
+      </div>
+      <div class="col">
+        <dt class="ds-type-caption text-body-secondary fw-normal">حداکثر افت</dt>
+        <dd class="ds-type-body fw-semibold ds-numeric mb-0">
+          {{ analyst().metrics.maxDrawdownPercent | faNumber }}٪
+        </dd>
+      </div>
+    </dl>
+
+    <p class="ds-type-caption text-body-secondary mb-0">
+      {{ analyst().metrics.riskAdjustedNote }}
+    </p>
+
+    <div class="mt-auto pt-2">
+      <button
+        type="button"
+        class="btn btn-sm w-100"
+        [class.btn-primary]="selected()"
+        [class.btn-outline-primary]="!selected()"
+        [attr.aria-pressed]="selected()"
+        (click)="selectAnalyst.emit(analyst().id)"
+      >
+        {{ selected() ? 'در حال نمایش تاریخچه این تحلیلگر' : 'مشاهده تاریخچه کامل سیگنال‌ها' }}
+      </button>
+    </div>
+  </div>
+</article>

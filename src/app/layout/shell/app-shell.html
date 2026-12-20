@@ -1,0 +1,32 @@
+<div class="ds-shell" [attr.data-sidebar]="sidebarOpen() ? 'open' : null">
+  <a class="ds-skip-link" href="#main">پرش به محتوای اصلی</a>
+
+  <header class="ds-shell__header">
+    <app-header
+      [sidebarOpen]="sidebarOpen()"
+      [sidebarId]="sidebarId"
+      (menuToggle)="toggleSidebar()"
+    />
+  </header>
+
+  <aside #sidebar class="ds-shell__sidebar" [id]="sidebarId" aria-label="منوی کناری">
+    <app-main-nav [items]="navItems" />
+  </aside>
+
+  @if (sidebarOpen()) {
+    <button
+      type="button"
+      class="ds-shell__backdrop"
+      aria-label="بستن منو"
+      (click)="closeSidebar()"
+    ></button>
+  }
+
+  <main #main class="ds-shell__main" id="main" tabindex="-1">
+    <router-outlet />
+  </main>
+
+  <footer class="ds-shell__footer">
+    <app-footer />
+  </footer>
+</div>

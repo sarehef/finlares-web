@@ -1,0 +1,25 @@
+@use "abstracts" as ds;
+
+.fl-question-card--invalid {
+  border-color: ds.color-token("danger");
+}
+
+.fl-option {
+  cursor: pointer;
+  transition:
+    border-color ds.duration("fast") ds.easing("standard"),
+    background-color ds.duration("fast") ds.easing("standard");
+}
+
+.fl-option--selected {
+  border-color: ds.color-token("primary");
+  background-color: ds.color-token("primary-subtle");
+}
+
+.fl-result-card {
+  border-block-start: ds.border-width("thick") solid ds.color-token("primary");
+}
+
+.fl-constraint-box {
+  background-color: ds.color-token("surface-subtle");
+}

@@ -1,0 +1,244 @@
+<div class="d-flex flex-column gap-6">
+  <!-- Header -->
+  <header class="d-flex flex-column gap-3 ds-measure">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <h1 class="ds-type-h1 mb-0">راهکارهای سازمانی (<span lang="en" dir="ltr">B2B</span>)</h1>
+      <span class="badge text-bg-secondary">به‌زودی / در حال توسعه (فاز ۳ و ۴)</span>
+    </div>
+    <p class="ds-type-body text-body-secondary mb-0">
+      خدمات سازمانی <span lang="en" dir="ltr">FinLARES</span> با هدف اتصال زیرساخت‌های مالی به
+      موتور هوش مالی مبتنی بر شواهد و راستی‌آزمایی استدلال در حال توسعه است.
+    </p>
+  </header>
+
+  <!-- Main Offerings Grid -->
+  <section class="d-flex flex-column gap-4" aria-labelledby="b2b-solutions-title">
+    <h2 id="b2b-solutions-title" class="ds-type-h2 mb-0">کانال‌های ارائه خدمات سازمانی</h2>
+
+    <div class="row row-cols-1 row-cols-lg-2 g-4">
+      @for (solution of solutions; track solution.id) {
+        <div class="col">
+          <article class="card h-100 fl-solution-card">
+            <div class="card-body d-flex flex-column gap-3">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <span class="badge text-bg-secondary">{{ solution.phaseLabel }}</span>
+                @if (solution.technicalLabel) {
+                  <span class="badge text-bg-light border ds-type-caption" lang="en" dir="ltr">
+                    {{ solution.technicalLabel }}
+                  </span>
+                }
+              </div>
+
+              <h3 class="ds-type-h4 card-title mb-0">{{ solution.title }}</h3>
+              <p class="ds-type-body-sm text-body-secondary mb-0">{{ solution.description }}</p>
+
+              <ul class="list-unstyled d-flex flex-column gap-2 mb-0 pt-2 border-top ds-type-body-sm">
+                @for (item of solution.capabilities; track item) {
+                  <li class="d-flex align-items-start gap-2">
+                    <span class="fl-bullet mt-2 flex-shrink-0" aria-hidden="true"></span>
+                    <span>{{ item }}</span>
+                  </li>
+                }
+              </ul>
+
+              <p class="ds-type-caption text-body-secondary mb-0 mt-auto pt-2 border-top">
+                {{ solution.pricingNote }}
+              </p>
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Target Audience Highlights -->
+  <section class="d-flex flex-column gap-3" aria-labelledby="b2b-audience-title">
+    <h2 id="b2b-audience-title" class="ds-type-h3 mb-0">مخاطبان سازمانی</h2>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      @for (point of audiencePoints; track point.id) {
+        <div class="col">
+          <article class="card h-100 fl-audience-card">
+            <div class="card-body d-flex flex-column gap-2">
+              <h3 class="ds-type-h5 mb-0">{{ point.title }}</h3>
+              <p class="ds-type-body-sm text-body-secondary mb-0">{{ point.description }}</p>
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Accessible Contact / Demo Request Form (Mock Submission) -->
+  <section class="card" aria-labelledby="b2b-inquiry-title">
+    <div class="card-body d-flex flex-column gap-4">
+      <div class="d-flex flex-column gap-1">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <h2 id="b2b-inquiry-title" class="ds-type-h3 mb-0">درخواست جلسه معرفی و همکاری</h2>
+          <span class="badge text-bg-light border">ثبت آزمایشی</span>
+        </div>
+        <p class="ds-type-body-sm text-body-secondary mb-0">
+          در نسخه آزمایشی (<span lang="en" dir="ltr">MVP</span>) این فرم بدون ارسال درخواست شبکه،
+          صرفاً اعتبارسنجی و پیام تایید آزمایشی را نمایش می‌دهد.
+        </p>
+      </div>
+
+      @if (submittedDraft(); as submitted) {
+        <div class="alert alert-success d-flex flex-column gap-2 mb-0" role="status">
+          <h3 class="ds-type-h5 mb-0">درخواست شما به‌صورت آزمایشی ثبت شد</h3>
+          <p class="ds-type-body-sm mb-0">
+            سپاس از تماس شما، <strong>{{ submitted.contactName }}</strong> از سازمان
+            <strong>{{ submitted.organizationName }}</strong>.
+          </p>
+          <ul class="list-unstyled ds-type-caption mb-0 d-flex flex-column gap-1">
+            <li>کانال انتخاب‌شده: {{ channelLabel(submitted.channel) }}</li>
+            <li>
+              راه تماس:
+              <span dir="ltr" lang="en">{{ submitted.contactInfo }}</span>
+            </li>
+            <li>توجه: در این نسخه آزمایشی هیچ درخواستی به سرور ارسال نشده است.</li>
+          </ul>
+          <div class="pt-2">
+            <button type="button" class="btn btn-outline-success btn-sm" (click)="resetForm()">
+              ثبت درخواست جدید
+            </button>
+          </div>
+        </div>
+      } @else {
+        @if (hasErrors()) {
+          <div class="alert alert-danger mb-0" role="alert">
+            لطفاً خطاهای مشخص‌شده در فرم را برطرف کنید و دوباره تلاش کنید.
+          </div>
+        }
+
+        <form class="d-flex flex-column gap-4" novalidate (submit)="onSubmit($event)">
+          <div class="row row-cols-1 row-cols-md-2 g-3">
+            <div class="col">
+              <label for="b2b-org" class="form-label ds-type-label">
+                نام سازمان <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="b2b-org"
+                type="text"
+                class="form-control"
+                [class.is-invalid]="errors().organizationName"
+                [value]="draft().organizationName"
+                [attr.aria-invalid]="errors().organizationName ? 'true' : null"
+                [attr.aria-describedby]="errors().organizationName ? 'b2b-org-error' : null"
+                (input)="updateField('organizationName', $event)"
+                required
+              />
+              @if (errors().organizationName; as error) {
+                <div id="b2b-org-error" class="invalid-feedback d-block" role="alert">
+                  {{ error }}
+                </div>
+              }
+            </div>
+
+            <div class="col">
+              <label for="b2b-name" class="form-label ds-type-label">
+                نام و نام خانوادگی <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="b2b-name"
+                type="text"
+                class="form-control"
+                [class.is-invalid]="errors().contactName"
+                [value]="draft().contactName"
+                [attr.aria-invalid]="errors().contactName ? 'true' : null"
+                [attr.aria-describedby]="errors().contactName ? 'b2b-name-error' : null"
+                (input)="updateField('contactName', $event)"
+                required
+              />
+              @if (errors().contactName; as error) {
+                <div id="b2b-name-error" class="invalid-feedback d-block" role="alert">
+                  {{ error }}
+                </div>
+              }
+            </div>
+
+            <div class="col">
+              <label for="b2b-contact" class="form-label ds-type-label">
+                ایمیل یا شماره تماس سازمانی <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="b2b-contact"
+                type="text"
+                dir="ltr"
+                class="form-control"
+                placeholder="name@company.ir"
+                [class.is-invalid]="errors().contactInfo"
+                [value]="draft().contactInfo"
+                [attr.aria-invalid]="errors().contactInfo ? 'true' : null"
+                [attr.aria-describedby]="errors().contactInfo ? 'b2b-contact-error' : null"
+                (input)="updateField('contactInfo', $event)"
+                required
+              />
+              @if (errors().contactInfo; as error) {
+                <div id="b2b-contact-error" class="invalid-feedback d-block" role="alert">
+                  {{ error }}
+                </div>
+              }
+            </div>
+
+            <div class="col">
+              <label for="b2b-channel" class="form-label ds-type-label">
+                کانال مورد نظر
+              </label>
+              <select
+                id="b2b-channel"
+                class="form-select"
+                [value]="draft().channel"
+                (change)="updateField('channel', $event)"
+              >
+                <option value="api">API هوش مالی</option>
+                <option value="custom">راهکار اختصاصی سازمانی</option>
+                <option value="both">هر دو مورد</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="b2b-message" class="form-label ds-type-label">
+              توضیح نیاز و کاربرد مورد نظر <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="b2b-message"
+              rows="4"
+              class="form-control"
+              [class.is-invalid]="errors().message"
+              [value]="draft().message"
+              [attr.aria-invalid]="errors().message ? 'true' : null"
+              [attr.aria-describedby]="errors().message ? 'b2b-message-error' : null"
+              (input)="updateField('message', $event)"
+              required
+            ></textarea>
+            @if (errors().message; as error) {
+              <div id="b2b-message-error" class="invalid-feedback d-block" role="alert">
+                {{ error }}
+              </div>
+            }
+          </div>
+
+          <div class="d-flex flex-wrap gap-3">
+            <button type="submit" class="btn btn-primary">
+              ثبت آزمایشی درخواست
+            </button>
+            <button type="button" class="btn btn-outline-secondary" (click)="resetForm()">
+              پاک کردن فرم
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  </section>
+
+  <!-- Regulatory Disclaimer Banner -->
+  <section aria-label="سلب مسئولیت قانونی">
+    <app-disclaimer-banner
+      badge="اطلاعیه قانونی"
+      tone="info"
+      message="ارائه رابط‌های برنامه‌نویسی سازمانی (API) و یکپارچه‌سازی‌های مشاوره‌ای FinLARES منوط به توافق‌نامه‌های قراردادی و اخذ مجوزهای قانونی و رگولاتوری مرتبط است."
+    />
+  </section>
+</div>

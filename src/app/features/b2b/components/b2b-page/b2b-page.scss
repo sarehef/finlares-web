@@ -1,0 +1,16 @@
+@use "abstracts" as ds;
+
+.fl-solution-card {
+  border-block-start: ds.border-width("thick") solid ds.color-token("primary");
+}
+
+.fl-audience-card {
+  background-color: ds.color-token("surface-subtle");
+}
+
+.fl-bullet {
+  inline-size: ds.space(2);
+  block-size: ds.space(2);
+  border-radius: ds.radius("circle");
+  background-color: ds.color-token("secondary");
+}

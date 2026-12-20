@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=./Finlares-Dashboard/schemas/project-config.schema.json
+# =============================================================================
+# Project configuration — decision record for ONE project
+# -----------------------------------------------------------------------------
+# Validate:  npm --prefix ./Finlares-Dashboard run validate:config -- ./project.config.yaml
+# Schema:    ./Finlares-Dashboard/schemas/project-config.schema.json
+# Guide:     ./Finlares-Dashboard/docs/configuration/configuration.md
+# =============================================================================
+
+schema_version: 1
+
+blueprint:
+  version: "2.0.0"
+  source: "./Finlares-Dashboard"
+
+project:
+  name: finlares-web
+  display_name: FinLARES
+  description: AI-powered investment decision-support and portfolio management platform combining a public business website with an experimental web-application dashboard.
+  type: web-application
+  audience: Retail investors in Iran (stock market, online gold, crypto; mobile-first) and institutional/B2B financial firms (desktop-friendly).
+  locales: [fa]
+  default_locale: fa
+
+frontend:
+  framework: angular
+  framework_version: "22"
+  language: typescript
+  styling: scss
+  css_framework: bootstrap
+  css_framework_version: "5.3"
+  package_manager: npm
+  rendering: csr
+  test_runner: vitest
+
+design:
+  visual_direction: "trustworthy, analytical, modern fintech"
+  colors:
+    primary: "#1e3a5f"
+    secondary: "#0f766e"
+    neutral: "#6b7280"
+  typography:
+    font_family_base: '"Vazirmatn", Tahoma, system-ui, sans-serif'
+    fonts_by_locale:
+      fa: '"Vazirmatn", Tahoma, system-ui, sans-serif'
+    font_loading: self-hosted
+  shape: subtle
+  density: comfortable
+  themes:
+    default: light
+    enabled: [light, dark]
+    user_selectable: true
+    follow_system: true
+  direction: rtl
+
+architecture:
+  structure: feature-based
+  routing: true
+  lazy_loading: true
+  state_management: signals
+  api:
+    style: rest
+    base_url_source: runtime config (public/config.json)
+  authentication: none
+  selector_prefix: app
+  file_name_style: "2025"
+
+quality:
+  accessibility_target: WCAG 2.2 AA
+  responsive: true
+  supported_browsers: defaults
+  testing:
+    unit: true
+    e2e: false
+    accessibility_automation: false
+  performance_budget:
+    initial_warning_kb: 700
+    initial_error_kb: 1000
+    component_style_warning_kb: 4
+    component_style_error_kb: 8
+
+requirements:
+  features:
+    - id: home
+      name: Home & Intelligence Engine Overview
+      description: Public landing page presenting the FinLARES Financial Intelligence Engine, JEV Verifier & multi-agent deliberation overview, Signal Marketplace & B2B roadmap teaser, Telegram bot CTA, and general regulatory disclaimer.
+      priority: must
+    - id: analysts
+      name: Virtual Analysts
+      description: Directory and profiles of AI-powered Virtual Analysts showing the complete, immutable, timestamped signal history (successful, failed, modified, canceled) with performance metrics, AI-generated labels, and risk warnings.
+      priority: must
+    - id: risk-assessment
+      name: Risk Assessment Questionnaire
+      description: Interactive questionnaire mapping the user to Low, Medium, or High risk profiles and storing the selection client-side for the experimental portfolio preview.
+      priority: must
+    - id: portfolio
+      name: Experimental Portfolio Dashboard
+      description: B2C subscription dashboard preview displaying recommended portfolio allocation (assets & weights) tailored to the selected risk profile with explicit risk warnings.
+      priority: must
+    - id: b2b
+      name: B2B Financial Intelligence Solutions
+      description: Enterprise page covering the B2B Financial Intelligence API, Customized Financial Intelligence Solutions, and a mock lead-generation/contact form.
+      priority: must
+  integrations: []
+  constraints:
+    - "Release 1 uses mock/in-memory data adapters with typed DTO/Model boundaries (no live backend or auth)."
+    - "Must support GitHub Pages deployment via --base-href and runtime public/config.json."
+    - "Use Persian digits (Intl.NumberFormat('fa-IR')) for Persian UI text and wrap Latin/LTR runs with lang='en' dir='ltr'."
+    - "Include explicit AI-generated labels, risk warnings, and non-advisory disclaimers on /analysts, /risk-assessment, and /portfolio."
+    - "Do not promote direct crypto buy/sell on public pages."
+    - "Defer @ng-bootstrap/ng-bootstrap and charting libraries; use native HTML + Bootstrap CSS + design tokens for MVP."
+
+customizations:
+  deviations: []
+
+extensions:
+  website_type_note: "Hybrid business-website + experimental web-application dashboard."
+  hosting: "GitHub Pages (https://<username>.github.io/<repo>/)"
+  number_format_locale: "fa-IR"
+  rtlcss_mode: "combined (safeBothPrefix: true)"
+  brand_assets: "Typographic wordmark 'FinLARES' with minimal placeholder mark (no final SVG logo yet)."
+  approved_extra_dependencies:
+    - "bootstrap@~5.3.9"
+    - "@fontsource-variable/vazirmatn"

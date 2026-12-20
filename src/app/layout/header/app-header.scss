@@ -1,0 +1,31 @@
+@use "abstracts" as ds;
+
+:host {
+  display: flex;
+  flex: 1;
+  gap: ds.space(3);
+  align-items: center;
+}
+
+.app-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: ds.space(2);
+  color: ds.color-token("text-primary");
+  text-decoration: none;
+  @include ds.type-role("h6");
+}
+
+.app-header__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: ds.space(8);
+  block-size: ds.space(8);
+  border-radius: ds.radius("sm");
+  background-color: var(--ds-color-primary);
+  color: var(--ds-color-on-primary);
+  font-weight: ds.font-weight("bold");
+  font-size: ds.font-size("sm");
+  line-height: 1;
+}
