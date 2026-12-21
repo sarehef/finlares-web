@@ -13,12 +13,3 @@
   <span class="app-header__mark" aria-hidden="true">F</span>
   <span>FinLARES</span>
 </a>
-
-<button
-  type="button"
-  class="btn btn-outline-secondary ms-auto"
-  [attr.aria-pressed]="colorMode.mode() === 'dark'"
-  (click)="colorMode.toggle()"
->
-  {{ colorMode.mode() === 'dark' ? 'حالت روشن' : 'حالت تاریک' }}
-</button>

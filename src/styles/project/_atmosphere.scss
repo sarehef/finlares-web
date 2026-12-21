@@ -1,0 +1,337 @@
+// =============================================================================
+// FinLARES Refined Dark Glassmorphism Layer
+// -----------------------------------------------------------------------------
+// Strictly derives from active tokens in config/_project.scss:
+//   --ds-color-background (#040B14) | --ds-color-surface (#0B1722)
+//   --ds-color-surface-subtle (#07111C) | --ds-color-surface-raised (#10232F)
+//   --ds-color-border (#1D3542) | --ds-color-primary (#DDF6FA)
+//   --ds-color-secondary (#A9DCE5) | --fl-color-burgundy (#922F4D)
+//   --fl-color-gold (#C9A66B)
+// Recorded as DEV-002 in project.config.yaml.
+// =============================================================================
+
+@use "../abstracts" as ds;
+
+:root {
+  --fl-color-burgundy: #922F4D;
+  --fl-color-gold: #C9A66B;
+  --fl-glass-blur: blur(14px) saturate(140%);
+  --fl-glass-border: color-mix(in srgb, var(--ds-color-border) 86%, var(--ds-color-primary) 14%);
+  --fl-glass-edge: inset 0 1px 0 color-mix(in srgb, var(--ds-color-primary) 18%, transparent);
+  --fl-glass-shadow: 0 8px 32px color-mix(in srgb, var(--ds-color-shadow) 58%, transparent);
+}
+
+// -- Ambient Radial Background Depth (for glass blur refraction) -------------
+body {
+  background-color: var(--ds-color-background);
+  background-image:
+    radial-gradient(
+      64rem 38rem at 82% -4%,
+      color-mix(in srgb, var(--ds-color-primary) 11%, transparent),
+      transparent 64%
+    ),
+    radial-gradient(
+      54rem 34rem at 12% 16%,
+      color-mix(in srgb, var(--ds-color-secondary) 9%, transparent),
+      transparent 66%
+    ),
+    radial-gradient(
+      44rem 28rem at 88% 72%,
+      color-mix(in srgb, var(--fl-color-burgundy) 10%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      36rem 24rem at 28% 96%,
+      color-mix(in srgb, var(--fl-color-gold) 6%, transparent),
+      transparent 70%
+    );
+  background-attachment: fixed;
+}
+
+// -- Reusable Glassmorphic Surface Mixin & Utility ---------------------------
+@mixin frosted-surface($top-alpha: 72%, $bottom-alpha: 64%) {
+  background-color: var(--ds-color-surface);
+  border: ds.border-width("thin") solid var(--fl-glass-border);
+  border-block-start-color: color-mix(in srgb, var(--ds-color-primary) 24%, var(--ds-color-border));
+  box-shadow: var(--fl-glass-edge), var(--fl-glass-shadow);
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background-color: color-mix(in srgb, var(--ds-color-surface) $bottom-alpha, transparent);
+    background-image: linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--ds-color-surface-raised) $top-alpha, transparent) 0%,
+      color-mix(in srgb, var(--ds-color-surface) $bottom-alpha, transparent) 100%
+    );
+    -webkit-backdrop-filter: var(--fl-glass-blur);
+    backdrop-filter: var(--fl-glass-blur);
+  }
+}
+
+.ds-glass {
+  @include frosted-surface(72%, 64%);
+}
+
+// -- Sticky Frosted Glass Header, Sidebar & Footer ---------------------------
+.ds-shell__header {
+  @include frosted-surface(80%, 74%);
+  border: 0;
+  border-block-end: ds.border-width("thin") solid var(--fl-glass-border);
+  box-shadow:
+    inset 0 -1px 0 color-mix(in srgb, var(--ds-color-primary) 8%, transparent),
+    0 8px 32px color-mix(in srgb, var(--ds-color-shadow) 50%, transparent);
+}
+
+.ds-shell__sidebar {
+  @include frosted-surface(78%, 74%);
+  border: 0;
+  border-inline-end: ds.border-width("thin") solid
+    color-mix(in srgb, var(--ds-color-border) 86%, var(--ds-color-primary) 14%);
+
+  .nav-link {
+    border-radius: ds.radius("control");
+    border: ds.border-width("thin") solid transparent;
+    color: var(--ds-color-text-secondary);
+    transition:
+      color ds.duration("fast") ds.easing("standard"),
+      background-color ds.duration("fast") ds.easing("standard"),
+      border-color ds.duration("fast") ds.easing("standard"),
+      box-shadow ds.duration("fast") ds.easing("standard");
+
+    &:hover {
+      color: var(--ds-color-text-primary);
+      background-color: color-mix(in srgb, var(--ds-color-secondary) 10%, transparent);
+      border-color: color-mix(in srgb, var(--ds-color-primary) 20%, transparent);
+    }
+
+    &.active {
+      color: var(--ds-color-text-primary);
+      background-image: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--ds-color-primary) 18%, transparent) 0%,
+        color-mix(in srgb, var(--ds-color-secondary) 10%, transparent) 100%
+      );
+      border-color: color-mix(in srgb, var(--ds-color-primary) 34%, transparent);
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--ds-color-primary) 22%, transparent),
+        0 4px 18px color-mix(in srgb, var(--ds-color-shadow) 38%, transparent);
+    }
+  }
+}
+
+.ds-shell__footer {
+  border-block-start: ds.border-width("thin") solid
+    color-mix(in srgb, var(--ds-color-border) 86%, var(--ds-color-primary) 14%);
+  background-color: color-mix(in srgb, var(--ds-color-background) 58%, transparent);
+}
+
+// -- Header Brand Mark -------------------------------------------------------
+.app-header__mark {
+  background-image: linear-gradient(135deg,
+      var(--ds-color-primary) 0%,
+      var(--ds-color-secondary) 100%) !important;
+  color: var(--ds-color-on-primary) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ds-color-text-primary) 60%, transparent),
+    0 0 22px -4px color-mix(in srgb, var(--ds-color-secondary) 48%, transparent);
+}
+
+// -- Frosted Glass Cards, Modals & Interactive Lift --------------------------
+.card,
+.modal-content {
+  @include frosted-surface(72%, 64%);
+  transition:
+    border-color ds.duration("base") ds.easing("standard"),
+    background-color ds.duration("base") ds.easing("standard"),
+    box-shadow ds.duration("base") ds.easing("standard"),
+    transform ds.duration("base") ds.easing("standard");
+}
+
+article.card:hover,
+.ds-glass--interactive:hover,
+.fl-analyst-card:hover,
+.fl-solution-card:hover,
+.fl-audience-card:hover,
+.fl-channel-card--active:hover,
+.fl-channel-card--upcoming:hover {
+  border-color: color-mix(in srgb, var(--ds-color-primary) 34%, var(--ds-color-border));
+  border-block-start-color: color-mix(in srgb, var(--ds-color-primary) 48%, var(--ds-color-border));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ds-color-primary) 28%, transparent),
+    0 12px 38px color-mix(in srgb, var(--ds-color-shadow) 64%, transparent),
+    0 0 24px -10px color-mix(in srgb, var(--ds-color-primary) 26%, transparent);
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background-image: linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--ds-color-surface-raised) 80%, transparent) 0%,
+      color-mix(in srgb, var(--ds-color-surface) 72%, transparent) 100%
+    );
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(-2px);
+  }
+}
+
+// -- Interactive Buttons -----------------------------------------------------
+.btn-primary {
+  background-image: linear-gradient(180deg,
+      var(--ds-color-primary) 0%,
+      var(--ds-color-secondary) 100%);
+  border: ds.border-width("thin") solid
+    color-mix(in srgb, var(--ds-color-text-primary) 30%, transparent);
+  color: var(--ds-color-on-primary);
+  font-weight: ds.font-weight("semibold");
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ds-color-text-primary) 62%, transparent),
+    0 8px 24px -6px color-mix(in srgb, var(--ds-color-primary) 36%, transparent);
+  transition:
+    transform ds.duration("fast") ds.easing("standard"),
+    box-shadow ds.duration("fast") ds.easing("standard"),
+    filter ds.duration("fast") ds.easing("standard");
+
+  &:hover,
+  &:focus-visible {
+    color: var(--ds-color-on-primary);
+    filter: brightness(1.05);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--ds-color-text-primary) 72%, transparent),
+      0 10px 28px -4px color-mix(in srgb, var(--ds-color-primary) 46%, transparent);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.btn-outline-primary {
+  border-color: color-mix(in srgb, var(--ds-color-primary) 36%, var(--ds-color-border));
+  color: var(--ds-color-primary);
+  background-color: color-mix(in srgb, var(--ds-color-primary) 6%, transparent);
+  transition:
+    transform ds.duration("fast") ds.easing("standard"),
+    border-color ds.duration("fast") ds.easing("standard"),
+    background-color ds.duration("fast") ds.easing("standard"),
+    box-shadow ds.duration("fast") ds.easing("standard");
+
+  &:hover,
+  &:focus-visible {
+    border-color: color-mix(in srgb, var(--ds-color-primary) 72%, transparent);
+    background-color: color-mix(in srgb, var(--ds-color-primary) 14%, transparent);
+    color: var(--ds-color-text-primary);
+    box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--ds-color-primary) 32%, transparent);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateY(-1px);
+    }
+  }
+}
+
+.btn-outline-secondary {
+  border-color: color-mix(in srgb, var(--ds-color-secondary) 28%, var(--ds-color-border));
+  color: var(--ds-color-text-primary);
+  background-color: color-mix(in srgb, var(--ds-color-surface) 56%, transparent);
+  transition:
+    border-color ds.duration("fast") ds.easing("standard"),
+    background-color ds.duration("fast") ds.easing("standard");
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--ds-color-secondary);
+    background-color: color-mix(in srgb, var(--ds-color-secondary) 14%, transparent);
+    color: var(--ds-color-text-primary);
+  }
+}
+
+// -- Alerts, Badges, Tables & Inputs -----------------------------------------
+.alert.bg-body-tertiary {
+  @include frosted-surface(70%, 66%);
+  border-color: var(--fl-glass-border) !important;
+}
+
+.badge.bg-body-tertiary {
+  background-color: color-mix(in srgb, var(--ds-color-surface-raised) 76%, transparent) !important;
+  border-color: color-mix(in srgb, var(--ds-color-secondary) 26%, var(--ds-color-border)) !important;
+  color: var(--ds-color-primary) !important;
+}
+
+.badge.text-bg-primary {
+  background-image: linear-gradient(180deg,
+      var(--ds-color-primary) 0%,
+      var(--ds-color-secondary) 100%) !important;
+  color: var(--ds-color-on-primary) !important;
+  box-shadow: 0 0 14px -4px color-mix(in srgb, var(--ds-color-primary) 26%, transparent);
+}
+
+.badge.text-bg-secondary {
+  background-color: var(--ds-color-secondary) !important;
+  color: var(--ds-color-on-secondary) !important;
+}
+
+.fl-accent-pill {
+  background-color: color-mix(in srgb, var(--fl-color-gold) 14%, var(--ds-color-surface-raised));
+  border: ds.border-width("thin") solid color-mix(in srgb, var(--fl-color-gold) 38%, var(--ds-color-border));
+  color: var(--fl-color-gold);
+}
+
+.table-responsive {
+  @include frosted-surface(84%, 82%);
+  border-color: var(--fl-glass-border) !important;
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-hover-bg: color-mix(in srgb, var(--ds-color-secondary) 9%, transparent);
+  --bs-table-border-color: color-mix(in srgb, var(--ds-color-border) 82%, transparent);
+
+  thead th {
+    background-color: color-mix(in srgb, var(--ds-color-surface-raised) 88%, transparent);
+    color: var(--ds-color-primary);
+    font-weight: ds.font-weight("semibold");
+    border-block-end-color: color-mix(in srgb, var(--ds-color-primary) 22%, var(--ds-color-border));
+  }
+}
+
+.form-control,
+.form-select {
+  background-color: color-mix(in srgb, var(--ds-color-surface-sunken) 74%, transparent);
+  border-color: var(--fl-glass-border);
+  color: var(--ds-color-text-primary);
+
+  &:focus {
+    background-color: color-mix(in srgb, var(--ds-color-surface) 88%, transparent);
+    border-color: var(--ds-color-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-color-primary) 20%, transparent);
+    color: var(--ds-color-text-primary);
+  }
+}
+
+// -- Crisp Tabular KPI Typography --------------------------------------------
+.fl-kpi-value {
+  font-size: ds.font-size("2xl");
+  font-weight: ds.font-weight("bold");
+  line-height: ds.line-height("tight");
+  font-variant-numeric: tabular-nums lining-nums;
+  background-image: linear-gradient(
+    180deg,
+    var(--ds-color-text-primary) 16%,
+    var(--ds-color-secondary) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// -- Reduced Motion ----------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+
+  .card,
+  .ds-glass,
+  .btn-primary,
+  .btn-outline-primary,
+  .btn-outline-secondary,
+  .ds-shell__sidebar .nav-link {
+    transition: none;
+    transform: none !important;
+  }
+}

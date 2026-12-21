@@ -4,7 +4,7 @@
     <div class="d-flex flex-wrap align-items-center gap-2">
       <h1 class="ds-type-h1 mb-0">پرسشنامه ریسک‌سنجی</h1>
       <span class="badge text-bg-secondary">تولید شده توسط هوش مصنوعی</span>
-      <span class="badge text-bg-light border">آزمایشی</span>
+      <span class="badge bg-body-tertiary text-body border">آزمایشی</span>
     </div>
     <p class="ds-type-body text-body-secondary mb-0">
       این ارزیابی کوتاه، ترجیحات زمانی، نقدشوندگی و تحمل نوسان شما را به یک
@@ -14,173 +14,142 @@
   </header>
 
   @if (activeResult(); as result) {
-    <!-- Result Panel -->
-    <section
-      class="card fl-result-card"
-      [attr.data-risk-profile]="result.id"
-      aria-labelledby="risk-result-title"
-    >
-      <div class="card-body d-flex flex-column gap-4">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <span class="badge" [class]="badgeClassFor(result.badgeTone)">
-              {{ result.shortLabel }}
-            </span>
-            <span class="badge text-bg-light border">پروفایل ذخیره‌شده در مرورگر</span>
+  <!-- Result Panel -->
+  <section class="card ds-glass fl-result-card" [attr.data-risk-profile]="result.id"
+    aria-labelledby="risk-result-title">
+    <div class="card-body d-flex flex-column gap-4">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="badge" [class]="badgeClassFor(result.badgeTone)">
+            {{ result.shortLabel }}
+          </span>
+          <span class="badge bg-body-tertiary text-body border">پروفایل ذخیره‌شده در مرورگر</span>
+        </div>
+        @if (savedProfile(); as saved) {
+        @if (saved.score > 0) {
+        <div class="fl-kpi-value ds-numeric">
+          {{ saved.score | faNumber }}
+          <span class="ds-type-body-sm text-body-secondary">
+            از {{ saved.maxScore | faNumber }}
+          </span>
+        </div>
+        }
+        }
+      </div>
+
+      <div class="d-flex flex-column gap-2">
+        <h2 id="risk-result-title" class="ds-type-h2 mb-0">{{ result.label }}</h2>
+        <p class="ds-type-body text-body-secondary ds-measure mb-0">{{ result.rationale }}</p>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-2 g-3">
+        <div class="col">
+          <div class="p-3 border rounded h-100 fl-constraint-box">
+            <div class="ds-type-label mb-1">محدودیت نوسان</div>
+            <p class="ds-type-body-sm text-body-secondary mb-0">
+              {{ result.maxVolatilityNote }}
+            </p>
           </div>
-          @if (savedProfile(); as saved) {
-            @if (saved.score > 0) {
-              <div class="ds-type-body-sm ds-numeric fw-semibold">
-                امتیاز: {{ saved.score | faNumber }} از {{ saved.maxScore | faNumber }}
-              </div>
-            }
+        </div>
+        <div class="col">
+          <div class="p-3 border rounded h-100 fl-constraint-box">
+            <div class="ds-type-label mb-1">قیود تخصیص دارایی</div>
+            <p class="ds-type-body-sm text-body-secondary mb-0">
+              {{ result.exposureNote }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-3 pt-2">
+        <a class="btn btn-primary" routerLink="/portfolio">
+          مشاهده سبد پیشنهادی آزمایشی
+        </a>
+        <button type="button" class="btn btn-outline-secondary" (click)="retakeAssessment()">
+          شروع مجدد پرسشنامه
+        </button>
+      </div>
+    </div>
+  </section>
+  } @else {
+  <!-- Progress Indicator -->
+  <section class="card ds-glass" aria-label="پیشرفت پاسخ‌دهی">
+    <div class="card-body d-flex flex-column gap-2">
+      <div class="d-flex justify-content-between align-items-center ds-type-body-sm">
+        <span>پیشرفت پاسخ‌دهی</span>
+        <span class="ds-numeric fw-semibold">
+          {{ answeredCount() | faNumber }} از {{ questions.length | faNumber }} پرسش
+        </span>
+      </div>
+      <div class="progress fl-progress" role="progressbar" [attr.aria-valuenow]="progressPercent()" aria-valuemin="0"
+        aria-valuemax="100" aria-label="درصد تکمیل پرسشنامه">
+        <div class="progress-bar fl-progress__bar" [style.inline-size.%]="progressPercent()"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Validation Summary -->
+  @if (submitAttempted() && missingQuestions().length > 0) {
+  <div class="alert bg-body-tertiary text-body border border-primary mb-0" role="alert">
+    <strong>لطفاً پیش از ثبت نتیجه، به همه پرسش‌ها پاسخ دهید.</strong>
+    <span class="ds-type-body-sm d-block mt-1 ds-numeric">
+      تعداد پرسش‌های بی‌پاسخ: {{ missingQuestions().length | faNumber }}
+    </span>
+  </div>
+  }
+
+  <!-- Accessible Questionnaire Form -->
+  <form class="d-flex flex-column gap-4" novalidate (submit)="onSubmit($event)">
+    @for (question of questions; track question.id) {
+    <fieldset class="card ds-glass fl-question-card" [class.fl-question-card--invalid]="isQuestionInvalid(question.id)">
+      <div class="card-body d-flex flex-column gap-3">
+        <legend class="d-flex flex-column gap-1 float-none w-auto mb-0">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="badge bg-body-tertiary text-body border ds-numeric">
+              پرسش {{ question.order | faNumber }}
+            </span>
+            <span class="ds-type-caption text-body-secondary">{{ question.category }}</span>
+          </div>
+          <span class="ds-type-h5 mt-1">{{ question.prompt }}</span>
+        </legend>
+
+        <div class="d-flex flex-column gap-2">
+          @for (option of question.options; track option.id) {
+          <label class="fl-option border rounded p-3 d-flex align-items-start gap-3"
+            [class.fl-option--selected]="isSelected(question.id, option.score)">
+            <input type="radio" class="form-check-input mt-1 flex-shrink-0" [name]="question.id" [value]="option.score"
+              [checked]="isSelected(question.id, option.score)" (change)="selectOption(question.id, option.score)" />
+            <span class="d-flex flex-column gap-1">
+              <span class="ds-type-body fw-medium">{{ option.label }}</span>
+              <span class="ds-type-caption text-body-secondary">{{ option.description }}</span>
+            </span>
+          </label>
           }
         </div>
 
-        <div class="d-flex flex-column gap-2">
-          <h2 id="risk-result-title" class="ds-type-h2 mb-0">{{ result.label }}</h2>
-          <p class="ds-type-body text-body-secondary ds-measure mb-0">{{ result.rationale }}</p>
-        </div>
-
-        <div class="row row-cols-1 row-cols-md-2 g-3">
-          <div class="col">
-            <div class="p-3 border rounded h-100 fl-constraint-box">
-              <div class="ds-type-label mb-1">محدودیت نوسان</div>
-              <p class="ds-type-body-sm text-body-secondary mb-0">
-                {{ result.maxVolatilityNote }}
-              </p>
-            </div>
-          </div>
-          <div class="col">
-            <div class="p-3 border rounded h-100 fl-constraint-box">
-              <div class="ds-type-label mb-1">قیود تخصیص دارایی</div>
-              <p class="ds-type-body-sm text-body-secondary mb-0">
-                {{ result.exposureNote }}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="d-flex flex-wrap gap-3 pt-2">
-          <a class="btn btn-primary" routerLink="/portfolio">
-            مشاهده سبد پیشنهادی آزمایشی
-          </a>
-          <button
-            type="button"
-            class="btn btn-outline-secondary"
-            (click)="retakeAssessment()"
-          >
-            شروع مجدد پرسشنامه
-          </button>
-        </div>
+        @if (isQuestionInvalid(question.id)) {
+        <p class="ds-type-caption text-body fw-medium mb-0" role="alert">
+          انتخاب یکی از گزینه‌های این پرسش الزامی است.
+        </p>
+        }
       </div>
-    </section>
-  } @else {
-    <!-- Progress Indicator -->
-    <section class="card" aria-label="پیشرفت پاسخ‌دهی">
-      <div class="card-body d-flex flex-column gap-2">
-        <div class="d-flex justify-content-between align-items-center ds-type-body-sm">
-          <span>پیشرفت پاسخ‌دهی</span>
-          <span class="ds-numeric fw-semibold">
-            {{ answeredCount() | faNumber }} از {{ questions.length | faNumber }} پرسش
-          </span>
-        </div>
-        <div
-          class="progress"
-          role="progressbar"
-          [attr.aria-valuenow]="progressPercent()"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-label="درصد تکمیل پرسشنامه"
-        >
-          <div
-            class="progress-bar"
-            [style.inline-size.%]="progressPercent()"
-          ></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Validation Summary -->
-    @if (submitAttempted() && missingQuestions().length > 0) {
-      <div class="alert alert-danger mb-0" role="alert">
-        <strong>لطفاً پیش از ثبت نتیجه، به همه پرسش‌ها پاسخ دهید.</strong>
-        <span class="ds-type-body-sm d-block mt-1 ds-numeric">
-          تعداد پرسش‌های بی‌پاسخ: {{ missingQuestions().length | faNumber }}
-        </span>
-      </div>
+    </fieldset>
     }
 
-    <!-- Accessible Questionnaire Form -->
-    <form class="d-flex flex-column gap-4" novalidate (submit)="onSubmit($event)">
-      @for (question of questions; track question.id) {
-        <fieldset
-          class="card fl-question-card"
-          [class.fl-question-card--invalid]="isQuestionInvalid(question.id)"
-        >
-          <div class="card-body d-flex flex-column gap-3">
-            <legend class="d-flex flex-column gap-1 float-none w-auto mb-0">
-              <div class="d-flex flex-wrap align-items-center gap-2">
-                <span class="badge text-bg-light border ds-numeric">
-                  پرسش {{ question.order | faNumber }}
-                </span>
-                <span class="ds-type-caption text-body-secondary">{{ question.category }}</span>
-              </div>
-              <span class="ds-type-h5 mt-1">{{ question.prompt }}</span>
-            </legend>
-
-            <div class="d-flex flex-column gap-2">
-              @for (option of question.options; track option.id) {
-                <label
-                  class="fl-option border rounded p-3 d-flex align-items-start gap-3"
-                  [class.fl-option--selected]="isSelected(question.id, option.score)"
-                >
-                  <input
-                    type="radio"
-                    class="form-check-input mt-1 flex-shrink-0"
-                    [name]="question.id"
-                    [value]="option.score"
-                    [checked]="isSelected(question.id, option.score)"
-                    (change)="selectOption(question.id, option.score)"
-                  />
-                  <span class="d-flex flex-column gap-1">
-                    <span class="ds-type-body fw-medium">{{ option.label }}</span>
-                    <span class="ds-type-caption text-body-secondary">{{ option.description }}</span>
-                  </span>
-                </label>
-              }
-            </div>
-
-            @if (isQuestionInvalid(question.id)) {
-              <p class="ds-type-caption text-danger mb-0" role="alert">
-                انتخاب یکی از گزینه‌های این پرسش الزامی است.
-              </p>
-            }
-          </div>
-        </fieldset>
-      }
-
-      <div class="d-flex flex-wrap gap-3">
-        <button type="submit" class="btn btn-primary btn-lg">
-          محاسبه و ذخیره پروفایل ریسک
-        </button>
-        <button
-          type="button"
-          class="btn btn-outline-secondary btn-lg"
-          (click)="retakeAssessment()"
-        >
-          پاک کردن پاسخ‌ها
-        </button>
-      </div>
-    </form>
+    <div class="d-flex flex-wrap gap-3">
+      <button type="submit" class="btn btn-primary btn-lg">
+        محاسبه و ذخیره پروفایل ریسک
+      </button>
+      <button type="button" class="btn btn-outline-secondary btn-lg" (click)="retakeAssessment()">
+        پاک کردن پاسخ‌ها
+      </button>
+    </div>
+  </form>
   }
 
   <!-- Regulatory Disclaimer Banner -->
   <section aria-label="سلب مسئولیت قانونی">
-    <app-disclaimer-banner
-      badge="هشدار ریسک"
-      tone="warning"
-      message="این پرسشنامه یک ابزار ارزیابی آزمایشی و پشتیبانی تصمیم‌گیری است و جایگزین فرآیند رسمی شناخت مشتری (KYC) یا مشاوره تناسب سرمایه‌گذاری از سوی مشاور دارای مجوز محسوب نمی‌شود."
-    />
+    <app-disclaimer-banner badge="هشدار ریسک" tone="warning"
+      message="این پرسشنامه یک ابزار ارزیابی آزمایشی و پشتیبانی تصمیم‌گیری است و جایگزین فرآیند رسمی شناخت مشتری (KYC) یا مشاوره تناسب سرمایه‌گذاری از سوی مشاور دارای مجوز محسوب نمی‌شود." />
   </section>
 </div>

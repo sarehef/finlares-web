@@ -23,7 +23,7 @@
               <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <span class="badge text-bg-secondary">{{ solution.phaseLabel }}</span>
                 @if (solution.technicalLabel) {
-                  <span class="badge text-bg-light border ds-type-caption" lang="en" dir="ltr">
+                  <span class="badge bg-body-tertiary text-body border ds-type-caption" lang="en" dir="ltr">
                     {{ solution.technicalLabel }}
                   </span>
                 }
@@ -75,7 +75,7 @@
       <div class="d-flex flex-column gap-1">
         <div class="d-flex flex-wrap align-items-center gap-2">
           <h2 id="b2b-inquiry-title" class="ds-type-h3 mb-0">درخواست جلسه معرفی و همکاری</h2>
-          <span class="badge text-bg-light border">ثبت آزمایشی</span>
+          <span class="badge bg-body-tertiary text-body border">ثبت آزمایشی</span>
         </div>
         <p class="ds-type-body-sm text-body-secondary mb-0">
           در نسخه آزمایشی (<span lang="en" dir="ltr">MVP</span>) این فرم بدون ارسال درخواست شبکه،
@@ -84,7 +84,7 @@
       </div>
 
       @if (submittedDraft(); as submitted) {
-        <div class="alert alert-success d-flex flex-column gap-2 mb-0" role="status">
+        <div class="alert bg-body-tertiary text-body border d-flex flex-column gap-2 mb-0" role="status">
           <h3 class="ds-type-h5 mb-0">درخواست شما به‌صورت آزمایشی ثبت شد</h3>
           <p class="ds-type-body-sm mb-0">
             سپاس از تماس شما، <strong>{{ submitted.contactName }}</strong> از سازمان
@@ -99,14 +99,14 @@
             <li>توجه: در این نسخه آزمایشی هیچ درخواستی به سرور ارسال نشده است.</li>
           </ul>
           <div class="pt-2">
-            <button type="button" class="btn btn-outline-success btn-sm" (click)="resetForm()">
+            <button type="button" class="btn btn-outline-primary btn-sm" (click)="resetForm()">
               ثبت درخواست جدید
             </button>
           </div>
         </div>
       } @else {
         @if (hasErrors()) {
-          <div class="alert alert-danger mb-0" role="alert">
+          <div class="alert bg-body-tertiary text-body border border-primary mb-0" role="alert">
             لطفاً خطاهای مشخص‌شده در فرم را برطرف کنید و دوباره تلاش کنید.
           </div>
         }
@@ -115,7 +115,7 @@
           <div class="row row-cols-1 row-cols-md-2 g-3">
             <div class="col">
               <label for="b2b-org" class="form-label ds-type-label">
-                نام سازمان <span class="text-danger" aria-hidden="true">*</span>
+                نام سازمان <span class="text-body-secondary" aria-hidden="true">*</span>
               </label>
               <input
                 id="b2b-org"
@@ -137,7 +137,7 @@
 
             <div class="col">
               <label for="b2b-name" class="form-label ds-type-label">
-                نام و نام خانوادگی <span class="text-danger" aria-hidden="true">*</span>
+                نام و نام خانوادگی <span class="text-body-secondary" aria-hidden="true">*</span>
               </label>
               <input
                 id="b2b-name"
@@ -159,7 +159,7 @@
 
             <div class="col">
               <label for="b2b-contact" class="form-label ds-type-label">
-                ایمیل یا شماره تماس سازمانی <span class="text-danger" aria-hidden="true">*</span>
+                ایمیل یا شماره تماس سازمانی <span class="text-body-secondary" aria-hidden="true">*</span>
               </label>
               <input
                 id="b2b-contact"
@@ -200,7 +200,7 @@
 
           <div>
             <label for="b2b-message" class="form-label ds-type-label">
-              توضیح نیاز و کاربرد مورد نظر <span class="text-danger" aria-hidden="true">*</span>
+              توضیح نیاز و کاربرد مورد نظر <span class="text-body-secondary" aria-hidden="true">*</span>
             </label>
             <textarea
               id="b2b-message"

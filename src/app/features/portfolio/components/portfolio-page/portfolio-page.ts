@@ -60,11 +60,11 @@ export default class PortfolioPage {
   protected riskBadgeClass(level: AssetRiskLevel): string {
     switch (level) {
       case 'low':
-        return 'text-bg-success';
+        return 'bg-body-tertiary text-body border';
       case 'medium':
-        return 'text-bg-warning';
+        return 'text-bg-secondary';
       case 'high':
-        return 'text-bg-danger';
+        return 'text-bg-primary';
     }
   }
 }

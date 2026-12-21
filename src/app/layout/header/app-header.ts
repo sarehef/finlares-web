@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 
 import { ColorModeStore } from '../../core/services/color-mode-store';
 
-/** Top bar: menu toggle (below lg), FinLARES wordmark, color-mode switch. */
+/** Top bar: menu toggle (below lg) and FinLARES wordmark (locked to dark mode). */
 @Component({
   selector: 'app-header',
   imports: [RouterLink],
@@ -16,6 +16,7 @@ export class AppHeader {
   readonly sidebarId = input.required<string>();
   readonly menuToggle = output<void>();
 
+  // Kept injected so ColorModeStore enforces data-bs-theme="dark" at runtime.
   protected readonly colorMode = inject(ColorModeStore);
   private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
 

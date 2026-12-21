@@ -5,12 +5,13 @@
 }
 
 .fl-audience-card {
-  background-color: ds.color-token("surface-subtle");
+  border-inline-start: ds.border-width("thick") solid var(--fl-color-gold);
 }
 
 .fl-bullet {
   inline-size: ds.space(2);
   block-size: ds.space(2);
   border-radius: ds.radius("circle");
-  background-color: ds.color-token("secondary");
+  background-color: var(--fl-color-gold);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--fl-color-gold) 42%, transparent);
 }

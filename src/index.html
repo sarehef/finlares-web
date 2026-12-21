@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-bs-theme="dark">
   <head>
     <meta charset="utf-8" />
     <title>FinLARES — پلتفرم هوش مالی و مدیریت سبد سرمایه‌گذاری</title>
@@ -11,20 +11,7 @@
     />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <script>
-      (() => {
-        try {
-          const stored = localStorage.getItem('color-mode');
-          const mode =
-            stored === 'light' || stored === 'dark'
-              ? stored
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
-          document.documentElement.setAttribute('data-bs-theme', mode);
-        } catch {
-          document.documentElement.setAttribute('data-bs-theme', 'light');
-        }
-      })();
+      document.documentElement.setAttribute('data-bs-theme', 'dark');
     </script>
   </head>
   <body>

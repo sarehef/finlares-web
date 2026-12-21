@@ -17,13 +17,13 @@ export class SignalHistoryTable {
   protected statusBadgeClass(status: SignalStatus): string {
     switch (status) {
       case 'successful':
-        return 'text-bg-success';
+        return 'text-bg-primary';
       case 'failed':
-        return 'text-bg-danger';
+        return 'bg-body-tertiary text-body border';
       case 'modified':
-        return 'text-bg-warning';
-      case 'canceled':
         return 'text-bg-secondary';
+      case 'canceled':
+        return 'bg-body-secondary text-body-secondary border';
     }
   }
 }

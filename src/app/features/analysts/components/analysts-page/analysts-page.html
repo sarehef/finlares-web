@@ -4,7 +4,7 @@
     <div class="d-flex flex-wrap align-items-center gap-2">
       <h1 class="ds-type-h1 mb-0">تحلیلگران مجازی</h1>
       <span class="badge text-bg-secondary">تولید شده توسط هوش مصنوعی</span>
-      <span class="badge text-bg-light border">داده‌های ارزیابی آزمایشی</span>
+      <span class="badge bg-body-tertiary text-body border">داده‌های ارزیابی آزمایشی</span>
     </div>
     <p class="ds-type-body text-body-secondary mb-0">
       این بخش نمایه پروفایل‌های <strong>تحلیلگر مجازی مبتنی بر هوش مصنوعی</strong> (نه تحلیلگران انسانی)
@@ -15,7 +15,7 @@
 
   @switch (store.state().status) {
     @case ('loading') {
-      <div class="alert alert-light border" role="status">
+      <div class="alert bg-body-tertiary text-body border" role="status">
         در حال بارگذاری اطلاعات تحلیلگران مجازی...
       </div>
     }
@@ -70,7 +70,7 @@
         <div class="d-flex flex-column gap-2">
           <div class="d-flex flex-wrap align-items-center gap-2">
             <h2 id="signal-history-title" class="ds-type-h2 mb-0">تاریخچه تغییرناپذیر سیگنال‌ها</h2>
-            <span class="badge text-bg-light border">داده آزمایشی و تاریخی</span>
+            <span class="badge bg-body-tertiary text-body border">داده آزمایشی و تاریخی</span>
           </div>
           <p class="ds-type-body-sm text-body-secondary mb-0">
             پیش‌فرض جدول نمایش <strong>همه وضعیت‌ها</strong> بدون گزینش است. رکوردهای اصلاح‌شده نسخه اولیه خود را برای ممیزی حفظ می‌کنند.
@@ -97,7 +97,7 @@
                     (click)="store.selectStatus(opt.value)"
                   >
                     <span>{{ opt.label }}</span>
-                    <span class="badge text-bg-light border ms-1 ds-numeric">
+                    <span class="badge bg-body-tertiary text-body border ms-1 ds-numeric">
                       {{ countForStatus(opt.value) | faNumber }}
                     </span>
                   </button>

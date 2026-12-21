@@ -6,14 +6,43 @@
 
 .fl-option {
   cursor: pointer;
+  background-color: color-mix(in srgb, var(--ds-color-surface-subtle) 64%, transparent);
+  border-color: color-mix(in srgb, var(--ds-color-border) 88%, var(--ds-color-primary) 12%) !important;
   transition:
     border-color ds.duration("fast") ds.easing("standard"),
-    background-color ds.duration("fast") ds.easing("standard");
+    background-color ds.duration("fast") ds.easing("standard"),
+    box-shadow ds.duration("fast") ds.easing("standard");
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--ds-color-primary) 34%, var(--ds-color-border)) !important;
+    background-color: color-mix(in srgb, var(--ds-color-surface-raised) 72%, transparent);
+  }
 }
 
 .fl-option--selected {
-  border-color: ds.color-token("primary");
-  background-color: ds.color-token("primary-subtle");
+  border-color: color-mix(in srgb, var(--ds-color-primary) 72%, transparent) !important;
+  background-color: color-mix(in srgb, var(--ds-color-primary) 12%, var(--ds-color-surface-raised));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ds-color-primary) 26%, transparent),
+    0 0 20px -8px color-mix(in srgb, var(--ds-color-primary) 34%, transparent);
+}
+
+.fl-progress {
+  block-size: ds.space(3);
+  border-radius: ds.radius("pill");
+  background-color: color-mix(in srgb, var(--ds-color-surface-sunken) 78%, transparent);
+  border: ds.border-width("thin") solid
+    color-mix(in srgb, var(--ds-color-border) 86%, var(--ds-color-primary) 14%);
+  overflow: hidden;
+}
+
+.fl-progress__bar {
+  border-radius: ds.radius("pill");
+  background-image: linear-gradient(90deg,
+      var(--ds-color-secondary) 0%,
+      var(--ds-color-primary) 100%);
+  box-shadow: 0 0 16px -2px color-mix(in srgb, var(--ds-color-primary) 52%, transparent);
+  transition: inline-size ds.duration("base") ds.easing("standard");
 }
 
 .fl-result-card {
@@ -21,5 +50,12 @@
 }
 
 .fl-constraint-box {
-  background-color: ds.color-token("surface-subtle");
+  background-color: color-mix(in srgb, var(--ds-color-surface-subtle) 68%, transparent);
+  background-image: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--ds-color-surface-raised) 60%, transparent) 0%,
+    color-mix(in srgb, var(--ds-color-surface-subtle) 72%, transparent) 100%
+  );
+  border-color: color-mix(in srgb, var(--ds-color-border) 86%, var(--ds-color-primary) 14%) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ds-color-primary) 10%, transparent);
 }

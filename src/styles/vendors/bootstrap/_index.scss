@@ -14,11 +14,12 @@
 // =============================================================================
 
 @use "sass:map";
+@use "../../config/project";
 @use "../../abstracts" as ds;
 @use "../../themes";
 @use "helpers";
 
-$_light: themes.theme("light");
+$_default: themes.theme(project.$default-theme);
 
 // Values computed before configuring Bootstrap (Sass requires @use rules
 // before any function definitions, so helpers live in _helpers.scss).
@@ -34,17 +35,17 @@ $_spacers: helpers.spacers((0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16));
   $enable-negative-margins: false,
   $min-contrast-ratio: 4.5,                 // WCAG AA for color-contrast()
 
-  // -- Colors (static, from the light theme; runtime values via _bridge) ------
-  $primary: map.get($_light, "primary"),
-  $secondary: map.get($_light, "secondary"),
-  $success: map.get($_light, "success"),
-  $info: map.get($_light, "info"),
-  $warning: map.get($_light, "warning"),
-  $danger: map.get($_light, "danger"),
+  // -- Colors (static, from default theme; runtime values via _bridge) --------
+  $primary: map.get($_default, "primary"),
+  $secondary: map.get($_default, "secondary"),
+  $success: map.get($_default, "success"),
+  $info: map.get($_default, "info"),
+  $warning: map.get($_default, "warning"),
+  $danger: map.get($_default, "danger"),
   $light: ds.palette("neutral", 100),
   $dark: ds.palette("neutral", 900),
-  $body-color: map.get($_light, "text-primary"),
-  $body-bg: map.get($_light, "background"),
+  $body-color: map.get($_default, "text-primary"),
+  $body-bg: map.get($_default, "background"),
 
   // -- Typography -------------------------------------------------------------
   $font-family-sans-serif: ds.$font-family-base,

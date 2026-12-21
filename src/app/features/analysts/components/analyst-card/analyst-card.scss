@@ -1,12 +1,11 @@
 @use "abstracts" as ds;
 
-.fl-analyst-card {
-  transition: border-color ds.duration("fast") ds.easing("standard");
-}
-
 .fl-analyst-card--selected {
-  border-color: ds.color-token("primary");
-  box-shadow: ds.shadow("sm");
+  border-color: color-mix(in srgb, var(--ds-color-primary) 56%, var(--ds-color-border));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ds-color-primary) 26%, transparent),
+    0 12px 36px color-mix(in srgb, var(--ds-color-shadow) 62%, transparent),
+    0 0 24px -8px color-mix(in srgb, var(--ds-color-primary) 32%, transparent);
 }
 
 .fl-analyst-metrics {
