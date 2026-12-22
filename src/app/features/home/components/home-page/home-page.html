@@ -4,7 +4,7 @@
     <div class="d-flex flex-column gap-4 ds-measure">
       <div class="d-flex flex-wrap align-items-center gap-2">
         <span class="badge text-bg-primary">پشتیبانی تصمیم‌گیری مبتنی بر شواهد</span>
-        <span class="badge text-bg-secondary">تولیدشده با هوش مصنوعی</span>
+        <span class="badge text-bg-secondary">تحلیل چندعاملی</span>
       </div>
 
       <h1 id="home-hero-title" class="ds-type-display mb-0">
@@ -13,22 +13,21 @@
       </h1>
 
       <p class="ds-type-body-lg text-body-secondary mb-0">
-        تحلیل‌های مستند، قابل ممیزی و مبتنی بر شواهد مالی برای کمک به تصمیم‌گیری آگاهانه؛
-        <strong>نه تضمین بازده</strong> و <strong>نه پیش‌بینی قطعی بازار</strong>.
+        تحلیل‌های مستند، قابل ممیزی و مبتنی بر شواهد مالی برای تصمیم‌گیری دقیق در بازارهای سرمایه، طلا و اقتصاد کلان.
       </p>
 
       <div class="d-flex flex-wrap align-items-center gap-3 pt-2">
-        <a class="btn btn-primary btn-lg" routerLink="/risk-assessment">
-          شروع سنجش ریسک
+        <a class="btn btn-primary btn-lg" routerLink="/analysts">
+          مشاهده بازارکده سیگنال
         </a>
-        <a class="btn btn-outline-primary btn-lg" routerLink="/analysts">
-          مشاهده تحلیلگران مجازی
+        <a class="btn btn-outline-primary btn-lg" routerLink="/feed">
+          فید و مقالات بازار
         </a>
         <a
           class="btn btn-link link-secondary d-inline-flex align-items-center gap-2 text-decoration-none fl-hero__telegram"
           role="link"
           aria-disabled="true"
-          title="نشانی ربات تلگرام پس از انتشار رسمی فعال خواهد شد"
+          title="نشانی ربات تلگرام پس از راه‌اندازی نهایی در دسترس قرار می‌گیرد"
         >
           <svg
             class="fl-icon-directional"
@@ -45,7 +44,7 @@
             <path d="M22 2 11 13" />
             <path d="M22 2 15 22l-4-9-9-4Z" />
           </svg>
-          <span>ورود به ربات تلگرام</span>
+          <span>ربات تلگرام</span>
           <span class="badge bg-body-tertiary text-body border">به‌زودی</span>
         </a>
       </div>
@@ -99,22 +98,20 @@
     </div>
   </section>
 
-  <!-- Product Channels & Roadmap Section (Glassmorphic Cards) -->
+  <!-- Product Channels & Services Section (Glassmorphic Cards) -->
   <section class="d-flex flex-column gap-5" aria-labelledby="home-roadmap-title">
     <div class="d-flex flex-column gap-2 ds-measure">
       <h2 id="home-roadmap-title" class="ds-type-h2 mb-0">
-        کانال‌های محصول و نقشه راه
+        سرویس‌ها و کانال‌های <span lang="en" dir="ltr">FinLARES</span>
       </h2>
       <p class="ds-type-body text-body-secondary mb-0">
-        تفکیک شفاف میان قابلیت‌های فعال در نسخه آزمایشی (<span lang="en" dir="ltr">MVP</span>)
-        و سرویس‌های برنامه‌ریزی‌شده در فازهای بعدی.
+        دسترسی یکپارچه به بازارکده سیگنال، فید بازار، مدیریت سبد و خدمات سازمانی.
       </p>
     </div>
 
-    <!-- Active MVP Channels -->
     <div class="d-flex flex-column gap-3">
       <div class="d-flex align-items-center gap-2">
-        <h3 class="ds-type-h4 mb-0">فعال در نسخه آزمایشی</h3>
+        <h3 class="ds-type-h4 mb-0">امکانات فعال</h3>
         <span class="badge text-bg-primary">در دسترس</span>
       </div>
 
@@ -140,10 +137,9 @@
       </div>
     </div>
 
-    <!-- Upcoming Phase 3-4 Channels -->
     <div class="d-flex flex-column gap-3">
       <div class="d-flex align-items-center gap-2">
-        <h3 class="ds-type-h4 mb-0">در دست توسعه (فاز ۳–۴)</h3>
+        <h3 class="ds-type-h4 mb-0">راهکارهای سازمانی و توسعه</h3>
         <span class="badge text-bg-secondary">به‌زودی</span>
       </div>
 
@@ -168,14 +164,5 @@
         }
       </div>
     </div>
-  </section>
-
-  <!-- Regulatory Disclaimer Banner -->
-  <section aria-label="سلب مسئولیت قانونی">
-    <app-disclaimer-banner
-      badge="سلب مسئولیت"
-      tone="warning"
-      message="پلتفرم FinLARES یک ابزار پشتیبانی تصمیم‌گیری مبتنی بر هوش مصنوعی است و مشاور سرمایه‌گذاری دارای مجوز یا مدیر صندوق محسوب نمی‌شود. صفحات عمومی این وب‌سایت هیچ‌گونه توصیه خرید یا فروش رمزارز ارائه نمی‌دهند و خروجی‌ها تضمین بازده نیستند."
-    />
   </section>
 </div>

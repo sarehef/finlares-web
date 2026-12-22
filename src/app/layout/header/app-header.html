@@ -1,15 +1,39 @@
-<button
-  #menuButton
-  type="button"
-  class="btn btn-outline-secondary d-lg-none"
-  [attr.aria-expanded]="sidebarOpen()"
-  [attr.aria-controls]="sidebarId()"
-  (click)="menuToggle.emit()"
->
-  منو
-</button>
+<div class="app-header__inner">
+  <!-- Start column (right in RTL): mobile menu toggle + FinLARES brand -->
+  <div class="app-header__start">
+    <button
+      #menuButton
+      type="button"
+      class="btn btn-outline-secondary btn-sm d-lg-none"
+      [attr.aria-expanded]="sidebarOpen()"
+      [attr.aria-controls]="sidebarId()"
+      (click)="menuToggle.emit()"
+    >
+      منو
+    </button>
 
-<a class="app-header__brand" routerLink="/" dir="ltr" lang="en">
-  <span class="app-header__mark" aria-hidden="true">F</span>
-  <span>FinLARES</span>
-</a>
+    <a class="app-header__brand" routerLink="/" dir="ltr" lang="en">
+      <span class="app-header__mark" aria-hidden="true">F</span>
+      <span>FinLARES</span>
+    </a>
+  </div>
+
+  <!-- Center column: centered primary navigation links -->
+  <div class="app-header__center d-none d-lg-flex">
+    <app-main-nav [items]="items()" orientation="horizontal" label="منوی اصلی دسکتاپ" />
+  </div>
+
+  <!-- End column (left in RTL): user profile icon button -->
+  <div class="app-header__end">
+    <a
+      class="app-header__profile"
+      routerLink="/profile"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      aria-label="پروفایل کاربر"
+      title="پروفایل کاربر"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+    </a>
+  </div>
+</div>

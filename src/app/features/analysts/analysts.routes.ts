@@ -6,9 +6,19 @@ import { AnalystsStore } from './services/analysts-store';
 const routes: Routes = [
   {
     path: '',
-    title: 'تحلیلگران مجازی',
     providers: [AnalystsApi, AnalystsStore],
-    loadComponent: () => import('./components/analysts-page/analysts-page'),
+    children: [
+      {
+        path: '',
+        title: 'بازارکده سیگنال',
+        loadComponent: () => import('./components/analysts-page/analysts-page'),
+      },
+      {
+        path: ':id',
+        title: 'جزئیات تحلیلگر',
+        loadComponent: () => import('./components/analyst-detail-page/analyst-detail-page'),
+      },
+    ],
   },
 ];
 

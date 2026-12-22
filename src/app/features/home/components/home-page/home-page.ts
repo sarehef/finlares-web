@@ -1,14 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { DisclaimerBanner } from '../../../../shared/components/disclaimer-banner/disclaimer-banner';
 import { FaNumberPipe } from '../../../../shared/pipes/fa-number.pipe';
 import { HomeContent } from '../../services/home-content';
 
-/** Public landing page presenting the FinLARES Financial Intelligence Engine. */
+/** Public landing page presenting the FinLARES Financial Intelligence platform. */
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, DisclaimerBanner, FaNumberPipe],
+  imports: [RouterLink, FaNumberPipe],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })

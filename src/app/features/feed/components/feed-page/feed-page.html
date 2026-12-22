@@ -1,0 +1,64 @@
+<div class="d-flex flex-column gap-6">
+  <header class="d-flex flex-column gap-2 ds-measure">
+    <h1 class="ds-type-h1 mb-0">فید و مقالات</h1>
+    <p class="ds-type-body text-body-secondary mb-0">
+      تازه‌ترین اخبار بازار، یادداشت‌های تحلیلی و گزارش‌های کلان اقتصادی در دسته‌بندی‌های تخصصی.
+    </p>
+  </header>
+
+  <!-- Category Filters (Brutalist) -->
+  <section class="brutalist-card brutalist-card--elevated" aria-label="فیلتر دسته‌بندی مقالات">
+    <div class="d-flex flex-wrap gap-2" role="group" aria-label="دسته‌بندی‌ها">
+      @for (category of categories; track category) {
+        <button
+          type="button"
+          class="btn btn-sm"
+          [class.btn-primary]="selectedCategory() === category"
+          [class.btn-outline-secondary]="selectedCategory() !== category"
+          [attr.aria-pressed]="selectedCategory() === category"
+          (click)="selectCategory(category)"
+        >
+          {{ labelFor(category) }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- Articles Grid (Glassmorphism) -->
+  @if (filteredArticles().length === 0) {
+    <app-empty-state
+      [headingLevel]="2"
+      title="مقاله‌ای در این دسته یافت نشد"
+      description="برای مشاهده تمام گزارش‌ها، فیلتر دسته‌بندی را بازنشانی کنید."
+    >
+      <button emptyStateActions type="button" class="btn btn-outline-primary btn-sm" (click)="selectCategory('all')">
+        نمایش همه مقالات
+      </button>
+    </app-empty-state>
+  } @else {
+    <section aria-label="فهرست مقالات">
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @for (article of filteredArticles(); track article.id) {
+          <div class="col">
+            <article class="glass-card glass-card--accent h-100 p-4 d-flex flex-column gap-3">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <span class="badge text-bg-secondary">{{ article.category }}</span>
+                <span class="ds-type-caption text-body-secondary ds-numeric">
+                  {{ article.readMinutes | faNumber }} دقیقه مطالعه
+                </span>
+              </div>
+
+              <h2 class="ds-type-h5 mb-0">{{ article.title }}</h2>
+              <p class="ds-type-body-sm text-body-secondary mb-0">{{ article.excerpt }}</p>
+
+              <footer class="mt-auto pt-3 border-top d-flex align-items-center justify-content-between gap-2 ds-type-caption text-body-secondary">
+                <span>{{ article.author }}</span>
+                <span class="ds-numeric">{{ article.publishedAtLabel }}</span>
+              </footer>
+            </article>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</div>

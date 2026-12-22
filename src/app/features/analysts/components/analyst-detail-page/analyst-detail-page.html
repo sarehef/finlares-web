@@ -1,0 +1,92 @@
+<div class="d-flex flex-column gap-6">
+  <div>
+    <a class="btn btn-outline-secondary btn-sm" routerLink="/analysts">
+      بازگشت به فهرست تحلیلگران
+    </a>
+  </div>
+
+  @if (analyst(); as profile) {
+    <!-- Analyst Summary Header (Brutalist Gold) -->
+    <header class="brutalist-card brutalist-card--gold">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center gap-4">
+        <div class="d-flex flex-column gap-3">
+          <h1 class="ds-type-h1 mb-0">{{ profile.name }}</h1>
+          <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" aria-label="بازارهای تحت پوشش">
+            @for (market of profile.markets; track market) {
+              <li class="badge bg-body-tertiary text-body border">{{ market }}</li>
+            }
+          </ul>
+        </div>
+
+        <dl class="row row-cols-3 g-4 mb-0">
+          <div class="col">
+            <dt class="ds-type-caption text-body-secondary fw-normal text-nowrap">نرخ موفقیت</dt>
+            <dd class="fl-kpi-value ds-numeric mb-0">
+              {{ profile.metrics.winRatePercent | faNumber }}٪
+            </dd>
+          </div>
+          <div class="col">
+            <dt class="ds-type-caption text-body-secondary fw-normal text-nowrap">کل سیگنال‌ها</dt>
+            <dd class="fl-kpi-value ds-numeric mb-0">
+              {{ profile.metrics.totalSignals | faNumber }}
+            </dd>
+          </div>
+          <div class="col">
+            <dt class="ds-type-caption text-body-secondary fw-normal text-nowrap">حداکثر افت</dt>
+            <dd class="fl-kpi-value ds-numeric mb-0">
+              {{ profile.metrics.maxDrawdownPercent | faNumber }}٪
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <!-- Status Filter -->
+    <section class="glass-card glass-card--elevated p-4" aria-label="فیلتر وضعیت سیگنال‌ها">
+      <div class="d-flex flex-column gap-2">
+        <span id="detail-status-filter-label" class="ds-type-label">فیلتر بر اساس وضعیت</span>
+        <div
+          class="d-flex flex-wrap gap-2"
+          role="group"
+          aria-labelledby="detail-status-filter-label"
+        >
+          @for (opt of statusOptions; track opt.value) {
+            <button
+              type="button"
+              class="btn btn-sm"
+              [class.btn-primary]="store.selectedStatus() === opt.value"
+              [class.btn-outline-secondary]="store.selectedStatus() !== opt.value"
+              [attr.aria-pressed]="store.selectedStatus() === opt.value"
+              (click)="store.selectStatus(opt.value)"
+            >
+              <span>{{ opt.label }}</span>
+              <span class="badge bg-body-tertiary text-body border ms-1 ds-numeric">
+                {{ countForStatus(opt.value) | faNumber }}
+              </span>
+            </button>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Analyst's Own Signal History -->
+    <section class="d-flex flex-column gap-3" aria-labelledby="analyst-signals-title">
+      <h2 id="analyst-signals-title" class="ds-type-h3 mb-0">تاریخچه سیگنال‌های {{ profile.name }}</h2>
+      <app-signal-history-table
+        [signals]="filteredSignals()"
+        [showAnalystColumn]="false"
+        (resetFilters)="store.resetStatusFilter()"
+      />
+    </section>
+  } @else {
+    <app-empty-state
+      [headingLevel]="1"
+      title="تحلیلگر مورد نظر یافت نشد"
+      description="ممکن است نشانی انتخاب‌شده نادرست باشد."
+    >
+      <a emptyStateActions class="btn btn-primary" routerLink="/analysts">
+        مشاهده همه تحلیلگران
+      </a>
+    </app-empty-state>
+  }
+</div>

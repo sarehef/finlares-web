@@ -2,7 +2,6 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { RiskProfileId, RiskProfileStore } from '../../../../core/services/risk-profile-store';
-import { DisclaimerBanner } from '../../../../shared/components/disclaimer-banner/disclaimer-banner';
 import { FaNumberPipe } from '../../../../shared/pipes/fa-number.pipe';
 import {
   AssetClassId,
@@ -12,15 +11,10 @@ import {
 } from '../../models/portfolio.model';
 import { PortfolioData } from '../../services/portfolio-data';
 
-interface ProfileSwitchOption {
-  readonly id: RiskProfileId;
-  readonly label: string;
-}
-
-/** Experimental B2C portfolio allocation dashboard reading from RiskProfileStore. */
+/** Portfolio allocation dashboard reading the selected profile from RiskProfileStore. */
 @Component({
   selector: 'app-portfolio-page',
-  imports: [RouterLink, DisclaimerBanner, FaNumberPipe],
+  imports: [RouterLink, FaNumberPipe],
   templateUrl: './portfolio-page.html',
   styleUrl: './portfolio-page.scss',
 })
@@ -34,12 +28,10 @@ export default class PortfolioPage {
     () => this.riskStore.profileId() ?? 'medium',
   );
 
-  protected readonly profileOptions: readonly ProfileSwitchOption[] = this.data.profileOrder.map(
-    (id) => ({
-      id,
-      label: this.data.allocations[id].profileLabel,
-    }),
-  );
+  protected readonly profileOptions = this.data.profileOrder.map((id) => ({
+    id,
+    label: this.data.allocations[id].profileLabel,
+  }));
 
   protected readonly allocation = computed<PortfolioAllocation>(
     () => this.data.allocations[this.activeProfileId()],

@@ -1,18 +1,24 @@
 import { Component, ElementRef, inject, input, output, viewChild } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 import { ColorModeStore } from '../../core/services/color-mode-store';
+import { NavItem } from '../../shared/models/nav-item.model';
+import { MainNav } from '../navigation/main-nav';
 
-/** Top bar: menu toggle (below lg) and FinLARES wordmark (locked to dark mode). */
+/**
+ * Fixed top navigation bar using a 3-column CSS Grid on desktop so main links
+ * remain centered regardless of brand width, profile button width, or zoom.
+ */
 @Component({
   selector: 'app-header',
-  imports: [RouterLink],
+  imports: [RouterLink, RouterLinkActive, MainNav],
   templateUrl: './app-header.html',
   styleUrl: './app-header.scss',
 })
 export class AppHeader {
+  readonly items = input.required<readonly NavItem[]>();
   readonly sidebarOpen = input(false);
-  /** id of the element the menu button controls. */
+  /** id of the mobile drawer element the menu button controls. */
   readonly sidebarId = input.required<string>();
   readonly menuToggle = output<void>();
 
@@ -20,7 +26,6 @@ export class AppHeader {
   protected readonly colorMode = inject(ColorModeStore);
   private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
 
-  /** Used by the shell to restore focus when the off-canvas sidebar closes. */
   focusMenuButton(): void {
     this.menuButton()?.nativeElement.focus();
   }

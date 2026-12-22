@@ -1,7 +1,7 @@
 import { Service, computed, inject, signal } from '@angular/core';
 
 import { IDLE, LoadState } from '../../../shared/models/load-state.model';
-import { AnalystSignal, SignalStatus, VirtualAnalyst } from '../models/analyst.model';
+import { AnalystProfile, AnalystSignal, SignalStatus } from '../models/analyst.model';
 import { AnalystsApi, AnalystsPayload } from './analysts-api';
 
 export type StatusFilter = SignalStatus | 'all';
@@ -14,34 +14,51 @@ export interface StatusCountSummary {
   readonly canceled: number;
 }
 
-/**
- * Route-scoped signal store for Virtual Analysts and complete signal history.
- * Defaults to showing ALL analysts and ALL statuses (no cherry-picking).
- */
+/** Route-scoped signal store shared between `/analysts` and `/analysts/:id`. */
 @Service({ autoProvided: false })
 export class AnalystsStore {
   private readonly api = inject(AnalystsApi);
 
   readonly state = signal<LoadState<AnalystsPayload, string>>(IDLE);
-  readonly selectedAnalystId = signal<string>('all');
   readonly selectedStatus = signal<StatusFilter>('all');
 
-  readonly analysts = computed<readonly VirtualAnalyst[]>(() => {
+  readonly analysts = computed<readonly AnalystProfile[]>(() => {
     const current = this.state();
     return current.status === 'success' ? current.data.analysts : [];
   });
 
-  readonly signalsByAnalyst = computed<readonly AnalystSignal[]>(() => {
+  readonly allSignals = computed<readonly AnalystSignal[]>(() => {
     const current = this.state();
-    if (current.status !== 'success') return [];
-    const analystId = this.selectedAnalystId();
-    return analystId === 'all'
-      ? current.data.signals
-      : current.data.signals.filter((s) => s.analystId === analystId);
+    return current.status === 'success' ? current.data.signals : [];
   });
 
-  readonly statusCounts = computed<StatusCountSummary>(() => {
-    const signals = this.signalsByAnalyst();
+  readonly averageWinRate = computed<number>(() => {
+    const list = this.analysts();
+    if (list.length === 0) return 0;
+    return Math.round(
+      list.reduce((sum, analyst) => sum + analyst.metrics.winRatePercent, 0) / list.length,
+    );
+  });
+
+  load(): void {
+    if (this.state().status === 'success') return;
+    try {
+      const data = this.api.fetchAnalystsData();
+      this.state.set({ status: 'success', data });
+    } catch {
+      this.state.set({ status: 'error', error: 'بارگذاری اطلاعات تحلیلگران ناموفق بود.' });
+    }
+  }
+
+  getAnalystById(id: string): AnalystProfile | null {
+    return this.analysts().find((a) => a.id === id) ?? null;
+  }
+
+  getSignalsForAnalyst(id: string): readonly AnalystSignal[] {
+    return this.allSignals().filter((s) => s.analystId === id);
+  }
+
+  getStatusCounts(signals: readonly AnalystSignal[]): StatusCountSummary {
     return {
       all: signals.length,
       successful: signals.filter((s) => s.status === 'successful').length,
@@ -49,39 +66,13 @@ export class AnalystsStore {
       modified: signals.filter((s) => s.status === 'modified').length,
       canceled: signals.filter((s) => s.status === 'canceled').length,
     };
-  });
-
-  readonly filteredSignals = computed<readonly AnalystSignal[]>(() => {
-    const status = this.selectedStatus();
-    const signals = this.signalsByAnalyst();
-    return status === 'all' ? signals : signals.filter((s) => s.status === status);
-  });
-
-  readonly selectedAnalyst = computed<VirtualAnalyst | null>(() => {
-    const id = this.selectedAnalystId();
-    if (id === 'all') return null;
-    return this.analysts().find((a) => a.id === id) ?? null;
-  });
-
-  load(): void {
-    try {
-      const data = this.api.fetchAnalystsData();
-      this.state.set({ status: 'success', data });
-    } catch {
-      this.state.set({ status: 'error', error: 'بارگذاری داده‌های آزمایشی تحلیلگران ناموفق بود.' });
-    }
-  }
-
-  selectAnalyst(analystId: string): void {
-    this.selectedAnalystId.set(analystId);
   }
 
   selectStatus(status: StatusFilter): void {
     this.selectedStatus.set(status);
   }
 
-  resetFilters(): void {
-    this.selectedAnalystId.set('all');
+  resetStatusFilter(): void {
     this.selectedStatus.set('all');
   }
 }

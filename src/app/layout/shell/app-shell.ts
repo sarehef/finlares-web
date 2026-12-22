@@ -1,5 +1,7 @@
 import {
+  DOCUMENT,
   Component,
+  DestroyRef,
   ElementRef,
   Injector,
   afterNextRender,
@@ -17,9 +19,8 @@ import { AppHeader } from '../header/app-header';
 import { MainNav } from '../navigation/main-nav';
 
 /**
- * Application frame built on the global `.ds-shell` layout
- * (src/styles/layout/_app-shell.scss): skip link, sticky header, sidebar that
- * is persistent from `lg` and off-canvas below, main region and footer.
+ * Application frame with a fixed top horizontal navbar (transparent at top,
+ * frosted dark on scroll) and an off-canvas mobile drawer below `lg`.
  */
 @Component({
   selector: 'app-shell',
@@ -30,22 +31,38 @@ import { MainNav } from '../navigation/main-nav';
   },
 })
 export class AppShell {
-  protected readonly sidebarId = 'app-sidebar';
+  protected readonly sidebarId = 'app-mobile-nav';
   protected readonly sidebarOpen = signal(false);
+  protected readonly isScrolled = signal(false);
+
   protected readonly navItems: readonly NavItem[] = [
     { label: 'خانه', path: '/', exact: true },
-    { label: 'تحلیلگران مجازی', path: '/analysts' },
-    { label: 'ریسک‌سنجی', path: '/risk-assessment' },
-    { label: 'سبد سرمایه‌گذاری', path: '/portfolio' },
-    { label: 'راهکارهای سازمانی', path: '/b2b' },
+    { label: 'بازارکده سیگنال', path: '/analysts' },
+    { label: 'فید و مقالات', path: '/feed' },
+    { label: 'درباره ما', path: '/about' },
+    { label: 'تماس با ما', path: '/contact' },
   ];
 
+  private readonly document = inject(DOCUMENT);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly header = viewChild.required(AppHeader);
   private readonly sidebar = viewChild.required<ElementRef<HTMLElement>>('sidebar');
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
 
   constructor() {
+    const win = this.document.defaultView;
+    if (win) {
+      const updateScroll = (): void => this.isScrolled.set(win.scrollY > 0);
+      updateScroll();
+      win.addEventListener('scroll', updateScroll, { passive: true });
+      win.addEventListener('resize', updateScroll, { passive: true });
+      this.destroyRef.onDestroy(() => {
+        win.removeEventListener('scroll', updateScroll);
+        win.removeEventListener('resize', updateScroll);
+      });
+    }
+
     inject(Router)
       .events.pipe(
         filter((event) => event instanceof NavigationEnd),
@@ -54,6 +71,7 @@ export class AppShell {
       )
       .subscribe(() => {
         this.sidebarOpen.set(false);
+        this.isScrolled.set((this.document.defaultView?.scrollY ?? 0) > 0);
         this.main().nativeElement.focus();
       });
   }

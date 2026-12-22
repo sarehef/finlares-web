@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { AnalystsApi } from '../../services/analysts-api';
 import { AnalystsStore } from '../../services/analysts-store';
@@ -8,80 +9,35 @@ describe('AnalystsPage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AnalystsPage],
-      providers: [AnalystsApi, AnalystsStore],
+      providers: [AnalystsApi, AnalystsStore, provideRouter([])],
     }).compileComponents();
   });
 
-  it('should display AI-generated badge and disclaimer banner', async () => {
+  it('should render 4 compact square analyst cards with links to /analysts/:id and no shared table', async () => {
     const fixture = TestBed.createComponent(AnalystsPage);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
-    expect(el.querySelector('header')?.textContent).toContain('تولید شده توسط هوش مصنوعی');
+    expect(el.querySelector('h1')?.textContent).toContain('بازارکده سیگنال');
     expect(el.querySelectorAll('app-analyst-card').length).toBe(4);
-    expect(el.querySelector('app-disclaimer-banner')?.textContent).toContain('هشدار ریسک');
+    expect(el.querySelector('app-signal-history-table')).toBeNull();
+    expect(el.querySelector('app-disclaimer-banner')).toBeNull();
+
+    const firstCardLink = el.querySelector<HTMLAnchorElement>('app-analyst-card a');
+    expect(firstCardLink?.getAttribute('href')).toBe('/analysts/arash-radmanesh');
   });
 
-  it('should show all 4 signal statuses by default without cherry-picking', async () => {
+  it('should show clean market tags and omit AI badge and strategy descriptions', async () => {
     const fixture = TestBed.createComponent(AnalystsPage);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
+    const text = el.textContent ?? '';
 
-    expect(el.querySelectorAll('tr[data-signal-status="successful"]').length).toBeGreaterThan(0);
-    expect(el.querySelectorAll('tr[data-signal-status="failed"]').length).toBeGreaterThan(0);
-    expect(el.querySelectorAll('tr[data-signal-status="modified"]').length).toBeGreaterThan(0);
-    expect(el.querySelectorAll('tr[data-signal-status="canceled"]').length).toBeGreaterThan(0);
-    expect(el.querySelectorAll('tbody tr').length).toBe(15);
-  });
-
-  it('should filter signals by status and show preserved modification notes', async () => {
-    const fixture = TestBed.createComponent(AnalystsPage);
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-
-    const modifiedBtn = Array.from(
-      el.querySelectorAll<HTMLButtonElement>('[aria-labelledby="status-filter-label"] button'),
-    ).find((b) => b.textContent?.includes('اصلاح‌شده'));
-    expect(modifiedBtn).toBeTruthy();
-
-    modifiedBtn!.click();
-    await fixture.whenStable();
-
-    const rows = el.querySelectorAll('tbody tr');
-    expect(rows.length).toBe(3);
-    expect(el.querySelectorAll('tr[data-signal-status="modified"]').length).toBe(3);
-    expect(el.querySelector('tbody')?.textContent).toContain('ثبت اولیه:');
-    expect(el.querySelector('tbody')?.textContent).toContain('یادداشت اصلاح:');
-  });
-
-  it('should filter history by selected analyst and render empty-state when no match exists', async () => {
-    const fixture = TestBed.createComponent(AnalystsPage);
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-
-    // Select Macro / Gold analyst via card button
-    const analystSelect = el.querySelector<HTMLSelectElement>('#analyst-filter-select');
-    expect(analystSelect).toBeTruthy();
-    analystSelect!.value = 'macro-gold';
-    analystSelect!.dispatchEvent(new Event('change'));
-    await fixture.whenStable();
-
-    expect(el.querySelectorAll('tbody tr').length).toBe(3);
-
-    // Filter to canceled (macro-gold has 0 canceled signals)
-    const canceledBtn = Array.from(
-      el.querySelectorAll<HTMLButtonElement>('[aria-labelledby="status-filter-label"] button'),
-    ).find((b) => b.textContent?.includes('لغوشده'));
-    canceledBtn!.click();
-    await fixture.whenStable();
-
-    expect(el.querySelector('app-empty-state')?.textContent).toContain('رکوردی با فیلتر انتخاب‌شده یافت نشد');
-
-    // Reset filters from empty state
-    const resetBtn = el.querySelector<HTMLButtonElement>('app-empty-state button');
-    resetBtn!.click();
-    await fixture.whenStable();
-
-    expect(el.querySelectorAll('tbody tr').length).toBe(15);
+    expect(text).toContain('بورس');
+    expect(text).toContain('طلا و سکه');
+    expect(text).toContain('ارز دیجیتال');
+    expect(text).not.toContain('تولید شده توسط هوش مصنوعی');
+    expect(text).not.toContain('تحلیلگر مجازی');
+    expect(text).not.toContain('نسبت ریسک به بازده تعدیل‌شده');
   });
 });

@@ -1,3 +1,112 @@
+@use "abstracts" as ds;
+
+:host {
+  display: block;
+  block-size: 100%;
+}
+
+.fl-analyst-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: ds.space(4);
+  block-size: 100%;
+  padding: ds.space(5);
+  text-decoration: none;
+  color: var(--text-primary);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+
+  @include ds.media-up("sm") {
+    aspect-ratio: 1 / 1;
+  }
+
+  &:hover {
+    color: var(--text-primary);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateY(-3px);
+    }
+
+    .fl-analyst-arrow {
+      color: var(--color-primary);
+    }
+  }
+}
+
+.fl-analyst-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: ds.space(10);
+  block-size: ds.space(10);
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--color-accent);
+  box-shadow: 3px 3px 0 var(--color-accent-2);
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: ds.font-size("sm");
+}
+
+.fl-analyst-name {
+  color: var(--text-primary);
+}
+
+.fl-analyst-arrow {
+  color: var(--text-secondary);
+  transition: color 180ms ease;
+
+  :dir(rtl) & {
+    transform: scaleX(-1);
+  }
+}
+
 .fl-analyst-metrics {
-  margin-inline: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: ds.space(2);
+  margin: 0;
+  padding-block: ds.space(3);
+  border-block: 1px solid var(--border-default);
+}
+
+.fl-metric-cell {
+  display: flex;
+  flex-direction: column;
+  gap: ds.space(1);
+  min-inline-size: 0;
+}
+
+.fl-metric-label {
+  font-size: ds.font-size("xs");
+  font-weight: 400;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.fl-metric-value {
+  margin: 0;
+  font-size: ds.font-size("lg");
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.fl-market-tag {
+  font-size: ds.font-size("xs");
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-analyst-card,
+  .fl-analyst-arrow {
+    transition: none;
+    transform: none !important;
+  }
 }

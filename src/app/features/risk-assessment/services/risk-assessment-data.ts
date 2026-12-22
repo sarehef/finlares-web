@@ -3,9 +3,7 @@ import { Service } from '@angular/core';
 import { RiskProfileId } from '../../../core/services/risk-profile-store';
 import { RiskProfileResult, RiskQuestion } from '../models/risk-assessment.model';
 
-/**
- * Route-scoped dataset for the experimental risk assessment questionnaire.
- */
+/** Route-scoped dataset for the risk assessment questionnaire. */
 @Service({ autoProvided: false })
 export class RiskAssessmentData {
   readonly questions: readonly RiskQuestion[] = [
@@ -117,7 +115,7 @@ export class RiskAssessmentData {
       id: 'goal',
       order: 5,
       category: 'هدف اصلی',
-      prompt: 'مهم‌ترین اولویت شما از این سبد آزمایشی چیست؟',
+      prompt: 'مهم‌ترین اولویت شما از سبد سرمایه‌گذاری چیست؟',
       options: [
         {
           id: 'goal-preserve',
@@ -152,9 +150,9 @@ export class RiskAssessmentData {
       maxScore: 8,
       rationale:
         'بر اساس پاسخ‌های ثبت‌شده، حفظ ثبات سرمایه و کنترل افت کوتاه‌مدت در اولویت اصلی قرار دارد و نوسانات شدید با محدودیت‌های شما هم‌خوان نیست.',
-      maxVolatilityNote: 'سقف نوسان هدف (آزمایشی): پایین — تمرکز بر ثبات و نقدشوندگی بالا',
+      maxVolatilityNote: 'سقف نوسان هدف: پایین — تمرکز بر ثبات و نقدشوندگی بالا',
       exposureNote:
-        'قید ترکیب دارایی (آزمایشی): سهم غالب ابزارهای کم‌ریسک و درآمد ثابت، سهم محدود طلا و سهم اندک دارایی‌های رشدی.',
+        'قید ترکیب دارایی: سهم غالب ابزارهای کم‌ریسک و درآمد ثابت، سهم محدود طلا و سهم اندک دارایی‌های رشدی.',
       badgeTone: 'success',
     },
     medium: {
@@ -165,9 +163,9 @@ export class RiskAssessmentData {
       maxScore: 12,
       rationale:
         'پاسخ‌های شما نشان‌دهنده تمایل به تعادل بین رشد میان‌مدت و مدیریت ریسک افت سرمایه است؛ بنابراین تنوع‌بخشی میان دارایی‌های تدافعی و رشدی اولویت دارد.',
-      maxVolatilityNote: 'سقف نوسان هدف (آزمایشی): متوسط — پذیرش افت‌های دوره‌ای محدود',
+      maxVolatilityNote: 'سقف نوسان هدف: متوسط — پذیرش افت‌های دوره‌ای محدود',
       exposureNote:
-        'قید ترکیب دارایی (آزمایشی): توزیع متوازن بین درآمد ثابت، صندوق طلا و سهام با کنترل وزن هر دسته.',
+        'قید ترکیب دارایی: توزیع متوازن بین درآمد ثابت، صندوق طلا و سهام با کنترل وزن هر دسته.',
       badgeTone: 'warning',
     },
     high: {
@@ -177,10 +175,10 @@ export class RiskAssessmentData {
       minScore: 13,
       maxScore: 15,
       rationale:
-        'افق زمانی طولانی‌تر و تحمل بالاتر نسبت به افت‌های مقطعی اجازه می‌دهد سهم بیشتری به دارایی‌های رشدی با نوسان بالاتر در مدل آزمایشی اختصاص یابد.',
-      maxVolatilityNote: 'سقف نوسان هدف (آزمایشی): بالا — آمادگی برای چرخه‌های نوسانی شدیدتر',
+        'افق زمانی طولانی‌تر و تحمل بالاتر نسبت به افت‌های مقطعی اجازه می‌دهد سهم بیشتری به دارایی‌های رشدی با نوسان بالاتر اختصاص یابد.',
+      maxVolatilityNote: 'سقف نوسان هدف: بالا — آمادگی برای چرخه‌های نوسانی شدیدتر',
       exposureNote:
-        'قید ترکیب دارایی (آزمایشی): سهم بیشتر دارایی‌های رشدی در کنار بخش کنترل‌شده طلا و نقدشوندگی پشتیبان.',
+        'قید ترکیب دارایی: سهم بیشتر دارایی‌های رشدی در کنار بخش کنترل‌شده طلا و نقدشوندگی پشتیبان.',
       badgeTone: 'danger',
     },
   };

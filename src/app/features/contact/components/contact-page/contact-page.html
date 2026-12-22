@@ -1,0 +1,149 @@
+<div class="d-flex flex-column gap-6">
+  <header class="d-flex flex-column gap-2 ds-measure">
+    <h1 class="ds-type-h1 mb-0">تماس با ما</h1>
+    <p class="ds-type-body text-body-secondary mb-0">
+      برای طرح پرسش‌های عمومی، پیشنهادها یا هماهنگی جلسات همکاری، پیام خود را برای تیم
+      <span lang="en" dir="ltr">FinLARES</span> ارسال کنید.
+    </p>
+  </header>
+
+  <div class="row g-4">
+    <div class="col-12 col-lg-8">
+      <section class="glass-card glass-card--elevated p-4" aria-labelledby="contact-form-title">
+        <h2 id="contact-form-title" class="ds-type-h3 mb-4">ارسال پیام</h2>
+
+        @if (submittedDraft(); as submitted) {
+          <div class="alert bg-body-tertiary text-body border d-flex flex-column gap-2 mb-0" role="status">
+            <h3 class="ds-type-h5 mb-0">پیام شما با موفقیت ثبت شد</h3>
+            <p class="ds-type-body-sm mb-0">
+              سپاس از پیام شما، <strong>{{ submitted.fullName }}</strong>. همکاران ما از طریق
+              <span dir="ltr" lang="en">{{ submitted.contactInfo }}</span> پاسخ خواهند داد.
+            </p>
+            <div class="pt-2">
+              <button type="button" class="btn btn-outline-primary btn-sm" (click)="resetForm()">
+                ارسال پیام جدید
+              </button>
+            </div>
+          </div>
+        } @else {
+          @if (hasErrors()) {
+            <div class="alert bg-body-tertiary text-body border border-primary mb-3" role="alert">
+              لطفاً خطاهای مشخص‌شده در فرم را برطرف کنید.
+            </div>
+          }
+
+          <form class="d-flex flex-column gap-4" novalidate (submit)="onSubmit($event)">
+            <div class="row row-cols-1 row-cols-md-2 g-3">
+              <div class="col">
+                <label for="contact-name" class="form-label ds-type-label">
+                  نام و نام خانوادگی <span class="text-body-secondary" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  class="form-control"
+                  [class.is-invalid]="errors().fullName"
+                  [value]="draft().fullName"
+                  [attr.aria-invalid]="errors().fullName ? 'true' : null"
+                  (input)="updateField('fullName', $event)"
+                  required
+                />
+                @if (errors().fullName; as error) {
+                  <div class="invalid-feedback d-block" role="alert">{{ error }}</div>
+                }
+              </div>
+
+              <div class="col">
+                <label for="contact-info" class="form-label ds-type-label">
+                  ایمیل یا شماره تماس <span class="text-body-secondary" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="contact-info"
+                  type="text"
+                  dir="ltr"
+                  class="form-control"
+                  placeholder="name@example.com"
+                  [class.is-invalid]="errors().contactInfo"
+                  [value]="draft().contactInfo"
+                  [attr.aria-invalid]="errors().contactInfo ? 'true' : null"
+                  (input)="updateField('contactInfo', $event)"
+                  required
+                />
+                @if (errors().contactInfo; as error) {
+                  <div class="invalid-feedback d-block" role="alert">{{ error }}</div>
+                }
+              </div>
+            </div>
+
+            <div>
+              <label for="contact-subject" class="form-label ds-type-label">
+                موضوع <span class="text-body-secondary" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="contact-subject"
+                type="text"
+                class="form-control"
+                [class.is-invalid]="errors().subject"
+                [value]="draft().subject"
+                [attr.aria-invalid]="errors().subject ? 'true' : null"
+                (input)="updateField('subject', $event)"
+                required
+              />
+              @if (errors().subject; as error) {
+                <div class="invalid-feedback d-block" role="alert">{{ error }}</div>
+              }
+            </div>
+
+            <div>
+              <label for="contact-message" class="form-label ds-type-label">
+                متن پیام <span class="text-body-secondary" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="contact-message"
+                rows="4"
+                class="form-control"
+                [class.is-invalid]="errors().message"
+                [value]="draft().message"
+                [attr.aria-invalid]="errors().message ? 'true' : null"
+                (input)="updateField('message', $event)"
+                required
+              ></textarea>
+              @if (errors().message; as error) {
+                <div class="invalid-feedback d-block" role="alert">{{ error }}</div>
+              }
+            </div>
+
+            <div class="d-flex flex-wrap gap-3">
+              <button type="submit" class="btn btn-primary">ارسال پیام</button>
+              <button type="button" class="btn btn-outline-secondary" (click)="resetForm()">
+                پاک کردن فرم
+              </button>
+            </div>
+          </form>
+        }
+      </section>
+    </div>
+
+    <div class="col-12 col-lg-4">
+      <aside class="brutalist-card brutalist-card--gold h-100 d-flex flex-column gap-4" aria-label="اطلاعات ارتباطی">
+        <h2 class="ds-type-h4 mb-0">راه‌های ارتباطی</h2>
+        <div class="d-flex flex-column gap-1">
+          <span class="ds-type-caption text-body-secondary">پست الکترونیک پشتیبانی</span>
+          <a class="link-light text-decoration-none" href="mailto:support@finlares.ir" dir="ltr" lang="en">
+            support&#64;finlares.ir
+          </a>
+        </div>
+        <div class="d-flex flex-column gap-1">
+          <span class="ds-type-caption text-body-secondary">همکاری سازمانی</span>
+          <a class="link-light text-decoration-none" href="mailto:b2b@finlares.ir" dir="ltr" lang="en">
+            b2b&#64;finlares.ir
+          </a>
+        </div>
+        <div class="d-flex flex-column gap-1">
+          <span class="ds-type-caption text-body-secondary">ساعات پاسخ‌گویی</span>
+          <span class="ds-type-body-sm">شنبه تا چهارشنبه، ۹ تا ۱۷</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>

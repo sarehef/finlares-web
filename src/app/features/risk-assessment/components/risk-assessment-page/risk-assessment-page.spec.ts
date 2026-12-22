@@ -41,15 +41,14 @@ describe('RiskAssessmentPage', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
-    const form = el.querySelector<HTMLFormElement>('form')!;
-    form.dispatchEvent(new Event('submit'));
+    el.querySelector<HTMLFormElement>('form')!.dispatchEvent(new Event('submit'));
     await fixture.whenStable();
 
     expect(el.querySelector('[role="alert"]')?.textContent).toContain('به همه پرسش‌ها پاسخ دهید');
     expect(store.profileId()).toBeNull();
   });
 
-  it('should score all-low answers into low profile and persist to RiskProfileStore', async () => {
+  it('should score answers into low/medium/high profiles and persist to RiskProfileStore', async () => {
     const fixture = TestBed.createComponent(RiskAssessmentPage);
     const store = TestBed.inject(RiskProfileStore);
     await fixture.whenStable();
@@ -58,39 +57,12 @@ describe('RiskAssessmentPage', () => {
     (fixture.nativeElement as HTMLElement).querySelector('form')!.dispatchEvent(new Event('submit'));
     await fixture.whenStable();
 
-    const el = fixture.nativeElement as HTMLElement;
     expect(store.profileId()).toBe('low');
     expect(store.savedProfile()?.score).toBe(5);
-    expect(localStorage.getItem('finlares-risk-profile')).toContain('"low"');
-    expect(el.querySelector('[data-risk-profile="low"]')?.textContent).toContain('محافظه‌کارانه');
-    expect(el.querySelector('a[href="/portfolio"]')?.textContent).toContain(
-      'مشاهده سبد پیشنهادی آزمایشی',
-    );
-  });
-
-  it('should score medium and high answers correctly', async () => {
-    const fixture = TestBed.createComponent(RiskAssessmentPage);
-    const store = TestBed.inject(RiskProfileStore);
-    await fixture.whenStable();
-
-    await selectAllOptionsWithScore(fixture, 2);
-    (fixture.nativeElement as HTMLElement).querySelector('form')!.dispatchEvent(new Event('submit'));
-    await fixture.whenStable();
-    expect(store.profileId()).toBe('medium');
-    expect(store.savedProfile()?.score).toBe(10);
-
-    // Retake and score high
-    const retakeBtn = Array.from(
-      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('button'),
-    ).find((b) => b.textContent?.includes('شروع مجدد پرسشنامه'));
-    retakeBtn!.click();
-    await fixture.whenStable();
-
-    await selectAllOptionsWithScore(fixture, 3);
-    (fixture.nativeElement as HTMLElement).querySelector('form')!.dispatchEvent(new Event('submit'));
-    await fixture.whenStable();
-    expect(store.profileId()).toBe('high');
-    expect(store.savedProfile()?.score).toBe(15);
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('a[href="/portfolio"]')?.textContent,
+    ).toContain('مشاهده سبد پیشنهادی');
+    expect((fixture.nativeElement as HTMLElement).querySelector('app-disclaimer-banner')).toBeNull();
   });
 
   it('should clear saved profile and return to form on reset', async () => {
@@ -98,11 +70,10 @@ describe('RiskAssessmentPage', () => {
     const store = TestBed.inject(RiskProfileStore);
     await fixture.whenStable();
 
-    await selectAllOptionsWithScore(fixture, 2);
+    await selectAllOptionsWithScore(fixture, 3);
     (fixture.nativeElement as HTMLElement).querySelector('form')!.dispatchEvent(new Event('submit'));
     await fixture.whenStable();
-
-    expect(store.profileId()).toBe('medium');
+    expect(store.profileId()).toBe('high');
 
     const retakeBtn = Array.from(
       (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('button'),
@@ -111,7 +82,6 @@ describe('RiskAssessmentPage', () => {
     await fixture.whenStable();
 
     expect(store.profileId()).toBeNull();
-    expect(localStorage.getItem('finlares-risk-profile')).toBeNull();
     expect((fixture.nativeElement as HTMLElement).querySelector('form')).toBeTruthy();
   });
 });

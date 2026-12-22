@@ -11,6 +11,22 @@ export const routes: Routes = [
     loadChildren: () => import('./features/analysts/analysts.routes'),
   },
   {
+    path: 'feed',
+    loadChildren: () => import('./features/feed/feed.routes'),
+  },
+  {
+    path: 'about',
+    loadChildren: () => import('./features/about/about.routes'),
+  },
+  {
+    path: 'contact',
+    loadChildren: () => import('./features/contact/contact.routes'),
+  },
+  {
+    path: 'profile',
+    loadChildren: () => import('./features/profile/profile.routes'),
+  },
+  {
     path: 'risk-assessment',
     loadChildren: () => import('./features/risk-assessment/risk-assessment.routes'),
   },

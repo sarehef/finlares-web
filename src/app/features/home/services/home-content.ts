@@ -2,10 +2,7 @@ import { Service } from '@angular/core';
 
 import { EngineCapability, ProductChannel } from '../models/home.model';
 
-/**
- * Route-scoped static content provider for the FinLARES public landing page.
- * Keeps copy and structured metadata out of templates.
- */
+/** Route-scoped content provider for the FinLARES public landing page. */
 @Service({ autoProvided: false })
 export class HomeContent {
   readonly engineCapabilities: readonly EngineCapability[] = [
@@ -31,7 +28,7 @@ export class HomeContent {
       highlights: [
         'ارزیابی انسجام بین شواهد ورودی و نتیجه‌گیری',
         'شناسایی فرض‌های متناقض یا فاقد پشتوانه داده‌ای',
-        'کاهش ریسک خروجی‌های شتاب‌زده یا خطادار',
+        'افزایش دقت و شفافیت گزارش‌های تحلیلی',
       ],
     },
     {
@@ -51,34 +48,34 @@ export class HomeContent {
 
   readonly activeChannels: readonly ProductChannel[] = [
     {
-      id: 'portfolio',
-      title: 'اشتراک هوش سرمایه‌گذاری (B2C)',
-      description:
-        'پیش‌نمایش آزمایشی ترکیب و وزن دارایی‌های پیشنهادی متناسب با پروفایل ریسک شما به همراه هشدارهای ریسک.',
-      status: 'active',
-      statusLabel: 'فعال (آزمایشی)',
-      route: '/portfolio',
-      actionLabel: 'مشاهده سبد آزمایشی',
-    },
-    {
       id: 'analysts',
-      title: 'تحلیلگران مجازی',
+      title: 'بازارکده سیگنال',
       description:
-        'نمایش کامل، تغییرناپذیر و زمان‌بندی‌شده تاریخچه سیگنال‌ها (موفق، ناموفق، ویرایش‌شده و لغوشده) بدون گزینش.',
+        'مشاهده پروفایل تحلیلگران، عملکرد تاریخی و جزئیات سیگنال‌های ثبت‌شده در بازارهای مختلف.',
       status: 'active',
-      statusLabel: 'فعال (آزمایشی)',
+      statusLabel: 'در دسترس',
       route: '/analysts',
-      actionLabel: 'ورود به تحلیلگران',
+      actionLabel: 'مشاهده تحلیلگران',
     },
     {
-      id: 'risk-assessment',
-      title: 'سنجش ریسک سرمایه‌گذار',
+      id: 'feed',
+      title: 'فید و مقالات تحلیلی',
       description:
-        'پرسشنامه تعاملی برای تعیین پروفایل ریسک (کم، متوسط یا زیاد) و شخصی‌سازی پیش‌نمایش سبد.',
+        'تازه‌ترین اخبار بازار، یادداشت‌های تحلیلی و جمع‌بندی‌های اقتصادی دسته‌بندی‌شده.',
       status: 'active',
-      statusLabel: 'فعال (آزمایشی)',
-      route: '/risk-assessment',
-      actionLabel: 'شروع سنجش ریسک',
+      statusLabel: 'در دسترس',
+      route: '/feed',
+      actionLabel: 'مشاهده مقالات',
+    },
+    {
+      id: 'portfolio',
+      title: 'پنل سبد سرمایه‌گذاری',
+      description:
+        'تنظیم پروفایل ریسک و دسترسی به ترکیب پیشنهادی دارایی‌ها از طریق پروفایل کاربر.',
+      status: 'active',
+      statusLabel: 'ویژه اعضا',
+      route: '/profile',
+      actionLabel: 'ورود به پروفایل',
     },
   ];
 
@@ -89,7 +86,7 @@ export class HomeContent {
       description:
         'بستر کشف و مقایسه سیگنال‌های شفاف با امتیاز تناسب شخصی‌سازی‌شده (Fit Score) بر اساس پروفایل ریسک کاربر.',
       status: 'coming-soon',
-      statusLabel: 'به‌زودی (فاز ۳–۴)',
+      statusLabel: 'در حال توسعه',
     },
     {
       id: 'b2b-api',
@@ -97,7 +94,7 @@ export class HomeContent {
       description:
         'دسترسی ساختاریافته به موتور تحلیل و راستی‌آزمایی FinLARES برای تیم‌ها، کارگزاری‌ها و نهادهای مالی.',
       status: 'coming-soon',
-      statusLabel: 'به‌زودی (فاز ۳–۴)',
+      statusLabel: 'سرویس سازمانی',
       route: '/b2b',
       actionLabel: 'اطلاعات راهکار سازمانی',
     },
@@ -107,9 +104,9 @@ export class HomeContent {
       description:
         'پیاده‌سازی اختصاصی خط لوله شواهد، عامل‌های تخصصی و داشبوردهای مدیریتی متناسب با سیاست‌های هر سازمان.',
       status: 'coming-soon',
-      statusLabel: 'به‌زودی (فاز ۳–۴)',
-      route: '/b2b',
-      actionLabel: 'ثبت درخواست همکاری',
+      statusLabel: 'سرویس سازمانی',
+      route: '/contact',
+      actionLabel: 'تماس با تیم سازمانی',
     },
   ];
 }

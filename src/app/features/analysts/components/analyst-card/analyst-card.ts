@@ -1,17 +1,16 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { FaNumberPipe } from '../../../../shared/pipes/fa-number.pipe';
-import { VirtualAnalyst } from '../../models/analyst.model';
+import { AnalystProfile } from '../../models/analyst.model';
 
-/** Presentational card for a single virtual AI analyst profile. */
+/** Compact, square clickable analyst card linking to `/analysts/:id`. */
 @Component({
   selector: 'app-analyst-card',
-  imports: [FaNumberPipe],
+  imports: [RouterLink, FaNumberPipe],
   templateUrl: './analyst-card.html',
   styleUrl: './analyst-card.scss',
 })
 export class AnalystCard {
-  readonly analyst = input.required<VirtualAnalyst>();
-  readonly selected = input(false);
-  readonly selectAnalyst = output<string>();
+  readonly analyst = input.required<AnalystProfile>();
 }

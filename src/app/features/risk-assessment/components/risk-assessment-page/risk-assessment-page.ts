@@ -2,7 +2,6 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { RiskProfileStore } from '../../../../core/services/risk-profile-store';
-import { DisclaimerBanner } from '../../../../shared/components/disclaimer-banner/disclaimer-banner';
 import { FaNumberPipe } from '../../../../shared/pipes/fa-number.pipe';
 import {
   RiskProfileResult,
@@ -14,7 +13,7 @@ import { RiskAssessmentData } from '../../services/risk-assessment-data';
 /** Interactive risk assessment questionnaire persisting profile in RiskProfileStore. */
 @Component({
   selector: 'app-risk-assessment-page',
-  imports: [RouterLink, DisclaimerBanner, FaNumberPipe],
+  imports: [RouterLink, FaNumberPipe],
   templateUrl: './risk-assessment-page.html',
   styleUrl: './risk-assessment-page.scss',
 })

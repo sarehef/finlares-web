@@ -3,10 +3,7 @@ import { Service } from '@angular/core';
 import { RiskProfileId } from '../../../core/services/risk-profile-store';
 import { PortfolioAllocation } from '../models/portfolio.model';
 
-/**
- * Route-scoped mock dataset representing experimental portfolio allocations
- * for the B2C Investment Intelligence Subscription preview.
- */
+/** Route-scoped portfolio allocation dataset across the 3 risk profiles. */
 @Service({ autoProvided: false })
 export class PortfolioData {
   readonly allocations: Readonly<Record<RiskProfileId, PortfolioAllocation>> = {
@@ -17,7 +14,7 @@ export class PortfolioData {
       description:
         'ساختار تدافعی با تمرکز بر حفظ قدرت خرید، نقدشوندگی بالا و کنترل دقیق نوسان در بازه کوتاه‌مدت تا میان‌مدت.',
       maxDrawdownTargetPct: 6,
-      rebalanceCadence: 'بازبینی ماهانه (آزمایشی)',
+      rebalanceCadence: 'بازبینی ماهانه',
       assets: [
         {
           id: 'low-fi',
@@ -72,7 +69,7 @@ export class PortfolioData {
         {
           id: 'sum',
           label: 'مجموع وزن‌ها برابر ۱۰۰٪',
-          detail: 'تخصیص کامل سرمایه مدل بدون باقیمانده کنترل نشده.',
+          detail: 'تخصیص کامل سرمایه بدون باقیمانده کنترل نشده.',
           passed: true,
         },
         {
@@ -102,7 +99,7 @@ export class PortfolioData {
       description:
         'توزیع متوازن بین ابزارهای درآمد ثابت، طلا و سهام بزرگ‌مقیاس برای ایجاد تعادل میان رشد میان‌مدت و مدیریت ریسک.',
       maxDrawdownTargetPct: 12,
-      rebalanceCadence: 'بازبینی ماهانه (آزمایشی)',
+      rebalanceCadence: 'بازبینی ماهانه',
       assets: [
         {
           id: 'med-eq',
@@ -185,9 +182,9 @@ export class PortfolioData {
       profileLabel: 'جسورانه / ریسک بالا',
       shortLabel: 'ریسک بالا',
       description:
-        'تخصیص رشدگرا با وزن بالاتر در سهام بزرگ‌مقیاس و بخش محدود، اختیاری و کنترل‌شده برای رصد شاخص دارایی‌های دیجیتال در مدل آزمایشی.',
+        'تخصیص رشدگرا با وزن بالاتر در سهام بزرگ‌مقیاس و بخش محدود و کنترل‌شده برای شاخص دارایی‌های دیجیتال.',
       maxDrawdownTargetPct: 20,
-      rebalanceCadence: 'بازبینی دوهفته‌ای (آزمایشی)',
+      rebalanceCadence: 'بازبینی دوهفته‌ای',
       assets: [
         {
           id: 'high-eq',
@@ -227,7 +224,7 @@ export class PortfolioData {
         },
         {
           id: 'high-digital',
-          name: 'شاخص دارایی‌های دیجیتال (اختیاری — ارزیابی مدل)',
+          name: 'شاخص دارایی‌های دیجیتال',
           ticker: 'DIGI-IDX',
           isLatinTicker: true,
           assetClass: 'digital-assets',
@@ -235,8 +232,7 @@ export class PortfolioData {
           weightPercent: 10,
           riskLevel: 'high',
           riskLevelLabel: 'بالا',
-          rationale:
-            'صرفاً جهت نمایش وزن‌دهی تاریخی/مدل با سقف سخت‌گیرانه؛ توصیه خرید یا فروش رمزارز نیست.',
+          rationale: 'تخصیص محدود با سقف وزن کنترل‌شده در افق بلندمدت.',
         },
         {
           id: 'high-cash',
@@ -255,7 +251,7 @@ export class PortfolioData {
         {
           id: 'sum',
           label: 'مجموع وزن‌ها برابر ۱۰۰٪',
-          detail: 'جمع دقیق وزن تمام دارایی‌های مدل آزمایشی برابر ۱۰۰٪ است.',
+          detail: 'جمع دقیق وزن تمام دارایی‌های سبد برابر ۱۰۰٪ است.',
           passed: true,
         },
         {
@@ -267,7 +263,7 @@ export class PortfolioData {
         {
           id: 'diversification',
           label: 'محدودیت تنوع‌بخشی',
-          detail: 'بخش دارایی‌های دیجیتال اختیاری به سقف ۱۰٪ محدود شده است.',
+          detail: 'بخش دارایی‌های دیجیتال به سقف ۱۰٪ محدود شده است.',
           passed: true,
         },
         {

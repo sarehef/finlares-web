@@ -2,15 +2,13 @@ export type SignalStatus = 'successful' | 'failed' | 'modified' | 'canceled';
 
 export type SignalBias = 'bullish' | 'bearish' | 'neutral';
 
-/** API-boundary DTO for a virtual AI analyst profile. */
-export interface VirtualAnalystDto {
+/** API-boundary DTO for an analyst profile. */
+export interface AnalystDto {
   readonly id: string;
   readonly name: string;
-  readonly strategy_title: string;
-  readonly strategy_code: string;
-  readonly description: string;
+  readonly initials: string;
+  readonly markets: readonly string[];
   readonly max_drawdown_pct: number;
-  readonly risk_adjusted_note: string;
 }
 
 /** API-boundary DTO for an immutable timestamped signal record. */
@@ -30,7 +28,7 @@ export interface AnalystSignalDto {
   readonly modified_at_iso?: string;
 }
 
-/** Computed transparent performance metrics derived from full history. */
+/** Performance metrics computed from full signal history. */
 export interface AnalystMetrics {
   readonly totalSignals: number;
   readonly successfulCount: number;
@@ -40,17 +38,14 @@ export interface AnalystMetrics {
   /** Ratio of successful signals over resolved (successful + failed) signals. */
   readonly winRatePercent: number;
   readonly maxDrawdownPercent: number;
-  readonly riskAdjustedNote: string;
 }
 
-export interface VirtualAnalyst {
+export interface AnalystProfile {
   readonly id: string;
   readonly name: string;
-  readonly strategyTitle: string;
-  readonly strategyCode: string;
-  readonly description: string;
+  readonly initials: string;
+  readonly markets: readonly string[];
   readonly maxDrawdownPercent: number;
-  readonly riskAdjustedNote: string;
   readonly metrics: AnalystMetrics;
 }
 
@@ -107,7 +102,6 @@ export function formatPersianDateTime(iso: string): string {
 export function computeAnalystMetrics(
   signals: readonly AnalystSignal[],
   maxDrawdownPercent: number,
-  riskAdjustedNote: string,
 ): AnalystMetrics {
   const successfulCount = signals.filter((s) => s.status === 'successful').length;
   const failedCount = signals.filter((s) => s.status === 'failed').length;
@@ -124,7 +118,6 @@ export function computeAnalystMetrics(
     canceledCount,
     winRatePercent,
     maxDrawdownPercent,
-    riskAdjustedNote,
   };
 }
 
@@ -153,19 +146,17 @@ export function toAnalystSignal(
   };
 }
 
-export function toVirtualAnalyst(
-  dto: VirtualAnalystDto,
+export function toAnalystProfile(
+  dto: AnalystDto,
   signals: readonly AnalystSignal[],
-): VirtualAnalyst {
+): AnalystProfile {
   const ownSignals = signals.filter((s) => s.analystId === dto.id);
   return {
     id: dto.id,
     name: dto.name,
-    strategyTitle: dto.strategy_title,
-    strategyCode: dto.strategy_code,
-    description: dto.description,
+    initials: dto.initials,
+    markets: dto.markets,
     maxDrawdownPercent: dto.max_drawdown_pct,
-    riskAdjustedNote: dto.risk_adjusted_note,
-    metrics: computeAnalystMetrics(ownSignals, dto.max_drawdown_pct, dto.risk_adjusted_note),
+    metrics: computeAnalystMetrics(ownSignals, dto.max_drawdown_pct),
   };
 }

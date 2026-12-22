@@ -1,0 +1,70 @@
+<div class="d-flex flex-column gap-6">
+  <header class="brutalist-card brutalist-card--elevated">
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-4">
+      <div class="d-flex flex-column gap-2">
+        <h1 class="ds-type-h1 mb-0">پروفایل کاربر</h1>
+        <p class="ds-type-body text-body-secondary mb-0">
+          مدیریت پروفایل ریسک، دسترسی به سبد سرمایه‌گذاری و راهکارهای سازمانی حساب شما.
+        </p>
+      </div>
+      <div class="d-flex flex-column gap-1 text-md-end">
+        <span class="ds-type-caption text-body-secondary">وضعیت پروفایل ریسک</span>
+        <span class="badge text-bg-primary">{{ profileLabel() }}</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subscription Status Notice -->
+  <section class="glass-card glass-card--gold p-4" aria-label="وضعیت اشتراک">
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+      <div class="d-flex flex-column gap-1">
+        <h2 class="ds-type-h5 mb-0">دسترسی اشتراک سبد سرمایه‌گذاری</h2>
+        <p class="ds-type-body-sm text-body-secondary mb-0">
+          ابزارهای اختصاصی سبد سرمایه‌گذاری و پایش ترکیب دارایی‌ها ویژه کاربران دارای اشتراک فعال در این بخش ارائه می‌شود.
+        </p>
+      </div>
+      <span class="badge bg-body-tertiary text-body border text-nowrap">وضعیت: اشتراک استاندارد</span>
+    </div>
+  </section>
+
+  <!-- Hub Cards -->
+  <section aria-label="بخش‌های حساب کاربری">
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      <div class="col">
+        <article class="glass-card glass-card--accent h-100 p-4 d-flex flex-column gap-3">
+          <h2 class="ds-type-h4 mb-0">سبد سرمایه‌گذاری</h2>
+          <p class="ds-type-body-sm text-body-secondary mb-0">
+            مشاهده ترکیب وزنی دارایی‌ها، جزئیات هر طبقه دارایی و بررسی قیود سبد متناسب با پروفایل شما.
+          </p>
+          <div class="mt-auto pt-2">
+            <a class="btn btn-primary btn-sm" routerLink="/portfolio">ورود به سبد سرمایه‌گذاری</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="col">
+        <article class="brutalist-card h-100 d-flex flex-column gap-3">
+          <h2 class="ds-type-h4 mb-0">ریسک‌سنجی</h2>
+          <p class="ds-type-body-sm text-body-secondary mb-0">
+            تعیین یا به‌روزرسانی پروفایل ریسک سرمایه‌گذاری بر اساس افق زمانی، نقدشوندگی و تحمل نوسان.
+          </p>
+          <div class="mt-auto pt-2">
+            <a class="btn btn-outline-primary btn-sm" routerLink="/risk-assessment">انجام ریسک‌سنجی</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="col">
+        <article class="glass-card glass-card--gold h-100 p-4 d-flex flex-column gap-3">
+          <h2 class="ds-type-h4 mb-0">راهکارهای سازمانی</h2>
+          <p class="ds-type-body-sm text-body-secondary mb-0">
+            آشنایی با رابط برنامه‌نویسی هوش مالی (<span lang="en" dir="ltr">B2B API</span>) و راهکارهای اختصاصی نهادهای مالی.
+          </p>
+          <div class="mt-auto pt-2">
+            <a class="btn btn-outline-secondary btn-sm" routerLink="/b2b">مشاهده خدمات سازمانی</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>

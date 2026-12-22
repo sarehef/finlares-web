@@ -1,5 +1,11 @@
 <nav [attr.aria-label]="label()">
-  <ul class="nav nav-pills flex-column gap-1">
+  <ul
+    class="nav nav-pills gap-2"
+    [class.flex-column]="orientation() === 'vertical'"
+    [class.flex-row]="orientation() === 'horizontal'"
+    [class.align-items-center]="orientation() === 'horizontal'"
+    [class.fl-top-nav]="orientation() === 'horizontal'"
+  >
     @for (item of items(); track item.path) {
       <li class="nav-item">
         <a

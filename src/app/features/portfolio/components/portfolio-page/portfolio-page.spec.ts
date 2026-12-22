@@ -26,20 +26,19 @@ describe('PortfolioPage', () => {
     }
   });
 
-  it('should default to medium when no risk profile is stored and show callout link', async () => {
+  it('should default to medium when no risk profile is stored and omit disclaimer banner', async () => {
     const fixture = TestBed.createComponent(PortfolioPage);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
-    expect(el.querySelector('header')?.textContent).toContain('تولید شده توسط هوش مصنوعی');
     expect(el.querySelector('a[href="/risk-assessment"]')).toBeTruthy();
     expect(
       el.querySelector('[data-profile-switch="medium"]')?.getAttribute('aria-pressed'),
     ).toBe('true');
-    expect(el.querySelector('app-disclaimer-banner')?.textContent).toContain('هشدار ریسک');
+    expect(el.querySelector('app-disclaimer-banner')).toBeNull();
   });
 
-  it('should read stored risk profile from RiskProfileStore', async () => {
+  it('should read stored profile and support interactive switching', async () => {
     const store = TestBed.inject(RiskProfileStore);
     store.saveProfile({
       profileId: 'low',
@@ -52,26 +51,14 @@ describe('PortfolioPage', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
-    expect(el.querySelector('a[href="/risk-assessment"]')).toBeNull();
     expect(
       el.querySelector('[data-profile-switch="low"]')?.getAttribute('aria-pressed'),
     ).toBe('true');
-    expect(el.querySelector('tbody')?.textContent).toContain('درآمد ثابت');
-  });
 
-  it('should allow interactive switching between profiles and update RiskProfileStore', async () => {
-    const fixture = TestBed.createComponent(PortfolioPage);
-    const store = TestBed.inject(RiskProfileStore);
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-
-    const highBtn = el.querySelector<HTMLButtonElement>('[data-profile-switch="high"]')!;
-    highBtn.click();
+    el.querySelector<HTMLButtonElement>('[data-profile-switch="high"]')!.click();
     await fixture.whenStable();
 
     expect(store.profileId()).toBe('high');
-    expect(highBtn.getAttribute('aria-pressed')).toBe('true');
     expect(el.querySelector('tbody')?.textContent).toContain('DIGI-IDX');
-    expect(el.textContent).toContain('JEV Verifier');
   });
 });

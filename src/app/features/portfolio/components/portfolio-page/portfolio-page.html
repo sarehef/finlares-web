@@ -2,29 +2,27 @@
   <!-- Header -->
   <header class="d-flex flex-column gap-3 ds-measure">
     <div class="d-flex flex-wrap align-items-center gap-2">
-      <h1 class="ds-type-h1 mb-0">داشبورد آزمایشی سبد سرمایه‌گذاری</h1>
-      <span class="badge text-bg-secondary">تولید شده توسط هوش مصنوعی</span>
-      <span class="badge bg-body-tertiary text-body border">آزمایشی</span>
+      <h1 class="ds-type-h1 mb-0">سبد سرمایه‌گذاری</h1>
+      <span class="badge text-bg-secondary">پنل اختصاصی</span>
     </div>
     <p class="ds-type-body text-body-secondary mb-0">
-      این صفحه پیش‌نمایش آزمایشی اشتراک هوش سرمایه‌گذاری (<span lang="en" dir="ltr">B2C</span>)
-      است و نحوه تطبیق وزن دارایی‌ها با پروفایل ریسک شما را نمایش می‌دهد.
+      مدیریت و بررسی ترکیب وزنی دارایی‌ها متناسب با پروفایل ریسک انتخاب‌شده در حساب کاربری شما.
     </p>
   </header>
 
-  <!-- Helpful prompt when user hasn't taken the risk assessment yet -->
   @if (!hasStoredProfile()) {
-  <div
-    class="alert bg-body-tertiary text-body border d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-0"
-    role="status">
-    <span class="ds-type-body-sm">
-      هنوز پروفایل ریسکی ثبت نکرده‌اید؛ به‌صورت پیش‌فرض ترکیب <strong>متعادل (ریسک متوسط)</strong>
-      نمایش داده می‌شود.
-    </span>
-    <a class="btn btn-outline-primary btn-sm text-nowrap" routerLink="/risk-assessment">
-      انجام پرسشنامه ریسک‌سنجی
-    </a>
-  </div>
+    <div
+      class="glass-card glass-card--accent p-4 d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3"
+      role="status"
+    >
+      <span class="ds-type-body-sm">
+        هنوز پروفایل ریسکی ثبت نکرده‌اید؛ به‌صورت پیش‌فرض ترکیب <strong>متعادل (ریسک متوسط)</strong>
+        نمایش داده می‌شود.
+      </span>
+      <a class="btn btn-outline-primary btn-sm text-nowrap" routerLink="/risk-assessment">
+        انجام پرسشنامه ریسک‌سنجی
+      </a>
+    </div>
   }
 
   <!-- Risk Profile Switcher (Brutalist) -->
@@ -39,12 +37,17 @@
 
       <div class="d-flex flex-wrap gap-2" role="group" aria-label="تغییر پروفایل ریسک سبد">
         @for (opt of profileOptions; track opt.id) {
-        <button type="button" class="btn btn-sm" [class.btn-primary]="activeProfileId() === opt.id"
-          [class.btn-outline-secondary]="activeProfileId() !== opt.id"
-          [attr.aria-pressed]="activeProfileId() === opt.id" [attr.data-profile-switch]="opt.id"
-          (click)="selectProfile(opt.id)">
-          {{ opt.label }}
-        </button>
+          <button
+            type="button"
+            class="btn btn-sm"
+            [class.btn-primary]="activeProfileId() === opt.id"
+            [class.btn-outline-secondary]="activeProfileId() !== opt.id"
+            [attr.aria-pressed]="activeProfileId() === opt.id"
+            [attr.data-profile-switch]="opt.id"
+            (click)="selectProfile(opt.id)"
+          >
+            {{ opt.label }}
+          </button>
         }
       </div>
 
@@ -64,22 +67,28 @@
         </span>
       </div>
 
-      <div class="fl-allocation-bar" role="img"
-        [attr.aria-label]="'نمودار نواری ترکیب دارایی برای ' + allocation().profileLabel">
+      <div
+        class="fl-allocation-bar"
+        role="img"
+        [attr.aria-label]="'نمودار نواری ترکیب دارایی برای ' + allocation().profileLabel"
+      >
         @for (asset of allocation().assets; track asset.id) {
-        <div class="fl-allocation-bar__segment" [class]="segmentClass(asset.assetClass)"
-          [style.flex-grow]="asset.weightPercent"
-          [title]="asset.assetClassLabel + ': ' + (asset.weightPercent | faNumber) + '٪'"></div>
+          <div
+            class="fl-allocation-bar__segment"
+            [class]="segmentClass(asset.assetClass)"
+            [style.flex-grow]="asset.weightPercent"
+            [title]="asset.assetClassLabel + ': ' + (asset.weightPercent | faNumber) + '٪'"
+          ></div>
         }
       </div>
 
       <ul class="list-unstyled d-flex flex-wrap gap-3 mb-0 ds-type-caption">
         @for (asset of allocation().assets; track asset.id) {
-        <li class="d-inline-flex align-items-center gap-2">
-          <span class="fl-legend-swatch" [class]="segmentClass(asset.assetClass)" aria-hidden="true"></span>
-          <span>{{ asset.assetClassLabel }}</span>
-          <strong class="ds-numeric">{{ asset.weightPercent | faNumber }}٪</strong>
-        </li>
+          <li class="d-inline-flex align-items-center gap-2">
+            <span class="fl-legend-swatch" [class]="segmentClass(asset.assetClass)" aria-hidden="true"></span>
+            <span>{{ asset.assetClassLabel }}</span>
+            <strong class="ds-numeric">{{ asset.weightPercent | faNumber }}٪</strong>
+          </li>
         }
       </ul>
     </div>
@@ -97,35 +106,35 @@
             <th scope="col">طبقه دارایی</th>
             <th scope="col">وزن هدف</th>
             <th scope="col">سطح ریسک</th>
-            <th scope="col">استدلال و یادداشت مدل</th>
+            <th scope="col">استدلال و یادداشت تحلیلی</th>
           </tr>
         </thead>
         <tbody>
           @for (asset of allocation().assets; track asset.id) {
-          <tr>
-            <td>
-              <div class="d-flex flex-column">
-                <span class="fw-semibold">{{ asset.name }}</span>
-                @if (asset.isLatinTicker) {
-                <code class="ds-type-caption" lang="en" dir="ltr">{{ asset.ticker }}</code>
-                } @else {
-                <span class="ds-type-caption text-body-secondary">{{ asset.ticker }}</span>
-                }
-              </div>
-            </td>
-            <td class="text-nowrap ds-type-body-sm">{{ asset.assetClassLabel }}</td>
-            <td class="text-nowrap fl-kpi-value fl-weight-value ds-numeric">
-              {{ asset.weightPercent | faNumber }}٪
-            </td>
-            <td class="text-nowrap">
-              <span class="badge" [class]="riskBadgeClass(asset.riskLevel)">
-                {{ asset.riskLevelLabel }}
-              </span>
-            </td>
-            <td class="ds-type-body-sm text-body-secondary">
-              {{ asset.rationale }}
-            </td>
-          </tr>
+            <tr>
+              <td>
+                <div class="d-flex flex-column">
+                  <span class="fw-semibold">{{ asset.name }}</span>
+                  @if (asset.isLatinTicker) {
+                    <code class="ds-type-caption" lang="en" dir="ltr">{{ asset.ticker }}</code>
+                  } @else {
+                    <span class="ds-type-caption text-body-secondary">{{ asset.ticker }}</span>
+                  }
+                </div>
+              </td>
+              <td class="text-nowrap ds-type-body-sm">{{ asset.assetClassLabel }}</td>
+              <td class="text-nowrap fl-kpi-value fl-weight-value ds-numeric">
+                {{ asset.weightPercent | faNumber }}٪
+              </td>
+              <td class="text-nowrap">
+                <span class="badge" [class]="riskBadgeClass(asset.riskLevel)">
+                  {{ asset.riskLevelLabel }}
+                </span>
+              </td>
+              <td class="ds-type-body-sm text-body-secondary">
+                {{ asset.rationale }}
+              </td>
+            </tr>
           }
         </tbody>
       </table>
@@ -138,32 +147,26 @@
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div class="d-flex flex-wrap align-items-center gap-2">
           <h2 id="portfolio-constraints-title" class="ds-type-h4 mb-0">
-            خلاصه بررسی سازگاری استدلال و قیود
+            بررسی سازگاری استدلال و قیود سبد
           </h2>
           <span class="badge bg-body-tertiary text-body border" lang="en" dir="ltr">JEV Verifier</span>
         </div>
-        <span class="badge text-bg-primary">همه قیود مدل تایید شد</span>
+        <span class="badge text-bg-primary">همه قیود تایید شد</span>
       </div>
 
       <div class="row row-cols-1 row-cols-md-2 g-3">
         @for (check of allocation().constraintChecks; track check.id) {
-        <div class="col">
-          <div class="p-3 border rounded h-100 fl-check-item">
-            <div class="d-flex align-items-center gap-2 mb-1">
-              <span class="badge text-bg-primary" aria-hidden="true">تایید</span>
-              <span class="ds-type-label">{{ check.label }}</span>
+          <div class="col">
+            <div class="p-3 border rounded h-100 fl-check-item">
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge text-bg-primary" aria-hidden="true">تایید</span>
+                <span class="ds-type-label">{{ check.label }}</span>
+              </div>
+              <p class="ds-type-caption text-body-secondary mb-0">{{ check.detail }}</p>
             </div>
-            <p class="ds-type-caption text-body-secondary mb-0">{{ check.detail }}</p>
           </div>
-        </div>
         }
       </div>
     </div>
-  </section>
-
-  <!-- Regulatory Disclaimer Banner -->
-  <section aria-label="سلب مسئولیت قانونی">
-    <app-disclaimer-banner badge="هشدار ریسک" tone="warning"
-      message="این داشبورد یک خروجی آزمایشی برای پشتیبانی تصمیم‌گیری است و مشاوره اختصاصی سرمایه‌گذاری، سبدگردانی یا مدیریت صندوق محسوب نمی‌شود. هیچ‌یک از ردیف‌ها توصیه خرید یا فروش رمزارز یا اوراق بهادار نیستند." />
   </section>
 </div>

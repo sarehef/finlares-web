@@ -1,22 +1,23 @@
 <div class="ds-shell" [attr.data-sidebar]="sidebarOpen() ? 'open' : null">
   <a class="ds-skip-link" href="#main">پرش به محتوای اصلی</a>
 
-  <header class="ds-shell__header">
+  <header class="ds-shell__header" [class.is-scrolled]="isScrolled()">
     <app-header
+      [items]="navItems"
       [sidebarOpen]="sidebarOpen()"
       [sidebarId]="sidebarId"
       (menuToggle)="toggleSidebar()"
     />
   </header>
 
-  <aside #sidebar class="ds-shell__sidebar" [id]="sidebarId" aria-label="منوی کناری">
-    <app-main-nav [items]="navItems" />
+  <aside #sidebar class="ds-shell__sidebar d-lg-none" [id]="sidebarId" aria-label="منوی موبایل">
+    <app-main-nav [items]="navItems" orientation="vertical" label="منوی اصلی موبایل" />
   </aside>
 
   @if (sidebarOpen()) {
     <button
       type="button"
-      class="ds-shell__backdrop"
+      class="ds-shell__backdrop d-lg-none"
       aria-label="بستن منو"
       (click)="closeSidebar()"
     ></button>

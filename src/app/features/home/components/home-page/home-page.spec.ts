@@ -12,15 +12,16 @@ describe('HomePage', () => {
     }).compileComponents();
   });
 
-  it('should render hero headline, primary/secondary CTAs, and Telegram placeholder', async () => {
+  it('should render brutalist hero with primary/secondary CTAs and Telegram placeholder', async () => {
     const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
+    expect(el.querySelector('.fl-hero')?.classList.contains('brutalist-card')).toBe(true);
     expect(el.querySelector('h1')?.textContent).toContain('FinLARES');
-    expect(el.querySelector('a[href="/risk-assessment"]')?.textContent).toContain('شروع سنجش ریسک');
-    expect(el.querySelector('a[href="/analysts"]')?.textContent).toContain('مشاهده تحلیلگران مجازی');
-    expect(el.querySelector('[aria-disabled="true"]')?.textContent).toContain('ورود به ربات تلگرام');
+    expect(el.querySelector('a[href="/analysts"]')?.textContent).toContain('بازارکده سیگنال');
+    expect(el.querySelector('a[href="/feed"]')?.textContent).toContain('فید و مقالات بازار');
+    expect(el.querySelector('[aria-disabled="true"]')?.textContent).toContain('ربات تلگرام');
   });
 
   it('should render all three engine capability cards', async () => {
@@ -34,21 +35,13 @@ describe('HomePage', () => {
     expect(text).toContain('LLM-as-a-Judge');
   });
 
-  it('should distinguish active MVP channels from upcoming Phase 3-4 channels', async () => {
+  it('should render active and enterprise glass channel cards without disclaimer banner', async () => {
     const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
-    expect(el.querySelectorAll('.fl-channel-card--active').length).toBe(3);
-    expect(el.querySelectorAll('.fl-channel-card--upcoming').length).toBe(3);
-  });
-
-  it('should display the regulatory disclaimer banner', async () => {
-    const fixture = TestBed.createComponent(HomePage);
-    await fixture.whenStable();
-    const banner = (fixture.nativeElement as HTMLElement).querySelector('app-disclaimer-banner');
-
-    expect(banner?.textContent).toContain('مشاور سرمایه‌گذاری دارای مجوز');
-    expect(banner?.textContent).toContain('توصیه خرید یا فروش رمزارز');
+    expect(el.querySelectorAll('.fl-channel-card--active.glass-card').length).toBe(3);
+    expect(el.querySelectorAll('.fl-channel-card--upcoming.glass-card').length).toBe(3);
+    expect(el.querySelector('app-disclaimer-banner')).toBeNull();
   });
 });

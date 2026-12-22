@@ -1,59 +1,57 @@
-<article
-  class="h-100 p-4 d-flex flex-column gap-3 fl-analyst-card"
-  [class.glass-card]="!selected()"
-  [class.glass-card--accent]="!selected()"
-  [class.brutalist-card]="selected()"
-  [class.brutalist-card--gold]="selected()"
+<a
+  class="glass-card glass-card--accent fl-analyst-card"
+  [routerLink]="['/analysts', analyst().id]"
+  [attr.aria-label]="'مشاهده سیگنال‌های ' + analyst().name"
 >
-  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-    <span class="badge text-bg-secondary">تولید شده توسط هوش مصنوعی</span>
-    <span class="badge bg-body-tertiary text-body border ds-type-caption" lang="en" dir="ltr">
-      {{ analyst().strategyCode }}
-    </span>
+  <!-- Minimal Visual Header -->
+  <div class="d-flex align-items-center justify-content-between gap-2">
+    <div class="d-flex align-items-center gap-3 min-w-0">
+      <span class="fl-analyst-avatar" aria-hidden="true">{{ analyst().initials }}</span>
+      <h2 class="ds-type-h5 mb-0 text-truncate fl-analyst-name">{{ analyst().name }}</h2>
+    </div>
+    <svg
+      class="fl-analyst-arrow flex-shrink-0"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </svg>
   </div>
 
-  <div class="d-flex flex-column gap-1">
-    <h3 class="ds-type-h5 mb-0">{{ analyst().name }}</h3>
-    <p class="ds-type-caption text-body-secondary mb-0">{{ analyst().strategyTitle }}</p>
-  </div>
-
-  <p class="ds-type-body-sm text-body-secondary mb-0">{{ analyst().description }}</p>
-
-  <dl class="row row-cols-3 g-2 mb-0 pt-2 border-top fl-analyst-metrics">
-    <div class="col">
-      <dt class="ds-type-caption text-body-secondary fw-normal">نرخ موفقیت</dt>
-      <dd class="fl-kpi-value ds-numeric mb-0">
+  <!-- Even Non-Wrapping Metrics Row -->
+  <dl class="fl-analyst-metrics">
+    <div class="fl-metric-cell">
+      <dt class="fl-metric-label">نرخ موفقیت</dt>
+      <dd class="fl-metric-value ds-numeric">
         {{ analyst().metrics.winRatePercent | faNumber }}٪
       </dd>
     </div>
-    <div class="col">
-      <dt class="ds-type-caption text-body-secondary fw-normal">کل سیگنال‌ها</dt>
-      <dd class="fl-kpi-value ds-numeric mb-0">
+    <div class="fl-metric-cell">
+      <dt class="fl-metric-label">کل سیگنال‌ها</dt>
+      <dd class="fl-metric-value ds-numeric">
         {{ analyst().metrics.totalSignals | faNumber }}
       </dd>
     </div>
-    <div class="col">
-      <dt class="ds-type-caption text-body-secondary fw-normal">حداکثر افت</dt>
-      <dd class="fl-kpi-value ds-numeric mb-0">
+    <div class="fl-metric-cell">
+      <dt class="fl-metric-label">حداکثر افت</dt>
+      <dd class="fl-metric-value ds-numeric">
         {{ analyst().metrics.maxDrawdownPercent | faNumber }}٪
       </dd>
     </div>
   </dl>
 
-  <p class="ds-type-caption text-body-secondary mb-0">
-    {{ analyst().metrics.riskAdjustedNote }}
-  </p>
-
-  <div class="mt-auto pt-2">
-    <button
-      type="button"
-      class="btn btn-sm w-100"
-      [class.btn-primary]="selected()"
-      [class.btn-outline-primary]="!selected()"
-      [attr.aria-pressed]="selected()"
-      (click)="selectAnalyst.emit(analyst().id)"
-    >
-      {{ selected() ? 'در حال نمایش تاریخچه این تحلیلگر' : 'مشاهده تاریخچه کامل سیگنال‌ها' }}
-    </button>
-  </div>
-</article>
+  <!-- Market Tags -->
+  <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" aria-label="بازارهای تحت پوشش">
+    @for (market of analyst().markets; track market) {
+      <li class="badge bg-body-tertiary text-body border fl-market-tag">{{ market }}</li>
+    }
+  </ul>
+</a>

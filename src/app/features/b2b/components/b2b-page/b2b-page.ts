@@ -1,6 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
 
-import { DisclaimerBanner } from '../../../../shared/components/disclaimer-banner/disclaimer-banner';
 import {
   B2B_CHANNEL_LABELS,
   B2bChannelChoice,
@@ -18,10 +17,9 @@ const EMPTY_DRAFT: B2bInquiryDraft = {
   message: '',
 };
 
-/** Enterprise B2B solutions overview and mock contact/demo inquiry form. */
+/** Enterprise B2B solutions overview and contact/demo inquiry form. */
 @Component({
   selector: 'app-b2b-page',
-  imports: [DisclaimerBanner],
   templateUrl: './b2b-page.html',
   styleUrl: './b2b-page.scss',
 })
@@ -62,7 +60,6 @@ export default class B2bPage {
       return;
     }
 
-    // Mock submission only — no HTTP request in Release 1.
     this.submittedDraft.set({ ...this.draft() });
   }
 
