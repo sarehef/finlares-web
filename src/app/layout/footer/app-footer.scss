@@ -1,0 +1,62 @@
+@use "abstracts" as ds;
+
+:host {
+  display: block;
+  inline-size: 100%;
+}
+
+.fl-footer__inner {
+  inline-size: 100%;
+  max-inline-size: 84rem;
+}
+
+.fl-footer__brand {
+  color: var(--text-primary);
+  @include ds.type-role("h6");
+}
+
+.fl-footer__heading {
+  color: var(--text-primary);
+  @include ds.type-role("caption");
+  font-weight: ds.font-weight("semibold");
+}
+
+.fl-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: ds.space(10);
+  block-size: ds.space(10);
+  border-radius: 4px;
+  border: 1px solid var(--border-default);
+  background: color-mix(in srgb, var(--bg-card) 72%, transparent);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+
+  .material-symbols-outlined {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--bg-elevated);
+    border-color: var(--color-accent);
+    color: var(--color-primary);
+    box-shadow: 3px 3px 0 var(--color-accent);
+    transform: translate(-1px, -1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-social-link {
+    transition: none;
+    transform: none !important;
+  }
+}

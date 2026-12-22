@@ -10,7 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, skip } from 'rxjs';
 
 import { NavItem } from '../../shared/models/nav-item.model';
@@ -24,7 +24,7 @@ import { MainNav } from '../navigation/main-nav';
  */
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, AppHeader, MainNav, AppFooter],
+  imports: [RouterOutlet, RouterLink, AppHeader, MainNav, AppFooter],
   templateUrl: './app-shell.html',
   host: {
     '(document:keydown.escape)': 'closeSidebar()',

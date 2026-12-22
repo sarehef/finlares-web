@@ -11,6 +11,10 @@
   </header>
 
   <aside #sidebar class="ds-shell__sidebar d-lg-none" [id]="sidebarId" aria-label="منوی موبایل">
+    <a class="fl-drawer-brand" routerLink="/" dir="ltr" lang="en">
+      <span class="app-header__mark" aria-hidden="true">F</span>
+      <span>FinLARES</span>
+    </a>
     <app-main-nav [items]="navItems" orientation="vertical" label="منوی اصلی موبایل" />
   </aside>
 

@@ -1,16 +1,29 @@
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mx-auto" style="max-inline-size: 84rem">
+<div class="fl-footer__inner d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-4 mx-auto">
+  <!-- Column 1 (start/right in RTL): brand, description, copyright -->
   <div class="d-flex flex-column gap-1">
-    <strong dir="ltr" lang="en" class="ds-type-body-sm">FinLARES</strong>
+    <strong dir="ltr" lang="en" class="fl-footer__brand">FinLARES</strong>
     <p class="ds-type-caption text-body-secondary mb-0">
       پلتفرم هوشمند تحلیل مالی، پایش بازار و مدیریت سبد سرمایه‌گذاری.
     </p>
+    <p class="ds-type-caption text-body-secondary mb-0">
+      © ۱۴۰۵ <span dir="ltr" lang="en">FinLARES</span>. تمامی حقوق محفوظ است.
+    </p>
   </div>
-  <nav aria-label="پیوندهای فوتر" class="d-flex flex-wrap gap-3 ds-type-caption">
-    <a class="link-secondary" routerLink="/">خانه</a>
-    <a class="link-secondary" routerLink="/analysts">بازارکده سیگنال</a>
-    <a class="link-secondary" routerLink="/feed">فید و مقالات</a>
-    <a class="link-secondary" routerLink="/about">درباره ما</a>
-    <a class="link-secondary" routerLink="/contact">تماس با ما</a>
-    <a class="link-secondary" routerLink="/profile">پروفایل کاربر</a>
-  </nav>
+
+  <!-- Column 2 (end/left in RTL): social media links -->
+  <div class="d-flex flex-column align-items-start align-items-md-end gap-2">
+    <h2 class="fl-footer__heading mb-0">شبکه‌های اجتماعی</h2>
+    <nav aria-label="شبکه‌های اجتماعی" class="d-flex flex-wrap gap-2">
+      @for (item of socialLinks; track item.id) {
+        <a
+          class="fl-social-link"
+          [href]="item.href"
+          [attr.aria-label]="item.label"
+          [attr.title]="item.label"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>
+        </a>
+      }
+    </nav>
+  </div>
 </div>
