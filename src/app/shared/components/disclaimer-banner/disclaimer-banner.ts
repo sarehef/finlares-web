@@ -4,13 +4,15 @@ export type DisclaimerTone = 'info' | 'warning';
 
 /**
  * Reusable notice banner for regulatory disclaimers, risk warnings, and
- * AI-generated content labels. Styled cleanly on dark navy tokens.
+ * AI-generated content labels using frosted `.glass-card` surfaces.
  */
 @Component({
   selector: 'app-disclaimer-banner',
   template: `
     <div
-      class="alert bg-body-tertiary text-body border mb-0"
+      class="glass-card p-3 p-md-4 mb-0"
+      [class.glass-card--gold]="tone() === 'warning'"
+      [class.glass-card--accent]="tone() === 'info'"
       role="note"
       [attr.aria-label]="ariaLabel()"
     >

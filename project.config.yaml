@@ -121,10 +121,10 @@ customizations:
       rationale: "Allows dark-only builds ($enabled-themes: (\"dark\")) to compile without requiring the light theme to be enabled and aligns Bootstrap button/alert variants with the default dark palette."
       date: "2026-12-21"
     - id: DEV-002
-      standard: "src/styles/project/_atmosphere.scss"
-      decision: "Apply a refined Dark Glassmorphism layer: ambient radial background glows, frosted translucent surfaces (backdrop-filter: blur(14px) saturate(140%) with @supports fallback), crisp 1px top-lit borders, soft 0 8px 32px elevation, and subtle luminous data highlights."
-      rationale: "Creates floating layered depth and clear WCAG 2.2 AA readability aligned strictly with the Dark Mode palette (#040B14/#0B1722/#10232F/#1D3542, #DDF6FA, #A9DCE5, #922F4D, #C9A66B) while respecting prefers-reduced-motion."
-      date: "2026-12-21"
+      standard: "src/styles/components/_surfaces.scss"
+      decision: "Add a Hybrid Brutalist + Glassmorphism surface layer using the specified HSLA :root palette (--bg-primary/--bg-card/--bg-elevated/--color-primary/--color-secondary/--color-accent/--color-accent-2/--color-profit/--color-loss/--color-warning/--color-info), .glass-card, and .brutalist-card utilities."
+      rationale: "Pairs sharp brutalist focal elements (hero, engine cards, KPI/filter bars, primary CTAs, active nav) with frosted glassmorphic supporting panels while maintaining WCAG 2.2 AA readability and respecting prefers-reduced-motion."
+      date: "2026-12-22"
 
 extensions:
   website_type_note: "Hybrid business-website + experimental web-application dashboard."

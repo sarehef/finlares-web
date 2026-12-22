@@ -1,17 +1,8 @@
 @use "abstracts" as ds;
 
-.fl-solution-card {
-  border-block-start: ds.border-width("thick") solid ds.color-token("primary");
-}
-
-.fl-audience-card {
-  border-inline-start: ds.border-width("thick") solid var(--fl-color-gold);
-}
-
 .fl-bullet {
   inline-size: ds.space(2);
   block-size: ds.space(2);
   border-radius: ds.radius("circle");
-  background-color: var(--fl-color-gold);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--fl-color-gold) 42%, transparent);
+  background: var(--color-accent-2);
 }

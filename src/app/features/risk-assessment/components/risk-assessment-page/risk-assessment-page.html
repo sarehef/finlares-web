@@ -15,9 +15,9 @@
 
   @if (activeResult(); as result) {
   <!-- Result Panel -->
-  <section class="card ds-glass fl-result-card" [attr.data-risk-profile]="result.id"
+  <section class="brutalist-card brutalist-card--gold fl-result-card" [attr.data-risk-profile]="result.id"
     aria-labelledby="risk-result-title">
-    <div class="card-body d-flex flex-column gap-4">
+    <div class="d-flex flex-column gap-4">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div class="d-flex flex-wrap align-items-center gap-2">
           <span class="badge" [class]="badgeClassFor(result.badgeTone)">
@@ -73,8 +73,8 @@
   </section>
   } @else {
   <!-- Progress Indicator -->
-  <section class="card ds-glass" aria-label="پیشرفت پاسخ‌دهی">
-    <div class="card-body d-flex flex-column gap-2">
+  <section class="glass-card glass-card--elevated p-4" aria-label="پیشرفت پاسخ‌دهی">
+    <div class="d-flex flex-column gap-2">
       <div class="d-flex justify-content-between align-items-center ds-type-body-sm">
         <span>پیشرفت پاسخ‌دهی</span>
         <span class="ds-numeric fw-semibold">
@@ -101,8 +101,8 @@
   <!-- Accessible Questionnaire Form -->
   <form class="d-flex flex-column gap-4" novalidate (submit)="onSubmit($event)">
     @for (question of questions; track question.id) {
-    <fieldset class="card ds-glass fl-question-card" [class.fl-question-card--invalid]="isQuestionInvalid(question.id)">
-      <div class="card-body d-flex flex-column gap-3">
+    <fieldset class="glass-card p-4 fl-question-card" [class.fl-question-card--invalid]="isQuestionInvalid(question.id)">
+      <div class="d-flex flex-column gap-3">
         <legend class="d-flex flex-column gap-1 float-none w-auto mb-0">
           <div class="d-flex flex-wrap align-items-center gap-2">
             <span class="badge bg-body-tertiary text-body border ds-numeric">
