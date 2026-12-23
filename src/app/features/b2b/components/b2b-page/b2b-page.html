@@ -3,7 +3,7 @@
   <header class="d-flex flex-column gap-3 ds-measure">
     <div class="d-flex flex-wrap align-items-center gap-2">
       <h1 class="ds-type-h1 mb-0">راهکارهای سازمانی (<bdi lang="en" dir="ltr">B2B</bdi>)</h1>
-      <span class="fl-meta-tag">خدمات نهادهای مالی</span>
+      <span class="fl-meta-tag fl-meta-tag--gold">خدمات نهادهای مالی</span>
     </div>
     <p class="ds-type-body text-body-secondary mb-0">
       خدمات سازمانی <span lang="en" dir="ltr">FinLARES</span> با هدف اتصال زیرساخت‌های مالی به
@@ -23,9 +23,9 @@
             [class.fl-brutalist-card--gold]="solution.id === 'custom'"
           >
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-              <span class="fl-meta-tag">{{ solution.phaseLabel }}</span>
+              <span class="fl-meta-tag fl-meta-tag--burgundy">{{ solution.phaseLabel }}</span>
               @if (solution.technicalLabel) {
-                <code class="fl-meta-tag" lang="en" dir="ltr">
+                <code class="fl-meta-tag fl-meta-tag--gold" lang="en" dir="ltr">
                   {{ solution.technicalLabel }}
                 </code>
               }
@@ -58,7 +58,7 @@
     <div class="row row-cols-1 row-cols-md-3 g-4">
       @for (point of audiencePoints; track point.id) {
         <div class="col">
-          <article class="fl-glass-card fl-glass-card--accent h-100 d-flex flex-column gap-2 fl-audience-card">
+          <article class="fl-glass-card fl-glass-card--burgundy h-100 d-flex flex-column gap-2 fl-audience-card">
             <h3 class="ds-type-h5 mb-0">{{ point.title }}</h3>
             <p class="ds-type-body-sm text-body-secondary mb-0">{{ point.description }}</p>
           </article>

@@ -21,7 +21,7 @@ export class SignalHistoryTable {
       case 'failed':
         return 'bg-body-tertiary text-body border';
       case 'modified':
-        return 'text-bg-secondary';
+        return 'text-bg-warning';
       case 'canceled':
         return 'bg-body-secondary text-body-secondary border';
     }

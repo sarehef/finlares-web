@@ -37,10 +37,11 @@ design:
   visual_direction: "measured, ledger-exact institutional dark fintech"
   colors:
     primary: "#E6F1F5"
-    secondary: "#38A3A5"
+    secondary: "#B47A83"
     neutral: "#111720"
     extra:
       accent: "#38A3A5"
+      gold: "#B49A5A"
   typography:
     font_family_base: '"Vazirmatn Variable", "Vazirmatn", Tahoma, system-ui, sans-serif'
     font_family_heading: '"Vazirmatn Variable", "Vazirmatn", Tahoma, system-ui, sans-serif'

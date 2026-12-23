@@ -54,7 +54,7 @@ export default class PortfolioPage {
       case 'low':
         return 'bg-body-tertiary text-body border';
       case 'medium':
-        return 'text-bg-secondary';
+        return 'text-bg-warning';
       case 'high':
         return 'text-bg-primary';
     }

@@ -14,13 +14,15 @@
 
 // -- Brand colors -------------------------------------------------------------
 // Restrained institutional dark palette: off-white primary action on dark,
-// single mineral-teal accent, deep ink-slate neutral ramp.
+// Dusty Burgundy secondary brand color, Mineral Teal primary functional accent,
+// Antique Gold premium accent, and deep ink-slate neutral ramp.
 $brand-primary: #E6F1F5;
-$brand-secondary: #38A3A5;
+$brand-secondary: #B47A83;
 
-// Single disciplined accent palette derived from the institutional ledger world.
+// Functional and premium accent palettes.
 $brand-extra: (
   "accent": #38A3A5,
+  "gold": #B49A5A,
 );
 
 // Neutral (ink-slate) seed.
@@ -129,13 +131,13 @@ $semantic-overrides: (
     "primary-subtle": #14202C,
     "primary-text": #E6F1F5,
     "primary-border": #2B3D50,
-    "secondary": #38A3A5,
-    "secondary-hover": #46B5B7,
-    "secondary-active": #2D8A8C,
-    "on-secondary": #071316,
-    "secondary-subtle": #0E2226,
-    "secondary-text": #7ED0D2,
-    "secondary-border": #1D454A,
+    "secondary": #B47A83,
+    "secondary-hover": #C48F97,
+    "secondary-active": #9E666F,
+    "on-secondary": #140B0D,
+    "secondary-subtle": #24171A,
+    "secondary-text": #DEC0C5,
+    "secondary-border": #4D3137,
     "success": #4CC38A,
     "success-subtle": #0E241C,
     "success-text": #7EDBB0,

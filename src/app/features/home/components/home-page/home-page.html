@@ -19,9 +19,12 @@
     <div class="fl-hero__grid">
       <div class="fl-hero__copy">
         <p class="fl-hero__eyebrow mb-0">
-          <bdi lang="en" dir="ltr">FinLARES</bdi>
-          <span aria-hidden="true">·</span>
-          <span>موتور هوش مالی مبتنی بر شواهد</span>
+          <span class="fl-meta-tag fl-meta-tag--burgundy">
+            <span class="fl-status-dot fl-status-dot--burgundy" aria-hidden="true"></span>
+            <bdi lang="en" dir="ltr">FinLARES</bdi>
+            <span aria-hidden="true">·</span>
+            <span>موتور هوش مالی مبتنی بر شواهد</span>
+          </span>
         </p>
 
         <h2 id="home-intro-title" class="fl-hero__title mb-0">
@@ -42,13 +45,13 @@
       </div>
 
       <!-- Hero Moment: Live-Coded Audited Signal Ledger -->
-      <aside class="fl-glass-card fl-glass-card--flush fl-ledger-preview" aria-label="پیش‌نمایش دفتر کل سیگنال‌های ممیزی‌شده">
+      <aside class="fl-glass-card fl-glass-card--gold fl-glass-card--flush fl-ledger-preview" aria-label="پیش‌نمایش دفتر کل سیگنال‌های ممیزی‌شده">
         <div class="fl-ledger-preview__head">
           <div class="d-flex align-items-center gap-2">
-            <span class="fl-status-dot" aria-hidden="true"></span>
+            <span class="fl-status-dot fl-status-dot--gold" aria-hidden="true"></span>
             <span class="ds-type-label">دفتر کل سیگنال‌ها</span>
           </div>
-          <code class="ds-type-caption text-body-secondary ds-numeric" lang="en" dir="ltr">
+          <code class="fl-meta-tag fl-meta-tag--gold ds-numeric" lang="en" dir="ltr">
             JEV · AUDIT LOG
           </code>
         </div>
@@ -154,7 +157,10 @@
 
       <div class="ds-auto-grid">
         @for (channel of activeChannels; track channel.id) {
-          <article class="fl-glass-card fl-surface-interactive d-flex flex-column gap-3 fl-channel-card--active">
+          <article
+            class="fl-glass-card fl-surface-interactive d-flex flex-column gap-3 fl-channel-card--active"
+            [class.fl-glass-card--burgundy]="channel.id === 'feed'"
+          >
             <div class="d-flex align-items-center justify-content-between gap-2">
               <h4 class="ds-type-h5 mb-0">{{ channel.title }}</h4>
               <span class="fl-status-dot fl-status-dot--success" aria-hidden="true"></span>
@@ -196,11 +202,11 @@
 
       <div class="fl-upcoming-list">
         @for (channel of upcomingChannels; track channel.id) {
-          <article class="fl-glass-card fl-upcoming-row fl-channel-card--upcoming">
+          <article class="fl-glass-card fl-glass-card--gold fl-upcoming-row fl-channel-card--upcoming">
             <div class="d-flex flex-column gap-1">
               <div class="d-flex flex-wrap align-items-center gap-2">
                 <h4 class="ds-type-h5 mb-0">{{ channel.title }}</h4>
-                <span class="fl-meta-tag">{{ channel.statusLabel }}</span>
+                <span class="fl-meta-tag fl-meta-tag--gold">{{ channel.statusLabel }}</span>
               </div>
               <p class="ds-type-body-sm text-body-secondary mb-0">{{ channel.description }}</p>
             </div>
