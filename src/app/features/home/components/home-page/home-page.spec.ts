@@ -12,16 +12,24 @@ describe('HomePage', () => {
     }).compileComponents();
   });
 
-  it('should render brutalist hero with primary/secondary CTAs and Telegram placeholder', async () => {
+  it('should render borderless two-column Yin-Yang hero banner with only Fin and Lares', async () => {
     const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
-    expect(el.querySelector('.fl-hero')?.classList.contains('brutalist-card')).toBe(true);
-    expect(el.querySelector('h1')?.textContent).toContain('FinLARES');
-    expect(el.querySelector('a[href="/analysts"]')?.textContent).toContain('بازارکده سیگنال');
-    expect(el.querySelector('a[href="/feed"]')?.textContent).toContain('فید و مقالات بازار');
-    expect(el.querySelector('[aria-disabled="true"]')?.textContent).toContain('ربات تلگرام');
+    const hero = el.querySelector('.fl-hero');
+    expect(hero?.classList.contains('fl-hero--fullbleed')).toBe(true);
+    expect(hero?.classList.contains('banner')).toBe(true);
+    expect(hero?.classList.contains('d-print-none')).toBe(true);
+
+    const panels = el.querySelectorAll('.fl-hero__panel');
+    expect(panels.length).toBe(2);
+    expect(panels[0]?.classList.contains('fl-hero__panel--light')).toBe(true);
+    expect(panels[0]?.textContent?.trim()).toBe('Fin');
+    expect(panels[1]?.classList.contains('fl-hero__panel--dark')).toBe(true);
+    expect(panels[1]?.textContent?.trim()).toBe('Lares');
+
+    expect(hero?.querySelectorAll('a, button, p').length).toBe(0);
   });
 
   it('should render all three engine capability cards', async () => {

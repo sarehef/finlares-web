@@ -16,7 +16,7 @@
 
   @include ds.media-up("lg") {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
   }
 }
@@ -30,6 +30,15 @@
 
 .app-header__center {
   justify-self: center;
+  inline-size: 100%;
+  max-inline-size: 52rem;
+  padding-inline: clamp(1.5rem, 4vw, 4rem);
+  min-inline-size: 0;
+
+  app-main-nav {
+    display: block;
+    inline-size: 100%;
+  }
 }
 
 .app-header__end {
@@ -45,21 +54,33 @@
   color: var(--text-primary);
   text-decoration: none;
   white-space: nowrap;
+  transition: color 180ms ease;
   @include ds.type-role("h6");
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-secondary);
+  }
 }
 
-.app-header__mark {
+.app-header__logo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: ds.space(8);
-  block-size: ds.space(8);
-  border-radius: ds.radius("sm");
-  background-color: var(--color-primary);
-  color: var(--text-on-primary);
-  font-weight: ds.font-weight("bold");
-  font-size: ds.font-size("sm");
-  line-height: 1;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.app-header__logo-img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.28);
 }
 
 .app-header__profile {
@@ -80,24 +101,21 @@
     box-shadow 180ms ease,
     transform 180ms ease;
 
-  .material-symbols-outlined {
-    font-size: 1.5rem;
+  i {
+    font-size: 1.15rem;
     line-height: 1;
   }
 
   &:hover,
   &:focus-visible {
-    background: var(--bg-elevated);
-    border-color: var(--color-accent);
-    color: var(--color-primary);
-    box-shadow: 3px 3px 0 var(--color-accent);
+    color: var(--color-secondary);
   }
 
   &.active {
     background: var(--bg-elevated);
-    border-color: var(--color-accent-2);
-    color: var(--color-primary);
-    box-shadow: 3px 3px 0 var(--color-accent-2);
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+    box-shadow: none;
   }
 }
 

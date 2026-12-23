@@ -1,0 +1,171 @@
+// =============================================================================
+// Self-hosted project fonts
+// -----------------------------------------------------------------------------
+// Font files live in `src/assets/fonts/`. Paths are resolved relative to this
+// partial by Angular's Sass/esbuild pipeline.
+// =============================================================================
+
+@font-face {
+  font-family: "iransans";
+  src: url("../../assets/fonts/iransans.eot");
+  src:
+    url("../../assets/fonts/iransans.woff") format("woff"),
+    url("../../assets/fonts/irsans.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shabnam-FD";
+  src: url("../../assets/fonts/Shabnam-FD.eot");
+  src:
+    url("../../assets/fonts/Shabnam-FD.woff") format("woff"),
+    url("../../assets/fonts/Shabnam-FD.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shabnam-FD";
+  src: url("../../assets/fonts/Shabnam-Light-FD.eot");
+  src:
+    url("../../assets/fonts/Shabnam-Light-FD.woff") format("woff"),
+    url("../../assets/fonts/Shabnam-Light-FD.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shabnam-FD";
+  src: url("../../assets/fonts/Shabnam-Bold-FD.eot");
+  src:
+    url("../../assets/fonts/Shabnam-Bold-FD.woff") format("woff"),
+    url("../../assets/fonts/Shabnam-Bold-FD.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../assets/fonts/EB_Garamond/EBGaramond-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../assets/fonts/EB_Garamond/EBGaramond-Italic-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+html {
+  position: relative;
+  top: 0;
+}
+
+body {
+  font-size-adjust: from-font;
+}
+
+// Keep EB Garamond as the heading font across both Persian and English contexts
+// (base/_root.scss overrides --ds-font-family-heading per :lang() with the body stack).
+:root,
+:where(:lang(fa)) {
+  --ds-font-family-heading: "EB Garamond", "iransans", "Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+:where(:lang(en)) {
+  --ds-font-family-base: "Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif;
+  --ds-font-family-heading: "EB Garamond", "Times New Roman", "Segoe UI", Arial, Helvetica, serif;
+}
+
+// Latin body standard: 0.96em scale for English document bodies and inline English runs
+// (excluding monospace code elements and preventing double-scaling on nested :lang(en)).
+body:lang(en),
+:where(:lang(fa) :lang(en):not(code, pre, kbd, samp, :lang(en) :lang(en))) {
+  font-size: 0.96em;
+}
+
+// General and English headings (including inline lang="en" runs inside headings and brand titles)
+:where(
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .ds-type-display,
+  .ds-type-h1,
+  .ds-type-h2,
+  .ds-type-h3,
+  .ds-type-h4,
+  .ds-type-h5,
+  .ds-type-h6
+) {
+  font-family: var(--ds-font-family-heading);
+
+  :where(:lang(en)) {
+    font-family: var(--ds-font-family-heading);
+    font-size: 1em;
+  }
+}
+
+:where(.app-header__brand, .fl-drawer-brand, .fl-footer__brand) {
+  font-family: var(--ds-font-family-heading);
+}
+
+// FontAwesome icons backed by src/assets/fonts-star/fontawesome-webfont.*
+.fa-brands,
+.fa-solid {
+  display: inline-block;
+  font-family: "FontAwesome";
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.fa-user::before {
+  content: "\f007";
+}
+
+.fa-bars::before {
+  content: "\f0c9";
+}
+
+.fa-times::before {
+  content: "\f00d";
+}
+
+.fa-instagram::before {
+  content: "\f16d";
+}
+
+.fa-twitter::before {
+  content: "\f099";
+}
+
+.fa-linkedin::before {
+  content: "\f0e1";
+}
+
+.fa-paper-plane::before {
+  content: "\f1d8";
+}
+
+.fa-envelope::before {
+  content: "\f0e0";
+}
+
+.fa-globe::before {
+  content: "\f0ac";
+}

@@ -40,13 +40,22 @@ $status-seeds: (
 // Font stacks. Load web fonts in the application (see typography.md);
 // this file only declares the stacks.
 $font-family-base: (
-  "Vazirmatn Variable",
-  "Vazirmatn",
-  Tahoma,
-  system-ui,
+  "iransans",
+  "Times New Roman",
+  "Segoe UI",
+  Arial,
+  Helvetica,
   sans-serif
 );
-$font-family-heading: null; // null = same as base
+$font-family-heading: (
+  "EB Garamond",
+  "iransans",
+  "Times New Roman",
+  "Segoe UI",
+  Arial,
+  Helvetica,
+  sans-serif
+);
 $font-family-mono: (
   ui-monospace,
   SFMono-Regular,
@@ -60,11 +69,22 @@ $font-family-mono: (
 // Per-language font stacks, applied through `:lang()`. Keys are BCP 47
 // language subtags.
 $font-families-by-lang: (
-  "fa": ("Vazirmatn Variable", "Vazirmatn", Tahoma, system-ui, sans-serif),
+  "fa": ("iransans", "Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif),
+  "en": ("Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif),
 );
 
-// Optional overrides of the type scale, e.g. ("md": 1.0625rem).
+// Optional overrides of the type scale (tuned for Persian iransans at 14px base).
 $font-size-overrides: (
+  "xs": 0.75rem,      // 12px
+  "sm": 0.8125rem,    // 13px
+  "md": 0.875rem,     // 14px
+  "lg": 1rem,         // 16px
+  "xl": 1.125rem,     // 18px
+  "2xl": 1.25rem,     // 20px
+  "3xl": 1.5rem,      // 24px
+  "4xl": 1.75rem,     // 28px
+  "5xl": 2.125rem,    // 34px
+  "6xl": 2.5rem,      // 40px
 );
 
 // -- Shape --------------------------------------------------------------------

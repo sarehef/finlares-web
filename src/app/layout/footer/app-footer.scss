@@ -21,6 +21,14 @@
   font-weight: ds.font-weight("semibold");
 }
 
+.social-media-icon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: ds.space(2);
+}
+
 .fl-social-link {
   display: inline-flex;
   align-items: center;
@@ -39,17 +47,17 @@
     box-shadow 180ms ease,
     transform 180ms ease;
 
-  .material-symbols-outlined {
-    font-size: 1.25rem;
+  i {
+    font-size: 1.15rem;
     line-height: 1;
   }
 
   &:hover,
   &:focus-visible {
     background: var(--bg-elevated);
-    border-color: var(--color-accent);
-    color: var(--color-primary);
-    box-shadow: 3px 3px 0 var(--color-accent);
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+    box-shadow: none;
     transform: translate(-1px, -1px);
   }
 }

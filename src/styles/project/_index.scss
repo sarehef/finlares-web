@@ -10,5 +10,6 @@
 // `ds-` classes here — record a deviation instead.
 // =============================================================================
 
-// @use "fonts";
+@use "../../assets/fonts-star/fontface-style";
+@use "fonts";
 // Hybrid brutalist/glassmorphism surface system lives in components/_surfaces.scss.

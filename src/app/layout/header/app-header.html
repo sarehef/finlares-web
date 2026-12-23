@@ -4,17 +4,35 @@
     <button
       #menuButton
       type="button"
-      class="btn btn-outline-secondary btn-sm d-lg-none"
+      class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2 d-lg-none"
       [attr.aria-expanded]="sidebarOpen()"
       [attr.aria-controls]="sidebarId()"
       (click)="menuToggle.emit()"
     >
-      منو
+      <i
+        class="fa-solid"
+        [class.fa-bars]="!sidebarOpen()"
+        [class.fa-times]="sidebarOpen()"
+        aria-hidden="true"
+      ></i>
+      <span>منو</span>
     </button>
 
-    <a class="app-header__brand d-none d-lg-inline-flex" routerLink="/" dir="ltr" lang="en">
-      <span class="app-header__mark" aria-hidden="true">F</span>
-      <span>FinLARES</span>
+    <a
+      class="app-header__brand d-none d-lg-inline-flex"
+      routerLink="/"
+      aria-label="فین لارس"
+      title="فین لارس"
+    >
+      <span class="app-header__logo">
+        <img
+          class="app-header__logo-img"
+          src="assets/logo.jpeg"
+          alt="فین لارس"
+          width="40"
+          height="40"
+        />
+      </span>
     </a>
   </div>
 
@@ -33,7 +51,7 @@
       aria-label="پروفایل کاربر"
       title="پروفایل کاربر"
     >
-      <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+      <i class="fa-solid fa-user" aria-hidden="true"></i>
     </a>
   </div>
 </div>

@@ -11,9 +11,16 @@
   </header>
 
   <aside #sidebar class="ds-shell__sidebar d-lg-none" [id]="sidebarId" aria-label="منوی موبایل">
-    <a class="fl-drawer-brand" routerLink="/" dir="ltr" lang="en">
-      <span class="app-header__mark" aria-hidden="true">F</span>
-      <span>FinLARES</span>
+    <a class="fl-drawer-brand" routerLink="/" aria-label="فین لارس" title="فین لارس">
+      <span class="fl-drawer-brand__logo">
+        <img
+          class="fl-drawer-brand__img"
+          src="assets/logo.jpeg"
+          alt="فین لارس"
+          width="40"
+          height="40"
+        />
+      </span>
     </a>
     <app-main-nav [items]="navItems" orientation="vertical" label="منوی اصلی موبایل" />
   </aside>
@@ -31,7 +38,7 @@
     <router-outlet />
   </main>
 
-  <footer class="ds-shell__footer">
+  <footer class="ds-shell__footer d-grid g-col-1 d-print-none">
     <app-footer />
   </footer>
 </div>

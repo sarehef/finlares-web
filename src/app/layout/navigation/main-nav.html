@@ -1,9 +1,12 @@
-<nav [attr.aria-label]="label()">
+<nav [attr.aria-label]="label()" [class.w-100]="orientation() === 'horizontal'">
   <ul
     class="nav nav-pills gap-2"
     [class.flex-column]="orientation() === 'vertical'"
     [class.flex-row]="orientation() === 'horizontal'"
     [class.align-items-center]="orientation() === 'horizontal'"
+    [class.justify-content-center]="orientation() === 'horizontal'"
+    [class.nav-fill]="orientation() === 'horizontal'"
+    [class.w-100]="orientation() === 'horizontal'"
     [class.fl-top-nav]="orientation() === 'horizontal'"
   >
     @for (item of items(); track item.path) {

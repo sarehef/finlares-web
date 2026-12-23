@@ -37,7 +37,9 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     const headerBrand = compiled.querySelector('header .app-header__brand');
-    expect(headerBrand?.textContent).toContain('FinLARES');
+    const headerLogo = headerBrand?.querySelector<HTMLImageElement>('img.app-header__logo-img');
+    expect(headerLogo?.getAttribute('src')).toBe('assets/logo.jpeg');
+    expect(headerBrand?.textContent?.trim()).toBe('');
     expect(headerBrand?.classList.contains('d-none')).toBe(true);
     expect(headerBrand?.classList.contains('d-lg-inline-flex')).toBe(true);
 
@@ -48,7 +50,7 @@ describe('App', () => {
       text: a.textContent?.trim(),
     }));
     expect(desktopLinks).toEqual([
-      { href: '/', text: 'خانه' },
+      { href: '/', text: 'فین لارس' },
       { href: '/analysts', text: 'بازارکده سیگنال' },
       { href: '/feed', text: 'فید و مقالات' },
       { href: '/about', text: 'درباره ما' },
@@ -61,7 +63,7 @@ describe('App', () => {
     expect(profileBtn?.getAttribute('href')).toBe('/profile');
     expect(profileBtn?.getAttribute('aria-label')).toBe('پروفایل کاربر');
     expect(profileBtn?.getAttribute('title')).toBe('پروفایل کاربر');
-    expect(profileBtn?.textContent?.trim()).toBe('account_circle');
+    expect(profileBtn?.querySelector('i')?.className).toBe('fa-solid fa-user');
     expect(compiled.querySelector('header')?.classList.contains('is-scrolled')).toBe(false);
   });
 
@@ -73,9 +75,11 @@ describe('App', () => {
     const drawer = compiled.querySelector('aside.ds-shell__sidebar');
     expect(drawer).toBeTruthy();
     const drawerBrand = drawer?.querySelector<HTMLAnchorElement>('a.fl-drawer-brand');
+    const drawerLogo = drawerBrand?.querySelector<HTMLImageElement>('img.fl-drawer-brand__img');
     const drawerNav = drawer?.querySelector('app-main-nav');
     expect(drawerBrand?.getAttribute('href')).toBe('/');
-    expect(drawerBrand?.textContent).toContain('FinLARES');
+    expect(drawerLogo?.getAttribute('src')).toBe('assets/logo.jpeg');
+    expect(drawerBrand?.textContent?.trim()).toBe('');
     expect(drawerNav).toBeTruthy();
     expect(
       Boolean(
@@ -86,12 +90,13 @@ describe('App', () => {
     ).toBe(true);
   });
 
-  it('should render a 2-column footer with social links using Material Symbols and no repeated nav links', async () => {
+  it('should render a print-hidden footer with FontAwesome social links and no repeated nav links', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
 
     const footer = compiled.querySelector('footer');
+    expect(footer?.classList.contains('d-print-none')).toBe(true);
     expect(footer?.textContent).toContain('FinLARES');
     expect(footer?.textContent).toContain('شبکه‌های اجتماعی');
     expect(footer?.textContent).toContain('تمامی حقوق محفوظ است');
@@ -101,18 +106,17 @@ describe('App', () => {
     }
 
     const socialLinks = Array.from(
-      footer?.querySelectorAll<HTMLAnchorElement>('a.fl-social-link') ?? [],
+      footer?.querySelectorAll<HTMLAnchorElement>('.social-media-icon a.fl-social-link') ?? [],
     ).map((a) => ({
-      href: a.getAttribute('href'),
       ariaLabel: a.getAttribute('aria-label'),
-      icon: a.querySelector('.material-symbols-outlined')?.textContent?.trim(),
+      target: a.getAttribute('target'),
+      iconClass: a.querySelector('i')?.className,
     }));
     expect(socialLinks).toEqual([
-      { href: '#', ariaLabel: 'تلگرام', icon: 'send' },
-      { href: '#', ariaLabel: 'وب‌سایت', icon: 'language' },
-      { href: '#', ariaLabel: 'ایمیل', icon: 'alternate_email' },
-      { href: '#', ariaLabel: 'تالار گفتگو و لینکدین', icon: 'forum' },
-      { href: '#', ariaLabel: 'اینستاگرام', icon: 'photo_camera' },
+      { ariaLabel: 'اینستاگرام', target: '_blank', iconClass: 'fa-brands fa-instagram' },
+      { ariaLabel: 'توییتر', target: '_blank', iconClass: 'fa-brands fa-twitter' },
+      { ariaLabel: 'لینکدین', target: '_blank', iconClass: 'fa-brands fa-linkedin' },
+      { ariaLabel: 'تلگرام', target: '_blank', iconClass: 'fa-brands fa-paper-plane' },
     ]);
   });
 });

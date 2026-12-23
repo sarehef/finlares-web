@@ -43,9 +43,11 @@ design:
       burgundy: "#922F4D"
       gold: "#C9A66B"
   typography:
-    font_family_base: '"Vazirmatn", Tahoma, system-ui, sans-serif'
+    font_family_base: '"iransans", "Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif'
+    font_family_heading: '"EB Garamond", "iransans", "Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif'
     fonts_by_locale:
-      fa: '"Vazirmatn", Tahoma, system-ui, sans-serif'
+      fa: '"iransans", "Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif'
+      en: '"Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif'
     font_loading: self-hosted
   shape: default
   density: comfortable

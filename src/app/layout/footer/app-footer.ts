@@ -2,23 +2,49 @@ import { Component } from '@angular/core';
 
 interface SocialLink {
   readonly id: string;
-  readonly icon: string;
+  readonly iconClass: string;
   readonly label: string;
   readonly href: string;
 }
 
-/** Two-column site footer with brand summary and social links using Material Symbols. */
+/** Site footer with brand summary and FontAwesome social links (backed by assets/fonts-star). */
 @Component({
   selector: 'app-footer',
   templateUrl: './app-footer.html',
   styleUrl: './app-footer.scss',
 })
 export class AppFooter {
+  protected readonly socialMedias = {
+    instagram: 'https://instagram.com/finlares',
+    twitter: 'https://twitter.com/finlares',
+    linkedin: 'https://linkedin.com/company/finlares',
+    telegram: 'https://t.me/finlares',
+  } as const;
+
   protected readonly socialLinks: readonly SocialLink[] = [
-    { id: 'telegram', icon: 'send', label: 'تلگرام', href: '#' },
-    { id: 'website', icon: 'language', label: 'وب‌سایت', href: '#' },
-    { id: 'email', icon: 'alternate_email', label: 'ایمیل', href: '#' },
-    { id: 'community', icon: 'forum', label: 'تالار گفتگو و لینکدین', href: '#' },
-    { id: 'instagram', icon: 'photo_camera', label: 'اینستاگرام', href: '#' },
+    {
+      id: 'instagram',
+      iconClass: 'fa-brands fa-instagram',
+      label: 'اینستاگرام',
+      href: this.socialMedias.instagram,
+    },
+    {
+      id: 'twitter',
+      iconClass: 'fa-brands fa-twitter',
+      label: 'توییتر',
+      href: this.socialMedias.twitter,
+    },
+    {
+      id: 'linkedin',
+      iconClass: 'fa-brands fa-linkedin',
+      label: 'لینکدین',
+      href: this.socialMedias.linkedin,
+    },
+    {
+      id: 'telegram',
+      iconClass: 'fa-brands fa-paper-plane',
+      label: 'تلگرام',
+      href: this.socialMedias.telegram,
+    },
   ];
 }

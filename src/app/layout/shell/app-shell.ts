@@ -36,7 +36,7 @@ export class AppShell {
   protected readonly isScrolled = signal(false);
 
   protected readonly navItems: readonly NavItem[] = [
-    { label: 'خانه', path: '/', exact: true },
+    { label: 'فین لارس', path: '/', exact: true },
     { label: 'بازارکده سیگنال', path: '/analysts' },
     { label: 'فید و مقالات', path: '/feed' },
     { label: 'درباره ما', path: '/about' },

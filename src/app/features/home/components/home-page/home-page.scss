@@ -1,26 +1,64 @@
 @use "abstracts" as ds;
 
-.fl-hero {
-  background-image:
-    radial-gradient(
-      42rem 24rem at 14% 18%,
-      color-mix(in srgb, var(--color-primary) 10%, transparent),
-      transparent 66%
-    ),
-    radial-gradient(
-      34rem 22rem at 86% 84%,
-      color-mix(in srgb, var(--color-accent) 16%, transparent),
-      transparent 66%
-    ),
-    radial-gradient(
-      26rem 18rem at 82% 12%,
-      color-mix(in srgb, var(--color-accent-2) 8%, transparent),
-      transparent 68%
-    );
+.fl-hero--fullbleed {
+  position: relative;
+  align-self: center;
+  inline-size: 100vw;
+  max-inline-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
 
-  @include ds.media-up("md") {
-    padding: ds.space(10);
-  }
+.fl-hero__split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  min-block-size: clamp(28rem, calc(100vh - var(--ds-header-height, 4rem)), 56rem);
+  min-block-size: clamp(28rem, calc(100dvh - var(--ds-header-height, 4rem)), 56rem);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+.fl-hero__panel {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+.fl-hero__panel--light {
+  justify-content: flex-end;
+  background: var(--color-primary);
+  color: var(--text-on-primary);
+}
+
+.fl-hero__panel--dark {
+  justify-content: flex-start;
+  background: var(--bg-primary);
+  color: var(--color-primary);
+}
+
+.fl-hero__word {
+  display: inline-block;
+  font-family: var(--ds-font-heading, "EB Garamond", Georgia, serif);
+  font-size: clamp(3rem, 9vw, 8.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  user-select: none;
 }
 
 .fl-hero__telegram {

@@ -28,6 +28,10 @@
   --color-loss: hsla(346, 77%, 50%, 1);
   --color-warning: hsla(38, 92%, 50%, 1);
   --color-info: hsla(199, 89%, 48%, 1);
+
+  /* Header height: 10% of viewport height (clamped for small/ultra-tall viewports) */
+  --ds-header-height: clamp(3.75rem, 10vh, 6rem);
+  --ds-header-height: clamp(3.75rem, 10dvh, 6rem);
 }
 
 // ==========================================
@@ -39,24 +43,29 @@ body {
   color: var(--text-primary);
   background-image:
     radial-gradient(
-      66rem 38rem at 80% -6%,
-      color-mix(in srgb, var(--color-primary) 10%, transparent),
+      58rem 34rem at 82% 4%,
+      color-mix(in srgb, var(--color-primary) 20%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      52rem 32rem at 12% 16%,
+      color-mix(in srgb, var(--color-accent) 28%, transparent),
       transparent 64%
     ),
     radial-gradient(
-      56rem 34rem at 14% 12%,
-      color-mix(in srgb, var(--color-accent) 16%, transparent),
+      44rem 28rem at 54% 48%,
+      color-mix(in srgb, var(--color-accent-2) 14%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      42rem 28rem at 18% 78%,
+      color-mix(in srgb, var(--color-accent) 18%, transparent),
       transparent 66%
     ),
     radial-gradient(
-      40rem 26rem at 52% 46%,
-      color-mix(in srgb, var(--color-accent-2) 6%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      48rem 30rem at 86% 94%,
-      color-mix(in srgb, var(--color-secondary) 8%, transparent),
-      transparent 70%
+      50rem 32rem at 86% 90%,
+      color-mix(in srgb, var(--color-secondary) 20%, transparent),
+      transparent 66%
     );
   background-attachment: fixed;
 }
@@ -69,13 +78,15 @@ body {
   --glass-bg: var(--bg-card);
   --glass-border: var(--color-primary);
 
-  background: var(--glass-bg);
-  border: 1px solid color-mix(in srgb, var(--glass-border) 16%, transparent);
-  border-block-start-color: color-mix(in srgb, var(--glass-border) 34%, transparent);
+  background: color-mix(in srgb, var(--glass-bg) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--glass-border) 22%, transparent);
+  border-block-start-color: color-mix(in srgb, var(--glass-border) 46%, transparent);
+  border-inline-start-color: color-mix(in srgb, var(--glass-border) 28%, transparent);
   border-radius: 16px;
   box-shadow:
-    0 8px 32px hsla(214, 55%, 2%, 0.34),
-    inset 0 1px 0 color-mix(in srgb, var(--color-primary) 16%, transparent);
+    0 12px 36px hsla(214, 60%, 2%, 0.42),
+    inset 0 1px 0 color-mix(in srgb, var(--color-primary) 28%, transparent),
+    inset 0 0 24px color-mix(in srgb, var(--color-primary) 5%, transparent);
   color: var(--text-primary);
   transition:
     background 220ms ease,
@@ -84,22 +95,30 @@ body {
     transform 220ms ease;
 
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    background: linear-gradient(
-      165deg,
-      color-mix(in srgb, var(--glass-bg) 82%, transparent) 0%,
-      color-mix(in srgb, var(--glass-bg) 68%, transparent) 100%
-    );
-    backdrop-filter: blur(18px) saturate(135%);
-    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    background:
+      linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--color-primary) 11%, transparent) 0%,
+        color-mix(in srgb, var(--color-primary) 3%, transparent) 42%,
+        transparent 100%
+      ),
+      linear-gradient(
+        165deg,
+        color-mix(in srgb, var(--glass-bg) 38%, transparent) 0%,
+        color-mix(in srgb, var(--glass-bg) 22%, transparent) 100%
+      );
+    backdrop-filter: blur(22px) saturate(165%) brightness(1.06);
+    -webkit-backdrop-filter: blur(22px) saturate(165%) brightness(1.06);
   }
 
   &:hover {
-    border-color: color-mix(in srgb, var(--color-accent) 44%, transparent);
-    border-block-start-color: color-mix(in srgb, var(--color-primary) 42%, transparent);
+    border-color: color-mix(in srgb, var(--glass-border) 34%, transparent);
+    border-block-start-color: color-mix(in srgb, var(--color-primary) 56%, transparent);
     box-shadow:
-      0 14px 40px hsla(214, 55%, 2%, 0.44),
-      0 0 24px -10px color-mix(in srgb, var(--color-accent) 32%, transparent),
-      inset 0 1px 0 color-mix(in srgb, var(--color-primary) 24%, transparent);
+      0 16px 44px hsla(214, 60%, 2%, 0.5),
+      0 0 28px -10px color-mix(in srgb, var(--color-accent) 36%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--color-primary) 38%, transparent),
+      inset 0 0 28px color-mix(in srgb, var(--color-primary) 8%, transparent);
 
     @media (prefers-reduced-motion: no-preference) {
       transform: translateY(-2px);
@@ -133,17 +152,11 @@ body {
   color: var(--text-primary);
   border: 1px solid var(--brutalist-border);
   border-radius: 4px;
-  box-shadow: 5px 5px 0 var(--brutalist-shadow);
+  box-shadow:
+    inset 3px 3px 0 color-mix(in srgb, var(--brutalist-shadow) 70%, transparent),
+    0 8px 22px -6px hsla(214, 55%, 2%, 0.42);
   padding: 24px;
-  transition:
-    transform 180ms ease,
-    box-shadow 180ms ease,
-    background 180ms ease;
-
-  &:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 7px 7px 0 var(--brutalist-shadow);
-  }
+  transition: background 180ms ease;
 
   &--elevated {
     --brutalist-bg: var(--bg-elevated);
@@ -164,6 +177,10 @@ body {
 // Hybrid Top-Navbar Shell, CTAs & Tables
 // ==========================================
 
+.ds-shell {
+  overflow-x: clip;
+}
+
 .ds-shell:has(> .ds-shell__sidebar) {
   grid-template-areas:
     "header"
@@ -173,32 +190,36 @@ body {
 }
 
 .ds-shell__header {
-  position: fixed;
+  position: sticky;
   inset-block-start: 0;
-  inset-inline: 0;
   inline-size: 100%;
+  min-block-size: var(--ds-header-height);
+  padding-block: clamp(0.75rem, 1.5vh, 1.25rem);
+  padding-block: clamp(0.75rem, 1.5dvh, 1.25rem);
   background: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  border-block-end: 1px solid transparent;
+  border-block-end: 2px solid transparent;
   box-shadow: none;
   transition:
-    background 220ms ease,
+    background-color 220ms ease,
     border-color 220ms ease,
     box-shadow 220ms ease,
     backdrop-filter 220ms ease;
 
   &.is-scrolled {
-    background: color-mix(in srgb, var(--bg-card) 86%, transparent);
-    backdrop-filter: blur(18px) saturate(135%);
-    -webkit-backdrop-filter: blur(18px) saturate(135%);
-    border-block-end-color: var(--border-default);
-    box-shadow: 0 8px 32px hsla(214, 55%, 2%, 0.42);
+    background-color: color-mix(in srgb, var(--bg-primary) 97%, #000);
+    backdrop-filter: blur(20px) saturate(135%);
+    -webkit-backdrop-filter: blur(20px) saturate(135%);
+    border-block-end-color: color-mix(in srgb, var(--bg-primary) 35%, #000);
+    box-shadow:
+      inset 15px 15px 40px color-mix(in srgb, var(--bg-primary) 65%, #000),
+      0 10px 32px hsla(214, 65%, 2%, 0.68);
   }
 }
 
 .ds-shell__main {
-  padding-block-start: calc(var(--ds-header-height, 4rem) + 2rem);
+  padding-block-start: 0;
   inline-size: 100%;
   max-inline-size: 84rem;
   margin-inline: auto;
@@ -245,7 +266,7 @@ body {
   .nav-link {
     border-radius: 4px;
     border: 1px solid transparent;
-    color: var(--text-secondary);
+    color: color-mix(in srgb, var(--text-primary) 82%, var(--text-secondary));
     font-weight: 500;
     white-space: nowrap;
     padding: 0.4rem 0.75rem;
@@ -256,16 +277,16 @@ body {
       box-shadow 180ms ease;
 
     &:hover {
-      color: var(--text-primary);
-      background: color-mix(in srgb, var(--bg-elevated) 60%, transparent);
-      border-color: color-mix(in srgb, var(--border-default) 80%, transparent);
+      color: var(--color-secondary);
+      background: transparent;
+      border-color: transparent;
     }
 
     &.active {
-      color: var(--text-primary);
-      background: var(--bg-elevated);
-      border-color: var(--color-accent);
-      box-shadow: 3px 3px 0 var(--color-accent);
+      color: var(--color-secondary);
+      background: color-mix(in srgb, var(--bg-elevated) 65%, transparent);
+      border-color: color-mix(in srgb, var(--color-secondary) 45%, transparent);
+      box-shadow: none;
       font-weight: 600;
     }
   }
@@ -303,13 +324,25 @@ body {
   border-block-end: 1px solid var(--border-default);
   color: var(--text-primary);
   text-decoration: none;
-  font-size: 1.125rem;
-  font-weight: 700;
-  white-space: nowrap;
 
-  &:hover,
-  &:focus-visible {
-    color: var(--color-primary);
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  &__img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.28);
   }
 }
 
@@ -335,28 +368,38 @@ h2,
   filter: drop-shadow(0 0 14px color-mix(in srgb, var(--color-primary) 18%, transparent));
 }
 
-// Primary brutalist CTAs
+// Buttons — flat Neo-Brutalist controls with subtle borders and no box-shadow
+.btn {
+  --bs-btn-border-color: color-mix(in srgb, var(--border-default) 55%, transparent);
+  box-shadow: none;
+
+  &:hover,
+  &:focus-visible,
+  &:active,
+  &.active {
+    box-shadow: none;
+  }
+}
+
 .btn-primary {
   border-radius: 4px;
   background: var(--color-primary);
   color: var(--text-on-primary);
-  border: 1px solid var(--color-accent);
-  box-shadow: 3px 3px 0 var(--color-accent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 42%, transparent);
+  box-shadow: none;
   font-weight: 600;
   transition:
     transform 180ms ease,
-    box-shadow 180ms ease,
-    background 180ms ease;
+    background 180ms ease,
+    border-color 180ms ease;
 
   &:hover,
   &:focus-visible {
     background: var(--color-primary);
     color: var(--text-on-primary);
-    border-color: var(--color-accent-2);
+    border-color: color-mix(in srgb, var(--color-accent-2) 55%, transparent);
     transform: translate(-1px, -1px);
-    box-shadow:
-      5px 5px 0 var(--color-accent-2),
-      0 0 24px -6px color-mix(in srgb, var(--color-primary) 34%, transparent);
+    box-shadow: none;
   }
 }
 
@@ -364,18 +407,18 @@ h2,
   border-radius: 4px;
   background: color-mix(in srgb, var(--bg-card) 72%, transparent);
   color: var(--color-primary);
-  border: 1px solid var(--color-accent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  box-shadow: none;
   transition:
     background 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease;
+    border-color 180ms ease;
 
   &:hover,
   &:focus-visible {
     background: var(--bg-elevated);
-    color: var(--text-primary);
-    border-color: var(--color-primary);
-    box-shadow: 3px 3px 0 var(--color-accent);
+    color: var(--color-primary);
+    border-color: color-mix(in srgb, var(--color-primary) 42%, transparent);
+    box-shadow: none;
   }
 }
 
@@ -383,13 +426,37 @@ h2,
   border-radius: 4px;
   background: color-mix(in srgb, var(--bg-card) 64%, transparent);
   color: var(--text-primary);
-  border: 1px solid var(--border-default);
+  border: 1px solid color-mix(in srgb, var(--border-default) 55%, transparent);
+  box-shadow: none;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
 
   &:hover,
   &:focus-visible {
-    background: var(--bg-elevated);
+    background: color-mix(in srgb, var(--bg-elevated) 72%, transparent);
     color: var(--text-primary);
-    border-color: var(--color-secondary);
+    border-color: color-mix(in srgb, var(--color-secondary) 45%, transparent);
+    box-shadow: none;
+  }
+}
+
+// Opt-in smooth primary fill on hover (not applied globally)
+.btn-fill {
+  transition:
+    background-color 280ms ease,
+    border-color 280ms ease,
+    color 280ms ease;
+
+  &.btn-primary,
+  &.btn-outline-primary {
+    &:hover,
+    &:focus-visible {
+      background-color: var(--color-primary);
+      border-color: color-mix(in srgb, var(--color-primary) 65%, transparent);
+      color: var(--text-on-primary);
+      box-shadow: none;
+    }
   }
 }
 
@@ -468,7 +535,6 @@ h2,
   }
 
   .glass-card:hover,
-  .brutalist-card:hover,
   .btn-primary:hover,
   .btn-primary:focus-visible {
     transform: none;
