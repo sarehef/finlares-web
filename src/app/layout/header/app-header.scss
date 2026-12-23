@@ -59,7 +59,7 @@
 
   &:hover,
   &:focus-visible {
-    color: ds.color-token("secondary");
+    color: var(--fl-color-accent);
   }
 }
 

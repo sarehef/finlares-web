@@ -1,4 +1,4 @@
-<div class="d-flex flex-column gap-6">
+<div class="fl-page-stack">
   <!-- Header -->
   <header class="d-flex flex-column gap-3 ds-measure">
     <div class="d-flex flex-wrap align-items-center gap-2">
@@ -23,7 +23,7 @@
             [class.fl-brutalist-card--gold]="solution.id === 'custom'"
           >
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-              <span class="fl-meta-tag fl-meta-tag--burgundy">{{ solution.phaseLabel }}</span>
+              <span class="fl-meta-tag">{{ solution.phaseLabel }}</span>
               @if (solution.technicalLabel) {
                 <code class="fl-meta-tag fl-meta-tag--gold" lang="en" dir="ltr">
                   {{ solution.technicalLabel }}
@@ -51,19 +51,21 @@
     </div>
   </section>
 
-  <!-- Target Audience Highlights -->
-  <section class="d-flex flex-column gap-3" aria-labelledby="b2b-audience-title">
-    <h2 id="b2b-audience-title" class="ds-type-h3 mb-0">مخاطبان سازمانی</h2>
+  <!-- Target Audience Highlights (Textured Primary Band) -->
+  <section class="fl-band fl-band--primary" aria-labelledby="b2b-audience-title">
+    <div class="fl-band__inner d-flex flex-column gap-4">
+      <h2 id="b2b-audience-title" class="ds-type-h2 mb-0">مخاطبان سازمانی</h2>
 
-    <div class="row row-cols-1 row-cols-md-3 g-4">
-      @for (point of audiencePoints; track point.id) {
-        <div class="col">
-          <article class="fl-glass-card fl-glass-card--burgundy h-100 d-flex flex-column gap-2 fl-audience-card">
-            <h3 class="ds-type-h5 mb-0">{{ point.title }}</h3>
-            <p class="ds-type-body-sm text-body-secondary mb-0">{{ point.description }}</p>
-          </article>
-        </div>
-      }
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        @for (point of audiencePoints; track point.id) {
+          <div class="col">
+            <article class="fl-glass-card h-100 d-flex flex-column gap-2 fl-audience-card">
+              <h3 class="ds-type-h5 mb-0">{{ point.title }}</h3>
+              <p class="ds-type-body-sm text-body-secondary mb-0">{{ point.description }}</p>
+            </article>
+          </div>
+        }
+      </div>
     </div>
   </section>
 

@@ -6,9 +6,15 @@
 // Built strictly on design-system tokens (`--ds-*` and `ds.*`).
 // =============================================================================
 
+@use "sass:color";
 @use "sass:map";
 @use "../config/project";
 @use "../abstracts" as ds;
+
+// Toned-down cold-pressed paper base derived from $brand-primary via modern Sass
+// color math (reduces glare next to the dark #0B0F14 canvas while keeping >10:1 ink contrast).
+$_band-paper-base: color.scale(color.mix(project.$brand-primary, project.$neutral-seed, 84%), $saturation: -12%);
+$_band-paper-card: color.mix(project.$brand-primary, $_band-paper-base, 48%);
 
 :root {
   color-scheme: dark;
@@ -33,25 +39,6 @@ body {
   background-color: ds.color-token("background");
   color: ds.color-token("text-primary");
   line-height: ds.line-height("relaxed");
-  // Fixed ambient light mesh derived from palette tokens so frosted glass
-  // cards visibly refract depth as the page scrolls.
-  background-image:
-    radial-gradient(
-      52rem 34rem at 82% 10%,
-      color-mix(in srgb, var(--fl-color-accent) 20%, transparent),
-      transparent 62%
-    ),
-    radial-gradient(
-      48rem 34rem at 14% 46%,
-      color-mix(in srgb, var(--fl-color-burgundy) 22%, transparent),
-      transparent 64%
-    ),
-    radial-gradient(
-      52rem 36rem at 76% 86%,
-      color-mix(in srgb, var(--fl-color-gold) 18%, transparent),
-      transparent 66%
-    );
-  background-attachment: fixed;
 }
 
 // Restrained heading weights (500-600) with comfortable Persian line-height.
@@ -60,34 +47,38 @@ body {
   line-height: ds.line-height("snug");
 }
 
+// Editorial Dusty Burgundy signature on primary page & section headings.
+.ds-type-h1,
+.ds-type-h2 {
+  color: var(--fl-color-burgundy);
+}
+
 // ==========================================
 // Soft Glassmorphism Surface System
 // ==========================================
 
-@mixin fl-soft-glass($opacity: 42%) {
-  background-color: color-mix(in srgb, ds.color-token("surface") 88%, transparent);
-  border: ds.border-width("thin") solid color-mix(in srgb, ds.color-token("text-primary") 14%, transparent);
-  border-block-start-color: color-mix(in srgb, ds.color-token("text-primary") 28%, transparent);
-  border-inline-start-color: color-mix(in srgb, ds.color-token("text-primary") 18%, transparent);
+@mixin fl-soft-glass($opacity: 84%) {
+  background-color: ds.color-token("surface");
+  border: ds.border-width("thin") solid color-mix(in srgb, ds.color-token("text-primary") 10%, transparent);
+  border-top-color: color-mix(in srgb, ds.color-token("text-primary") 18%, transparent);
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, ds.color-token("text-primary") 18%, transparent),
-    0 12px 32px color-mix(in srgb, ds.color-token("shadow") 36%, transparent);
+    inset 0 1px 0 color-mix(in srgb, ds.color-token("text-primary") 10%, transparent),
+    0 8px 24px color-mix(in srgb, ds.color-token("shadow") 30%, transparent);
 
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     background-color: color-mix(in srgb, ds.color-token("surface") $opacity, transparent);
     background-image: linear-gradient(
-      155deg,
-      color-mix(in srgb, ds.color-token("primary") 10%, transparent) 0%,
-      color-mix(in srgb, ds.color-token("primary") 3%, transparent) 38%,
-      transparent 72%
+      180deg,
+      color-mix(in srgb, ds.color-token("text-primary") 4%, transparent) 0%,
+      transparent 48%
     );
-    -webkit-backdrop-filter: blur(18px) saturate(145%) brightness(1.04);
-    backdrop-filter: blur(18px) saturate(145%) brightness(1.04);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
 }
 
 .fl-glass-card {
-  @include fl-soft-glass(40%);
+  @include fl-soft-glass(84%);
   border-radius: ds.radius("xl");
   padding: ds.space(5);
   color: ds.color-token("text-primary");
@@ -108,51 +99,21 @@ body {
   }
 
   &--elevated {
-    background-color: color-mix(in srgb, ds.color-token("surface-raised") 48%, transparent);
+    background-color: color-mix(in srgb, ds.color-token("surface-raised") 88%, transparent);
   }
 
-  &--accent {
-    border-color: color-mix(in srgb, var(--fl-color-accent) 28%, color-mix(in srgb, ds.color-token("text-primary") 12%, transparent));
-    border-block-start-color: color-mix(in srgb, ds.color-token("primary") 32%, transparent);
-  }
-
-  &--gold {
-    border: ds.border-width("thin") solid color-mix(in srgb, var(--fl-color-gold) 42%, transparent);
-    border-top: ds.border-width("medium") solid color-mix(in srgb, var(--fl-color-gold) 78%, transparent);
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--fl-color-gold) 28%, transparent),
-      0 12px 32px color-mix(in srgb, ds.color-token("shadow") 36%, transparent);
-
-    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      background-image: linear-gradient(
-        155deg,
-        color-mix(in srgb, var(--fl-color-gold) 16%, transparent) 0%,
-        color-mix(in srgb, var(--fl-color-gold) 5%, transparent) 42%,
-        transparent 75%
-      );
-    }
-  }
-
+  // Keep all card frames calm, neutral, and uniform; brand/premium colors live
+  // selectively in micro-tags, editorial highlights, and data segments.
+  &--accent,
+  &--gold,
   &--burgundy {
-    border: ds.border-width("thin") solid color-mix(in srgb, var(--fl-color-burgundy) 42%, transparent);
-    border-top: ds.border-width("medium") solid color-mix(in srgb, var(--fl-color-burgundy) 78%, transparent);
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--fl-color-burgundy) 28%, transparent),
-      0 12px 32px color-mix(in srgb, ds.color-token("shadow") 36%, transparent);
-
-    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      background-image: linear-gradient(
-        155deg,
-        color-mix(in srgb, var(--fl-color-burgundy) 16%, transparent) 0%,
-        color-mix(in srgb, var(--fl-color-burgundy) 5%, transparent) 42%,
-        transparent 75%
-      );
-    }
+    border-color: color-mix(in srgb, ds.color-token("text-primary") 12%, transparent);
+    border-top-color: color-mix(in srgb, ds.color-token("text-primary") 20%, transparent);
   }
 }
 
 .fl-brutalist-card {
-  @include fl-soft-glass(46%);
+  @include fl-soft-glass(88%);
   position: relative;
   color: ds.color-token("text-primary");
   border-radius: ds.radius("xl");
@@ -166,41 +127,13 @@ body {
   }
 
   &--elevated {
-    background-color: color-mix(in srgb, ds.color-token("surface-raised") 52%, transparent);
+    background-color: color-mix(in srgb, ds.color-token("surface-raised") 92%, transparent);
   }
 
-  &--gold {
-    border: ds.border-width("thin") solid color-mix(in srgb, var(--fl-color-gold) 44%, transparent);
-    border-top: ds.border-width("medium") solid color-mix(in srgb, var(--fl-color-gold) 80%, transparent);
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--fl-color-gold) 30%, transparent),
-      0 12px 32px color-mix(in srgb, ds.color-token("shadow") 36%, transparent);
-
-    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      background-image: linear-gradient(
-        155deg,
-        color-mix(in srgb, var(--fl-color-gold) 16%, transparent) 0%,
-        color-mix(in srgb, var(--fl-color-gold) 5%, transparent) 42%,
-        transparent 75%
-      );
-    }
-  }
-
+  &--gold,
   &--secondary {
-    border: ds.border-width("thin") solid color-mix(in srgb, var(--fl-color-burgundy) 44%, transparent);
-    border-top: ds.border-width("medium") solid color-mix(in srgb, var(--fl-color-burgundy) 80%, transparent);
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--fl-color-burgundy) 30%, transparent),
-      0 12px 32px color-mix(in srgb, ds.color-token("shadow") 36%, transparent);
-
-    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      background-image: linear-gradient(
-        155deg,
-        color-mix(in srgb, var(--fl-color-burgundy) 16%, transparent) 0%,
-        color-mix(in srgb, var(--fl-color-burgundy) 5%, transparent) 42%,
-        transparent 75%
-      );
-    }
+    border-color: color-mix(in srgb, ds.color-token("text-primary") 14%, transparent);
+    border-top-color: color-mix(in srgb, ds.color-token("text-primary") 22%, transparent);
   }
 }
 
@@ -214,12 +147,12 @@ article.fl-brutalist-card {
   }
 }
 
-// Interactive surface hover: quiet frosted lift without bounce.
+// Interactive surface hover: quiet surface step + Mineral Teal hairline accent.
 a.fl-glass-card:hover,
 .fl-surface-interactive:hover {
-  background-color: color-mix(in srgb, ds.color-token("surface-raised") 54%, transparent);
-  border-color: color-mix(in srgb, var(--fl-color-accent) 40%, color-mix(in srgb, ds.color-token("text-primary") 16%, transparent));
-  border-block-start-color: color-mix(in srgb, ds.color-token("primary") 42%, transparent);
+  background-color: color-mix(in srgb, ds.color-token("surface-raised") 92%, transparent);
+  border-color: color-mix(in srgb, var(--fl-color-accent) 38%, color-mix(in srgb, ds.color-token("text-primary") 12%, transparent));
+  border-top-color: color-mix(in srgb, var(--fl-color-accent) 48%, color-mix(in srgb, ds.color-token("text-primary") 16%, transparent));
 }
 
 // ==========================================
@@ -251,25 +184,19 @@ a.fl-glass-card:hover,
   }
 }
 
-// Quiet metadata tag (replaces noisy filled pills).
+// Quiet metadata tag unified on the Antique Gold (#B49A5A) base palette.
 .fl-meta-tag {
   display: inline-flex;
   align-items: center;
   gap: ds.space(1);
   padding: ds.space(1) ds.space(2);
   border-radius: ds.radius("sm");
-  border: ds.border-width("thin") solid ds.color-token("border");
-  background-color: ds.color-token("surface-sunken");
-  color: ds.color-token("text-secondary");
+  border: ds.border-width("thin") solid var(--fl-color-gold-border);
+  background-color: var(--fl-color-gold-subtle);
+  color: var(--fl-color-gold-text);
   font-size: ds.font-size("xs");
   font-weight: ds.font-weight("medium");
   line-height: 1.2;
-
-  &--burgundy {
-    background-color: var(--fl-color-burgundy-subtle);
-    border-color: var(--fl-color-burgundy-border);
-    color: var(--fl-color-burgundy-text);
-  }
 
   &--gold {
     background-color: var(--fl-color-gold-subtle);
@@ -350,19 +277,113 @@ a.fl-glass-card:hover,
 }
 
 .ds-shell__main {
-  padding-block: ds.space(6) ds.space(12);
+  padding-block: ds.space(8) ds.space(16);
   inline-size: 100%;
   max-inline-size: ds.content-width("wide");
   margin-inline: auto;
 
   @include ds.media-up("lg") {
-    padding-block: ds.space(8) ds.space(16);
+    padding-block: ds.space(10) ds.space(20);
   }
 
   // Remove top vertical padding only when a full-bleed hero banner is present
   // so the banner sits flush against the sticky header without affecting other pages.
   &:has(.fl-hero--fullbleed) {
     padding-block-start: 0;
+  }
+}
+
+// Consistent vertical rhythm between `<section>` blocks on internal pages.
+.fl-page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: ds.space(8);
+
+  @include ds.media-up("lg") {
+    gap: ds.space(12);
+  }
+}
+
+.fl-section-divider {
+  border-block-start: ds.border-width("thin") solid ds.color-token("border-subtle");
+}
+
+// ==========================================
+// Full-Bleed Textured Primary Section Band
+// ==========================================
+
+.fl-band {
+  inline-size: 100dvw;
+  margin-inline: calc(50% - 50dvw);
+  padding-block: ds.space("section-sm");
+
+  @include ds.media-up("lg") {
+    padding-block: ds.space("section");
+  }
+}
+
+.fl-band__inner {
+  inline-size: 100%;
+  max-inline-size: ds.content-width("wide");
+  margin-inline: auto;
+  padding-inline: ds.space("gutter-sm");
+
+  @include ds.media-up("lg") {
+    padding-inline: ds.space("gutter");
+  }
+}
+
+.fl-band--primary {
+  // Toned-down primary canvas with organic Cold-Pressed Paper texture & soft inset shadow.
+  background-color: $_band-paper-base;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)' opacity='0.14'/%3E%3C/svg%3E"),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, ds.color-token("on-primary") 5%, transparent) 0%,
+      transparent 16%,
+      transparent 84%,
+      color-mix(in srgb, ds.color-token("on-primary") 6%, transparent) 100%
+    );
+  background-size: 220px 220px, 100% 100%;
+  border-block: ds.border-width("thin") solid color-mix(in srgb, ds.color-token("on-primary") 16%, transparent);
+  box-shadow:
+    inset 0 14px 28px -14px color-mix(in srgb, ds.color-token("shadow") 30%, transparent),
+    inset 0 -14px 28px -14px color-mix(in srgb, ds.color-token("shadow") 30%, transparent);
+
+  // Scoped light-surface token overrides (WCAG 2.2 AA contrast on toned paper base).
+  --ds-color-text-primary: #{ds.color-token("on-primary")};
+  --ds-color-text-secondary: color-mix(in srgb, #{ds.color-token("on-primary")} 78%, transparent);
+  --ds-color-text-tertiary: color-mix(in srgb, #{ds.color-token("on-primary")} 64%, transparent);
+  --bs-body-color: #{ds.color-token("on-primary")};
+  --bs-secondary-color: color-mix(in srgb, #{ds.color-token("on-primary")} 78%, transparent);
+  --ds-color-surface: #{$_band-paper-card};
+  --ds-color-surface-raised: #{$_band-paper-card};
+  --ds-color-surface-sunken: color-mix(in srgb, #{$_band-paper-card} 86%, #{$_band-paper-base});
+  --ds-color-border: color-mix(in srgb, #{ds.color-token("on-primary")} 15%, transparent);
+  --ds-color-border-subtle: color-mix(in srgb, #{ds.color-token("on-primary")} 11%, transparent);
+  --ds-color-border-strong: color-mix(in srgb, #{ds.color-token("on-primary")} 24%, transparent);
+  --fl-color-burgundy: color-mix(in srgb, #{ds.color-token("secondary")} 62%, #{ds.color-token("on-primary")});
+  --fl-color-accent: color-mix(in srgb, #{map.get(project.$brand-extra, "accent")} 72%, #{ds.color-token("on-primary")});
+  --fl-color-gold-subtle: color-mix(in srgb, #{map.get(project.$brand-extra, "gold")} 18%, #{$_band-paper-card});
+  --fl-color-gold-border: color-mix(in srgb, #{map.get(project.$brand-extra, "gold")} 52%, #{ds.color-token("on-primary")});
+  --fl-color-gold-text: color-mix(in srgb, #{map.get(project.$brand-extra, "gold")} 42%, #{ds.color-token("on-primary")});
+
+  color: ds.color-token("text-primary");
+
+  .fl-glass-card,
+  .fl-brutalist-card {
+    background-color: color-mix(in srgb, #{$_band-paper-card} 74%, transparent);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, #{ds.palette("neutral", 50)} 36%, transparent) 0%,
+      transparent 55%
+    );
+    border-color: color-mix(in srgb, ds.color-token("on-primary") 14%, transparent);
+    border-top-color: color-mix(in srgb, #{ds.palette("neutral", 50)} 62%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, #{ds.palette("neutral", 50)} 55%, transparent),
+      0 6px 18px color-mix(in srgb, ds.color-token("shadow") 10%, transparent);
   }
 }
 

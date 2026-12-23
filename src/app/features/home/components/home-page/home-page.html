@@ -1,4 +1,4 @@
-<div class="d-flex flex-column gap-10 gap-lg-12">
+<div class="d-flex flex-column">
   <!-- Full-Width Two-Column Yin-Yang Hero Banner (Fin | Lares) -->
   <section
     class="banner fl-hero fl-hero--fullbleed d-print-none"
@@ -15,12 +15,12 @@
   </section>
 
   <!-- Asymmetric RTL Overview: Value Proposition + Audited Signal Ledger Preview -->
-  <section class="fl-intro" aria-labelledby="home-intro-title">
+  <section class="ds-section fl-intro" aria-labelledby="home-intro-title">
     <div class="fl-hero__grid">
       <div class="fl-hero__copy">
         <p class="fl-hero__eyebrow mb-0">
-          <span class="fl-meta-tag fl-meta-tag--burgundy">
-            <span class="fl-status-dot fl-status-dot--burgundy" aria-hidden="true"></span>
+          <span class="fl-meta-tag">
+            <span class="fl-status-dot fl-status-dot--gold" aria-hidden="true"></span>
             <bdi lang="en" dir="ltr">FinLARES</bdi>
             <span aria-hidden="true">·</span>
             <span>موتور هوش مالی مبتنی بر شواهد</span>
@@ -45,7 +45,7 @@
       </div>
 
       <!-- Hero Moment: Live-Coded Audited Signal Ledger -->
-      <aside class="fl-glass-card fl-glass-card--gold fl-glass-card--flush fl-ledger-preview" aria-label="پیش‌نمایش دفتر کل سیگنال‌های ممیزی‌شده">
+      <aside class="fl-glass-card fl-glass-card--flush fl-ledger-preview" aria-label="پیش‌نمایش دفتر کل سیگنال‌های ممیزی‌شده">
         <div class="fl-ledger-preview__head">
           <div class="d-flex align-items-center gap-2">
             <span class="fl-status-dot fl-status-dot--gold" aria-hidden="true"></span>
@@ -100,45 +100,47 @@
     </div>
   </section>
 
-  <!-- Core Engine Pipeline (Structured 3-Stage Ledger Strip) -->
-  <section class="d-flex flex-column gap-5" aria-labelledby="home-engine-title">
-    <div class="d-flex flex-column gap-2 ds-measure">
-      <h2 id="home-engine-title" class="ds-type-h2 mb-0">
-        موتور مشترک هوش مالی و راستی‌آزمایی استدلال
-      </h2>
-      <p class="ds-type-body text-body-secondary mb-0">
-        تمامی ماژول‌های <bdi lang="en" dir="ltr">FinLARES</bdi> بر پایه یک خط لوله تحلیل شفاف،
-        قابل بررسی و چندمرحله‌ای عمل می‌کنند.
-      </p>
-    </div>
+  <!-- Core Engine Pipeline (Textured Primary Band) -->
+  <section class="fl-band fl-band--primary" aria-labelledby="home-engine-title">
+    <div class="fl-band__inner d-flex flex-column gap-6">
+      <div class="d-flex flex-column gap-2 ds-measure">
+        <h2 id="home-engine-title" class="ds-type-h2 mb-0">
+          موتور مشترک هوش مالی و راستی‌آزمایی استدلال
+        </h2>
+        <p class="ds-type-body text-body-secondary mb-0">
+          تمامی ماژول‌های <bdi lang="en" dir="ltr">FinLARES</bdi> بر پایه یک خط لوله تحلیل شفاف،
+          قابل بررسی و چندمرحله‌ای عمل می‌کنند.
+        </p>
+      </div>
 
-    <div class="fl-glass-card fl-pipeline">
-      @for (item of engineCapabilities; track item.id) {
-        <article class="fl-pipeline__stage">
-          <div class="d-flex align-items-center justify-content-between gap-2">
-            <span class="fl-pipeline__step ds-numeric">۰{{ item.step | faNumber }}</span>
-            @if (item.technicalLabel) {
-              <code class="fl-meta-tag" lang="en" dir="ltr">{{ item.technicalLabel }}</code>
-            }
-          </div>
+      <div class="fl-glass-card fl-pipeline">
+        @for (item of engineCapabilities; track item.id) {
+          <article class="fl-pipeline__stage">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <span class="fl-pipeline__step ds-numeric">۰{{ item.step | faNumber }}</span>
+              @if (item.technicalLabel) {
+                <code class="fl-meta-tag" lang="en" dir="ltr">{{ item.technicalLabel }}</code>
+              }
+            </div>
 
-          <h3 class="ds-type-h4 mb-0">{{ item.title }}</h3>
-          <p class="ds-type-body-sm text-body-secondary mb-0">{{ item.description }}</p>
+            <h3 class="ds-type-h4 mb-0">{{ item.title }}</h3>
+            <p class="ds-type-body-sm text-body-secondary mb-0">{{ item.description }}</p>
 
-          <ul class="fl-pipeline__points list-unstyled d-flex flex-column gap-2 mb-0 mt-auto pt-3">
-            @for (point of item.highlights; track point) {
-              <li class="ds-type-caption text-body-secondary fl-audit-rule">
-                {{ point }}
-              </li>
-            }
-          </ul>
-        </article>
-      }
+            <ul class="fl-pipeline__points list-unstyled d-flex flex-column gap-2 mb-0 mt-auto pt-3">
+              @for (point of item.highlights; track point) {
+                <li class="ds-type-caption text-body-secondary fl-audit-rule">
+                  {{ point }}
+                </li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
     </div>
   </section>
 
   <!-- Product Channels & Enterprise Roadmap (Varied Layout Rhythm) -->
-  <section class="d-flex flex-column gap-6" aria-labelledby="home-roadmap-title">
+  <section class="ds-section d-flex flex-column gap-8 gap-lg-10" aria-labelledby="home-roadmap-title">
     <div class="d-flex flex-column gap-2 ds-measure">
       <h2 id="home-roadmap-title" class="ds-type-h2 mb-0">
         سرویس‌ها و کانال‌های <bdi lang="en" dir="ltr">FinLARES</bdi>
@@ -157,10 +159,7 @@
 
       <div class="ds-auto-grid">
         @for (channel of activeChannels; track channel.id) {
-          <article
-            class="fl-glass-card fl-surface-interactive d-flex flex-column gap-3 fl-channel-card--active"
-            [class.fl-glass-card--burgundy]="channel.id === 'feed'"
-          >
+          <article class="fl-glass-card fl-surface-interactive d-flex flex-column gap-3 fl-channel-card--active">
             <div class="d-flex align-items-center justify-content-between gap-2">
               <h4 class="ds-type-h5 mb-0">{{ channel.title }}</h4>
               <span class="fl-status-dot fl-status-dot--success" aria-hidden="true"></span>
@@ -192,32 +191,32 @@
         }
       </div>
     </div>
+  </section>
 
-    <!-- Upcoming / Enterprise Channels (Structured Ledger List — breaks 3x3 repetition) -->
-    <div class="d-flex flex-column gap-3">
-      <div class="d-flex align-items-center justify-content-between gap-2">
-        <h3 class="ds-type-h4 mb-0">راهکارهای سازمانی و مسیر توسعه</h3>
-        <span class="ds-type-caption text-body-secondary">در حال توسعه</span>
-      </div>
+  <!-- Upcoming / Enterprise Channels (Structured Ledger List) -->
+  <section class="ds-section fl-section-divider d-flex flex-column gap-5" aria-labelledby="home-upcoming-title">
+    <div class="d-flex align-items-center justify-content-between gap-2">
+      <h2 id="home-upcoming-title" class="ds-type-h2 mb-0">راهکارهای سازمانی و مسیر توسعه</h2>
+      <span class="ds-type-caption text-body-secondary">در حال توسعه</span>
+    </div>
 
-      <div class="fl-upcoming-list">
-        @for (channel of upcomingChannels; track channel.id) {
-          <article class="fl-glass-card fl-glass-card--gold fl-upcoming-row fl-channel-card--upcoming">
-            <div class="d-flex flex-column gap-1">
-              <div class="d-flex flex-wrap align-items-center gap-2">
-                <h4 class="ds-type-h5 mb-0">{{ channel.title }}</h4>
-                <span class="fl-meta-tag fl-meta-tag--gold">{{ channel.statusLabel }}</span>
-              </div>
-              <p class="ds-type-body-sm text-body-secondary mb-0">{{ channel.description }}</p>
+    <div class="fl-upcoming-list">
+      @for (channel of upcomingChannels; track channel.id) {
+        <article class="fl-glass-card fl-upcoming-row fl-channel-card--upcoming">
+          <div class="d-flex flex-column gap-1">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h3 class="ds-type-h5 mb-0">{{ channel.title }}</h3>
+              <span class="fl-meta-tag fl-meta-tag--gold">{{ channel.statusLabel }}</span>
             </div>
-            @if (channel.route && channel.actionLabel) {
-              <a class="btn btn-outline-secondary btn-sm text-nowrap flex-shrink-0" [routerLink]="channel.route">
-                {{ channel.actionLabel }}
-              </a>
-            }
-          </article>
-        }
-      </div>
+            <p class="ds-type-body-sm text-body-secondary mb-0">{{ channel.description }}</p>
+          </div>
+          @if (channel.route && channel.actionLabel) {
+            <a class="btn btn-outline-secondary btn-sm text-nowrap flex-shrink-0" [routerLink]="channel.route">
+              {{ channel.actionLabel }}
+            </a>
+          }
+        </article>
+      }
     </div>
   </section>
 </div>
