@@ -14,7 +14,7 @@
     </button>
   </app-empty-state>
 } @else {
-  <div class="table-responsive border rounded">
+  <div class="table-responsive border" tabindex="0" role="region" aria-label="جدول تاریخچه سیگنال‌ها">
     <table class="table table-hover align-middle mb-0">
       <thead class="table-group-divider">
         <tr>
@@ -33,7 +33,7 @@
         @for (signal of signals(); track signal.id) {
           <tr [attr.data-signal-status]="signal.status">
             <td class="text-nowrap">
-              <code class="ds-numeric" lang="en" dir="ltr">{{ signal.id }}</code>
+              <bdi lang="en" dir="ltr"><code class="ds-numeric">{{ signal.id }}</code></bdi>
             </td>
             <td class="text-nowrap ds-type-body-sm ds-numeric">
               {{ signal.timestampLabel }}
@@ -46,9 +46,9 @@
             <td class="text-nowrap">
               <div class="d-flex flex-column">
                 @if (signal.isLatinSymbol) {
-                  <span class="fw-semibold" lang="en" dir="ltr">{{ signal.symbol }}</span>
+                  <bdi class="fw-medium" lang="en" dir="ltr">{{ signal.symbol }}</bdi>
                 } @else {
-                  <span class="fw-semibold">{{ signal.symbol }}</span>
+                  <span class="fw-medium">{{ signal.symbol }}</span>
                 }
                 <span class="ds-type-caption text-body-secondary">{{ signal.symbolName }}</span>
               </div>
@@ -66,7 +66,7 @@
                 <span>{{ signal.referenceLevel }}</span>
                 <span class="text-body-secondary">{{ signal.outcomeSummary }}</span>
                 @if (signal.status === 'modified' && (signal.originalNote || signal.modificationNote)) {
-                  <div class="mt-1 p-2 border rounded bg-body-tertiary ds-type-caption">
+                  <div class="mt-2 fl-audit-rule fl-audit-rule--warning ds-type-caption">
                     @if (signal.originalNote) {
                       <div><strong>ثبت اولیه:</strong> {{ signal.originalNote }}</div>
                     }

@@ -23,6 +23,7 @@ export class ColorModeStore {
 
   setPreference(_preference: ColorModePreference): void {
     // Dark-only mode is active for this release.
+    void _preference;
     this.preference.set('dark');
   }
 

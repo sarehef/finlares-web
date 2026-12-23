@@ -65,20 +65,13 @@
   font-display: swap;
 }
 
+:root {
+  --fl-font-brand: "EB Garamond", "Times New Roman", Georgia, serif;
+}
+
 html {
   position: relative;
   top: 0;
-}
-
-body {
-  font-size-adjust: from-font;
-}
-
-// Keep EB Garamond as the heading font across both Persian and English contexts
-// (base/_root.scss overrides --ds-font-family-heading per :lang() with the body stack).
-:root,
-:where(:lang(fa)) {
-  --ds-font-family-heading: "EB Garamond", "iransans", "Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif;
 }
 
 :where(:lang(en)) {
@@ -86,39 +79,9 @@ body {
   --ds-font-family-heading: "EB Garamond", "Times New Roman", "Segoe UI", Arial, Helvetica, serif;
 }
 
-// Latin body standard: 0.96em scale for English document bodies and inline English runs
-// (excluding monospace code elements and preventing double-scaling on nested :lang(en)).
-body:lang(en),
-:where(:lang(fa) :lang(en):not(code, pre, kbd, samp, :lang(en) :lang(en))) {
-  font-size: 0.96em;
-}
-
-// General and English headings (including inline lang="en" runs inside headings and brand titles)
-:where(
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  .ds-type-display,
-  .ds-type-h1,
-  .ds-type-h2,
-  .ds-type-h3,
-  .ds-type-h4,
-  .ds-type-h5,
-  .ds-type-h6
-) {
-  font-family: var(--ds-font-family-heading);
-
-  :where(:lang(en)) {
-    font-family: var(--ds-font-family-heading);
-    font-size: 1em;
-  }
-}
-
+// Keep EB Garamond exclusively for English brand wordmarks.
 :where(.app-header__brand, .fl-drawer-brand, .fl-footer__brand) {
-  font-family: var(--ds-font-family-heading);
+  font-family: var(--fl-font-brand);
 }
 
 // FontAwesome icons backed by src/assets/fonts-star/fontawesome-webfont.*

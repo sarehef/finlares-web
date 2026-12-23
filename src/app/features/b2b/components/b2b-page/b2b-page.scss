@@ -1,8 +1,6 @@
 @use "abstracts" as ds;
 
-.fl-bullet {
-  inline-size: ds.space(2);
-  block-size: ds.space(2);
-  border-radius: ds.radius("circle");
-  background: var(--color-accent-2);
+// B2B page relies on shared `.fl-audit-rule`, `.fl-meta-tag`, and Bootstrap grid/flex utilities.
+:host {
+  display: block;
 }

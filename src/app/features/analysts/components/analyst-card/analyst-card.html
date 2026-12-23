@@ -1,5 +1,5 @@
 <a
-  class="glass-card glass-card--accent fl-analyst-card"
+  class="fl-glass-card fl-glass-card--accent fl-analyst-card"
   [routerLink]="['/analysts', analyst().id]"
   [attr.aria-label]="'مشاهده سیگنال‌های ' + analyst().name"
 >
@@ -16,7 +16,7 @@
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      stroke-width="2"
+      stroke-width="1.5"
       stroke-linecap="round"
       stroke-linejoin="round"
       aria-hidden="true"
@@ -51,7 +51,7 @@
   <!-- Market Tags -->
   <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" aria-label="بازارهای تحت پوشش">
     @for (market of analyst().markets; track market) {
-      <li class="badge bg-body-tertiary text-body border fl-market-tag">{{ market }}</li>
+      <li class="fl-meta-tag fl-market-tag">{{ market }}</li>
     }
   </ul>
 </a>

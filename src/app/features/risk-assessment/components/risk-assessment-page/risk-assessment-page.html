@@ -14,7 +14,7 @@
   @if (activeResult(); as result) {
     <!-- Result Panel (Brutalist Gold) -->
     <section
-      class="brutalist-card brutalist-card--gold fl-result-card"
+      class="fl-brutalist-card fl-brutalist-card--gold fl-result-card"
       [attr.data-risk-profile]="result.id"
       aria-labelledby="risk-result-title"
     >
@@ -45,7 +45,7 @@
 
         <div class="row row-cols-1 row-cols-md-2 g-3">
           <div class="col">
-            <div class="p-3 border rounded h-100 fl-constraint-box">
+            <div class="p-4 border rounded h-100 fl-constraint-box">
               <div class="ds-type-label mb-1">محدودیت نوسان</div>
               <p class="ds-type-body-sm text-body-secondary mb-0">
                 {{ result.maxVolatilityNote }}
@@ -53,7 +53,7 @@
             </div>
           </div>
           <div class="col">
-            <div class="p-3 border rounded h-100 fl-constraint-box">
+            <div class="p-4 border rounded h-100 fl-constraint-box">
               <div class="ds-type-label mb-1">قیود تخصیص دارایی</div>
               <p class="ds-type-body-sm text-body-secondary mb-0">
                 {{ result.exposureNote }}
@@ -78,7 +78,7 @@
     </section>
   } @else {
     <!-- Progress Indicator -->
-    <section class="glass-card glass-card--elevated p-4" aria-label="پیشرفت پاسخ‌دهی">
+    <section class="fl-glass-card fl-glass-card--elevated" aria-label="پیشرفت پاسخ‌دهی">
       <div class="d-flex flex-column gap-2">
         <div class="d-flex justify-content-between align-items-center ds-type-body-sm">
           <span>پیشرفت پاسخ‌دهی</span>
@@ -116,7 +116,7 @@
     <form class="d-flex flex-column gap-4" novalidate (submit)="onSubmit($event)">
       @for (question of questions; track question.id) {
         <fieldset
-          class="glass-card p-4 fl-question-card"
+          class="fl-glass-card fl-question-card"
           [class.fl-question-card--invalid]="isQuestionInvalid(question.id)"
         >
           <div class="d-flex flex-column gap-3">
@@ -133,7 +133,7 @@
             <div class="d-flex flex-column gap-2">
               @for (option of question.options; track option.id) {
                 <label
-                  class="fl-option border rounded p-3 d-flex align-items-start gap-3"
+                  class="fl-option border rounded p-4 d-flex align-items-start gap-3"
                   [class.fl-option--selected]="isSelected(question.id, option.score)"
                 >
                   <input

@@ -1,5 +1,5 @@
-<div class="d-flex flex-column gap-6 gap-lg-8">
-  <!-- Full-Width Two-Column Yin-Yang Hero Banner -->
+<div class="d-flex flex-column gap-10 gap-lg-12">
+  <!-- Full-Width Two-Column Yin-Yang Hero Banner (Fin | Lares) -->
   <section
     class="banner fl-hero fl-hero--fullbleed d-print-none"
     aria-labelledby="home-hero-title"
@@ -14,116 +14,202 @@
     </h1>
   </section>
 
-  <!-- Core Engine & Technical Edge Section (Brutalist Highlight Cards) -->
-  <section class="d-flex flex-column gap-4" aria-labelledby="home-engine-title">
+  <!-- Asymmetric RTL Overview: Value Proposition + Audited Signal Ledger Preview -->
+  <section class="fl-intro" aria-labelledby="home-intro-title">
+    <div class="fl-hero__grid">
+      <div class="fl-hero__copy">
+        <p class="fl-hero__eyebrow mb-0">
+          <bdi lang="en" dir="ltr">FinLARES</bdi>
+          <span aria-hidden="true">·</span>
+          <span>موتور هوش مالی مبتنی بر شواهد</span>
+        </p>
+
+        <h2 id="home-intro-title" class="fl-hero__title mb-0">
+          تصمیم‌گیری سرمایه‌گذاری با تاریخچه شفاف و قابل ممیزی
+        </h2>
+
+        <p class="ds-type-body text-body-secondary ds-measure mb-0">
+          تمامی سیگنال‌های تحلیلگران مجازی با مهر زمانی تغییرناپذیر ثبت می‌شوند؛ پروفایل ریسک شما
+          سنجیده می‌شود و ترکیب سبد پیش از نمایش توسط
+          <bdi lang="en" dir="ltr">JEV Verifier</bdi>
+          راستی‌آزمایی می‌گردد.
+        </p>
+
+        <div class="d-flex flex-wrap align-items-center gap-3 pt-2">
+          <a class="btn btn-primary" routerLink="/analysts">مشاهده بازارکده سیگنال</a>
+          <a class="btn btn-outline-primary" routerLink="/risk-assessment">ارزیابی پروفایل ریسک</a>
+        </div>
+      </div>
+
+      <!-- Hero Moment: Live-Coded Audited Signal Ledger -->
+      <aside class="fl-glass-card fl-glass-card--flush fl-ledger-preview" aria-label="پیش‌نمایش دفتر کل سیگنال‌های ممیزی‌شده">
+        <div class="fl-ledger-preview__head">
+          <div class="d-flex align-items-center gap-2">
+            <span class="fl-status-dot" aria-hidden="true"></span>
+            <span class="ds-type-label">دفتر کل سیگنال‌ها</span>
+          </div>
+          <code class="ds-type-caption text-body-secondary ds-numeric" lang="en" dir="ltr">
+            JEV · AUDIT LOG
+          </code>
+        </div>
+
+        <ul class="fl-ledger-preview__list list-unstyled mb-0">
+          @for (row of ledgerPreview; track row.id) {
+            <li
+              class="fl-ledger-preview__row fl-audit-rule"
+              [class.fl-audit-rule--success]="row.status === 'successful'"
+              [class.fl-audit-rule--warning]="row.status === 'modified'"
+              [class.fl-audit-rule--danger]="row.status === 'failed'"
+            >
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2 min-w-0">
+                  <strong class="ds-type-body-sm">{{ row.symbol }}</strong>
+                  <span class="ds-type-caption text-body-secondary">{{ row.market }}</span>
+                </div>
+                <span class="fl-meta-tag">
+                  <span
+                    class="fl-status-dot"
+                    [class.fl-status-dot--success]="row.status === 'successful'"
+                    [class.fl-status-dot--warning]="row.status === 'modified'"
+                    [class.fl-status-dot--danger]="row.status === 'failed'"
+                    aria-hidden="true"
+                  ></span>
+                  <span>{{ row.statusLabel }}</span>
+                </span>
+              </div>
+
+              <p class="ds-type-caption text-body-secondary mb-0">{{ row.note }}</p>
+
+              <div class="d-flex align-items-center justify-content-between gap-2 ds-type-caption text-body-tertiary ds-numeric">
+                <code lang="en" dir="ltr">{{ row.id }}</code>
+                <span>{{ row.timestamp }}</span>
+              </div>
+            </li>
+          }
+        </ul>
+
+        <div class="fl-ledger-preview__foot">
+          <span class="ds-type-caption text-body-secondary">
+            بدون گزینش نتایج · نمایش کامل سیگنال‌های موفق، اصلاح‌شده و ناموفق
+          </span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Core Engine Pipeline (Structured 3-Stage Ledger Strip) -->
+  <section class="d-flex flex-column gap-5" aria-labelledby="home-engine-title">
     <div class="d-flex flex-column gap-2 ds-measure">
       <h2 id="home-engine-title" class="ds-type-h2 mb-0">
-        موتور مشترک هوش مالی و مزیت فنی
+        موتور مشترک هوش مالی و راستی‌آزمایی استدلال
       </h2>
       <p class="ds-type-body text-body-secondary mb-0">
-        تمامی ماژول‌های <span lang="en" dir="ltr">FinLARES</span> بر پایه یک خط لوله تحلیل شفاف،
+        تمامی ماژول‌های <bdi lang="en" dir="ltr">FinLARES</bdi> بر پایه یک خط لوله تحلیل شفاف،
         قابل بررسی و چندمرحله‌ای عمل می‌کنند.
       </p>
     </div>
 
-    <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="fl-glass-card fl-pipeline">
       @for (item of engineCapabilities; track item.id) {
-        <div class="col">
-          <article
-            class="brutalist-card h-100 d-flex flex-column gap-3"
-            [class.brutalist-card--gold]="item.id === 'jev-verifier'"
-          >
-            <div class="d-flex align-items-center justify-content-between gap-2">
-              <span class="fl-step-badge ds-numeric" aria-hidden="true">
-                {{ item.step | faNumber }}
-              </span>
-              @if (item.technicalLabel) {
-                <span class="badge bg-body-tertiary text-body border" lang="en" dir="ltr">
-                  {{ item.technicalLabel }}
-                </span>
-              }
-            </div>
+        <article class="fl-pipeline__stage">
+          <div class="d-flex align-items-center justify-content-between gap-2">
+            <span class="fl-pipeline__step ds-numeric">۰{{ item.step | faNumber }}</span>
+            @if (item.technicalLabel) {
+              <code class="fl-meta-tag" lang="en" dir="ltr">{{ item.technicalLabel }}</code>
+            }
+          </div>
 
-            <h3 class="ds-type-h4 mb-0">{{ item.title }}</h3>
-            <p class="ds-type-body-sm text-body-secondary mb-0">{{ item.description }}</p>
+          <h3 class="ds-type-h4 mb-0">{{ item.title }}</h3>
+          <p class="ds-type-body-sm text-body-secondary mb-0">{{ item.description }}</p>
 
-            <ul class="list-unstyled d-flex flex-column gap-2 mb-0 mt-auto pt-2 border-top ds-type-body-sm">
-              @for (point of item.highlights; track point) {
-                <li class="d-flex align-items-start gap-2">
-                  <span class="fl-check-dot mt-2 flex-shrink-0" aria-hidden="true"></span>
-                  <span>{{ point }}</span>
-                </li>
-              }
-            </ul>
-          </article>
-        </div>
+          <ul class="fl-pipeline__points list-unstyled d-flex flex-column gap-2 mb-0 mt-auto pt-3">
+            @for (point of item.highlights; track point) {
+              <li class="ds-type-caption text-body-secondary fl-audit-rule">
+                {{ point }}
+              </li>
+            }
+          </ul>
+        </article>
       }
     </div>
   </section>
 
-  <!-- Product Channels & Services Section (Glassmorphic Cards) -->
-  <section class="d-flex flex-column gap-5" aria-labelledby="home-roadmap-title">
+  <!-- Product Channels & Enterprise Roadmap (Varied Layout Rhythm) -->
+  <section class="d-flex flex-column gap-6" aria-labelledby="home-roadmap-title">
     <div class="d-flex flex-column gap-2 ds-measure">
       <h2 id="home-roadmap-title" class="ds-type-h2 mb-0">
-        سرویس‌ها و کانال‌های <span lang="en" dir="ltr">FinLARES</span>
+        سرویس‌ها و کانال‌های <bdi lang="en" dir="ltr">FinLARES</bdi>
       </h2>
       <p class="ds-type-body text-body-secondary mb-0">
         دسترسی یکپارچه به بازارکده سیگنال، فید بازار، مدیریت سبد و خدمات سازمانی.
       </p>
     </div>
 
+    <!-- Active Channels -->
     <div class="d-flex flex-column gap-3">
-      <div class="d-flex align-items-center gap-2">
+      <div class="d-flex align-items-center justify-content-between gap-2">
         <h3 class="ds-type-h4 mb-0">امکانات فعال</h3>
-        <span class="badge text-bg-primary">در دسترس</span>
+        <span class="ds-type-caption text-body-secondary">قابل استفاده در نسخه فعلی</span>
       </div>
 
-      <div class="row row-cols-1 row-cols-md-3 g-4">
+      <div class="ds-auto-grid">
         @for (channel of activeChannels; track channel.id) {
-          <div class="col">
-            <article class="glass-card glass-card--accent h-100 p-4 d-flex flex-column gap-3 fl-channel-card--active">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <span class="badge text-bg-primary">{{ channel.statusLabel }}</span>
-              </div>
+          <article class="fl-glass-card fl-surface-interactive d-flex flex-column gap-3 fl-channel-card--active">
+            <div class="d-flex align-items-center justify-content-between gap-2">
               <h4 class="ds-type-h5 mb-0">{{ channel.title }}</h4>
-              <p class="ds-type-body-sm text-body-secondary mb-0">{{ channel.description }}</p>
-              @if (channel.route && channel.actionLabel) {
-                <div class="mt-auto pt-2">
-                  <a class="btn btn-outline-primary btn-sm" [routerLink]="channel.route">
-                    {{ channel.actionLabel }}
-                  </a>
-                </div>
-              }
-            </article>
-          </div>
+              <span class="fl-status-dot fl-status-dot--success" aria-hidden="true"></span>
+            </div>
+            <p class="ds-type-body-sm text-body-secondary mb-0">{{ channel.description }}</p>
+            @if (channel.route && channel.actionLabel) {
+              <div class="mt-auto pt-3 border-top">
+                <a class="fl-inline-action" [routerLink]="channel.route">
+                  <span>{{ channel.actionLabel }}</span>
+                  <svg
+                    class="fl-icon-directional"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            }
+          </article>
         }
       </div>
     </div>
 
+    <!-- Upcoming / Enterprise Channels (Structured Ledger List — breaks 3x3 repetition) -->
     <div class="d-flex flex-column gap-3">
-      <div class="d-flex align-items-center gap-2">
-        <h3 class="ds-type-h4 mb-0">راهکارهای سازمانی و توسعه</h3>
-        <span class="badge text-bg-secondary">به‌زودی</span>
+      <div class="d-flex align-items-center justify-content-between gap-2">
+        <h3 class="ds-type-h4 mb-0">راهکارهای سازمانی و مسیر توسعه</h3>
+        <span class="ds-type-caption text-body-secondary">در حال توسعه</span>
       </div>
 
-      <div class="row row-cols-1 row-cols-md-3 g-4">
+      <div class="fl-upcoming-list">
         @for (channel of upcomingChannels; track channel.id) {
-          <div class="col">
-            <article class="glass-card glass-card--gold h-100 p-4 d-flex flex-column gap-3 fl-channel-card--upcoming">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <span class="badge text-bg-secondary">{{ channel.statusLabel }}</span>
+          <article class="fl-glass-card fl-upcoming-row fl-channel-card--upcoming">
+            <div class="d-flex flex-column gap-1">
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <h4 class="ds-type-h5 mb-0">{{ channel.title }}</h4>
+                <span class="fl-meta-tag">{{ channel.statusLabel }}</span>
               </div>
-              <h4 class="ds-type-h5 mb-0">{{ channel.title }}</h4>
               <p class="ds-type-body-sm text-body-secondary mb-0">{{ channel.description }}</p>
-              @if (channel.route && channel.actionLabel) {
-                <div class="mt-auto pt-2">
-                  <a class="btn btn-outline-secondary btn-sm" [routerLink]="channel.route">
-                    {{ channel.actionLabel }}
-                  </a>
-                </div>
-              }
-            </article>
-          </div>
+            </div>
+            @if (channel.route && channel.actionLabel) {
+              <a class="btn btn-outline-secondary btn-sm text-nowrap flex-shrink-0" [routerLink]="channel.route">
+                {{ channel.actionLabel }}
+              </a>
+            }
+          </article>
         }
       </div>
     </div>

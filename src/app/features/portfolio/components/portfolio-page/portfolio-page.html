@@ -3,7 +3,7 @@
   <header class="d-flex flex-column gap-3 ds-measure">
     <div class="d-flex flex-wrap align-items-center gap-2">
       <h1 class="ds-type-h1 mb-0">سبد سرمایه‌گذاری</h1>
-      <span class="badge text-bg-secondary">پنل اختصاصی</span>
+      <span class="fl-meta-tag">پنل اختصاصی</span>
     </div>
     <p class="ds-type-body text-body-secondary mb-0">
       مدیریت و بررسی ترکیب وزنی دارایی‌ها متناسب با پروفایل ریسک انتخاب‌شده در حساب کاربری شما.
@@ -12,7 +12,7 @@
 
   @if (!hasStoredProfile()) {
     <div
-      class="glass-card glass-card--accent p-4 d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3"
+      class="fl-glass-card fl-glass-card--accent d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3"
       role="status"
     >
       <span class="ds-type-body-sm">
@@ -26,7 +26,7 @@
   }
 
   <!-- Risk Profile Switcher (Brutalist) -->
-  <section class="brutalist-card brutalist-card--elevated" aria-labelledby="portfolio-switcher-title">
+  <section class="fl-brutalist-card fl-brutalist-card--elevated" aria-labelledby="portfolio-switcher-title">
     <div class="d-flex flex-column gap-3">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
         <h2 id="portfolio-switcher-title" class="ds-type-h5 mb-0">انتخاب پروفایل ریسک</h2>
@@ -58,11 +58,11 @@
   </section>
 
   <!-- Allocation Stacked Bar (Glassmorphism) -->
-  <section class="glass-card glass-card--accent p-4" aria-labelledby="portfolio-bar-title">
+  <section class="fl-glass-card fl-glass-card--accent" aria-labelledby="portfolio-bar-title">
     <div class="d-flex flex-column gap-3">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
         <h2 id="portfolio-bar-title" class="ds-type-h4 mb-0">ترکیب وزنی دارایی‌ها</h2>
-        <span class="badge bg-body-tertiary text-body border ds-numeric">
+        <span class="fl-meta-tag ds-numeric">
           مجموع وزن: {{ totalWeight() | faNumber }}٪
         </span>
       </div>
@@ -98,7 +98,7 @@
   <section class="d-flex flex-column gap-3" aria-labelledby="portfolio-table-title">
     <h2 id="portfolio-table-title" class="ds-type-h3 mb-0">جزئیات تخصیص دارایی‌ها</h2>
 
-    <div class="table-responsive border rounded">
+    <div class="table-responsive border" tabindex="0" role="region" aria-label="جدول جزئیات تخصیص دارایی‌ها">
       <table class="table table-hover align-middle mb-0">
         <thead class="table-group-divider">
           <tr>
@@ -142,24 +142,26 @@
   </section>
 
   <!-- Constraint Check Card (Glassmorphism Gold) -->
-  <section class="glass-card glass-card--gold p-4 fl-verifier-card" aria-labelledby="portfolio-constraints-title">
+  <section class="fl-glass-card fl-glass-card--gold fl-verifier-card" aria-labelledby="portfolio-constraints-title">
     <div class="d-flex flex-column gap-3">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div class="d-flex flex-wrap align-items-center gap-2">
           <h2 id="portfolio-constraints-title" class="ds-type-h4 mb-0">
             بررسی سازگاری استدلال و قیود سبد
           </h2>
-          <span class="badge bg-body-tertiary text-body border" lang="en" dir="ltr">JEV Verifier</span>
+          <code class="fl-meta-tag" lang="en" dir="ltr">JEV Verifier</code>
         </div>
-        <span class="badge text-bg-primary">همه قیود تایید شد</span>
+        <span class="fl-meta-tag">
+          <span class="fl-status-dot fl-status-dot--success" aria-hidden="true"></span>
+          <span>همه قیود تایید شد</span>
+        </span>
       </div>
 
       <div class="row row-cols-1 row-cols-md-2 g-3">
         @for (check of allocation().constraintChecks; track check.id) {
           <div class="col">
-            <div class="p-3 border rounded h-100 fl-check-item">
+            <div class="p-4 border rounded h-100 fl-check-item fl-audit-rule fl-audit-rule--success">
               <div class="d-flex align-items-center gap-2 mb-1">
-                <span class="badge text-bg-primary" aria-hidden="true">تایید</span>
                 <span class="ds-type-label">{{ check.label }}</span>
               </div>
               <p class="ds-type-caption text-body-secondary mb-0">{{ check.detail }}</p>

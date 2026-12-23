@@ -13,47 +13,42 @@
 // =============================================================================
 
 // -- Brand colors -------------------------------------------------------------
-// Any valid CSS color. Each seed generates a full 50–950 palette.
-$brand-primary: #DDF6FA;
-$brand-secondary: #A9DCE5;
+// Restrained institutional dark palette: off-white primary action on dark,
+// single mineral-teal accent, deep ink-slate neutral ramp.
+$brand-primary: #E6F1F5;
+$brand-secondary: #38A3A5;
 
-// Optional additional brand palettes, e.g. ("accent": #c2410c).
-// Generated palettes become available as `palette("burgundy", 500)`.
+// Single disciplined accent palette derived from the institutional ledger world.
 $brand-extra: (
-  "burgundy": #922F4D,
-  "gold": #C9A66B,
+  "accent": #38A3A5,
 );
 
-// Neutral (gray) seed. Low-chroma colors give a neutral ramp; a slightly
-// tinted seed gives a "warm" or "cool" gray family.
-$neutral-seed: #0B1722;
+// Neutral (ink-slate) seed.
+$neutral-seed: #111720;
 
-// Status seeds.
+// Status seeds (toned down to sit quietly inside the ink-slate ramp).
 $status-seeds: (
-  "success": #34D7B4,
-  "warning": #E2B560,
-  "danger": #D16B7C,
-  "info": #7BC8F0,
+  "success": #4CC38A,
+  "warning": #D9A441,
+  "danger": #E55360,
+  "info": #6BB5D9,
 );
 
 // -- Typography ---------------------------------------------------------------
 // Font stacks. Load web fonts in the application (see typography.md);
 // this file only declares the stacks.
 $font-family-base: (
-  "iransans",
-  "Times New Roman",
-  "Segoe UI",
-  Arial,
-  Helvetica,
+  "Vazirmatn Variable",
+  "Vazirmatn",
+  Tahoma,
+  system-ui,
   sans-serif
 );
 $font-family-heading: (
-  "EB Garamond",
-  "iransans",
-  "Times New Roman",
-  "Segoe UI",
-  Arial,
-  Helvetica,
+  "Vazirmatn Variable",
+  "Vazirmatn",
+  Tahoma,
+  system-ui,
   sans-serif
 );
 $font-family-mono: (
@@ -69,22 +64,23 @@ $font-family-mono: (
 // Per-language font stacks, applied through `:lang()`. Keys are BCP 47
 // language subtags.
 $font-families-by-lang: (
-  "fa": ("iransans", "Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif),
+  "fa": ("Vazirmatn Variable", "Vazirmatn", Tahoma, system-ui, sans-serif),
   "en": ("Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif),
 );
 
-// Optional overrides of the type scale (tuned for Persian iransans at 14px base).
+// Calibrated type scale for Vazirmatn Variable (optically ~12% larger than Latin
+// sans-serifs; 15px body matches 16px Latin visually while keeping headings crisp).
 $font-size-overrides: (
   "xs": 0.75rem,      // 12px
   "sm": 0.8125rem,    // 13px
-  "md": 0.875rem,     // 14px
+  "md": 0.9375rem,    // 15px
   "lg": 1rem,         // 16px
   "xl": 1.125rem,     // 18px
   "2xl": 1.25rem,     // 20px
   "3xl": 1.5rem,      // 24px
   "4xl": 1.75rem,     // 28px
   "5xl": 2.125rem,    // 34px
-  "6xl": 2.5rem,      // 40px
+  "6xl": 2.625rem,    // 42px
 );
 
 // -- Shape --------------------------------------------------------------------
@@ -111,52 +107,53 @@ $enabled-themes: (
 // Per-theme overrides of semantic tokens (see tokens/_semantic.scss for the
 // list of keys).
 $semantic-overrides: (
-  "dark": ("background": #040B14,
-    "surface": #0B1722,
-    "surface-subtle": #07111C,
-    "surface-raised": #10232F,
-    "surface-sunken": #03080F,
-    "border": #1D3542,
-    "border-subtle": #132531,
-    "border-strong": #2A4B5C,
-    "border-interactive": #456F82,
-    "text-primary": #F4F5F3,
-    "text-secondary": #9BAEB5,
-    "text-tertiary": #849AA3,
-    "text-link": #DDF6FA,
-    "text-link-hover": #A9DCE5,
-    "primary": #DDF6FA,
-    "primary-hover": #C3EDF5,
-    "primary-active": #A9DCE5,
-    "on-primary": #07131A,
-    "primary-subtle": #10232F,
-    "primary-text": #DDF6FA,
-    "primary-border": #2A4B5C,
-    "secondary": #A9DCE5,
-    "secondary-hover": #C3EDF5,
-    "secondary-active": #DDF6FA,
-    "on-secondary": #07131A,
-    "secondary-subtle": #0D202B,
-    "secondary-text": #A9DCE5,
-    "secondary-border": #1D3542,
-    "success": #34D7B4,
-    "success-subtle": #0B2524,
-    "success-text": #80E9D1,
-    "success-border": #1A4D48,
-    "warning": #E2B560,
-    "warning-subtle": #251F16,
-    "warning-text": #F0D399,
-    "warning-border": #4E3E22,
-    "danger": #D16B7C,
-    "danger-subtle": #27151D,
-    "danger-text": #EBA8B4,
-    "danger-border": #582736,
-    "info": #7BC8F0,
-    "info-subtle": #0C2332,
-    "info-text": #B2DDF5,
-    "info-border": #1E4961,
-    "focus-ring": #DDF6FA,
-    "highlight-bg": #163242,
+  "dark": (
+    "background": #0B0F14,
+    "surface": #111720,
+    "surface-subtle": #0E131B,
+    "surface-raised": #18212E,
+    "surface-sunken": #070A0F,
+    "border": #1E2937,
+    "border-subtle": #161F2B,
+    "border-strong": #2A394C,
+    "border-interactive": #566B82,
+    "text-primary": #EEF2F6,
+    "text-secondary": #9BA8B8,
+    "text-tertiary": #7E8E9F,
+    "text-link": #E6F1F5,
+    "text-link-hover": #38A3A5,
+    "primary": #E6F1F5,
+    "primary-hover": #D2E5EC,
+    "primary-active": #BBD7E1,
+    "on-primary": #091017,
+    "primary-subtle": #14202C,
+    "primary-text": #E6F1F5,
+    "primary-border": #2B3D50,
+    "secondary": #38A3A5,
+    "secondary-hover": #46B5B7,
+    "secondary-active": #2D8A8C,
+    "on-secondary": #071316,
+    "secondary-subtle": #0E2226,
+    "secondary-text": #7ED0D2,
+    "secondary-border": #1D454A,
+    "success": #4CC38A,
+    "success-subtle": #0E241C,
+    "success-text": #7EDBB0,
+    "success-border": #1C4A38,
+    "warning": #D9A441,
+    "warning-subtle": #241D10,
+    "warning-text": #E8C57B,
+    "warning-border": #4A3A1B,
+    "danger": #E55360,
+    "danger-subtle": #281217,
+    "danger-text": #F0959E,
+    "danger-border": #54222A,
+    "info": #6BB5D9,
+    "info-subtle": #0F202B,
+    "info-text": #A2D2EA,
+    "info-border": #1E4257,
+    "focus-ring": #38A3A5,
+    "highlight-bg": #172A36,
   ),
 );
 

@@ -11,10 +11,10 @@ describe('App', () => {
         matches: false,
         media: query,
         onchange: null,
-        addListener: () => {},
-        removeListener: () => {},
-        addEventListener: () => {},
-        removeEventListener: () => {},
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
         dispatchEvent: () => false,
       }),
     });
@@ -63,7 +63,7 @@ describe('App', () => {
     expect(profileBtn?.getAttribute('href')).toBe('/profile');
     expect(profileBtn?.getAttribute('aria-label')).toBe('پروفایل کاربر');
     expect(profileBtn?.getAttribute('title')).toBe('پروفایل کاربر');
-    expect(profileBtn?.querySelector('i')?.className).toBe('fa-solid fa-user');
+    expect(profileBtn?.querySelector('svg')).toBeTruthy();
     expect(compiled.querySelector('header')?.classList.contains('is-scrolled')).toBe(false);
   });
 
@@ -90,7 +90,7 @@ describe('App', () => {
     ).toBe(true);
   });
 
-  it('should render a print-hidden footer with FontAwesome social links and no repeated nav links', async () => {
+  it('should render a print-hidden footer with SVG social links and no repeated nav links', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
@@ -106,17 +106,18 @@ describe('App', () => {
     }
 
     const socialLinks = Array.from(
-      footer?.querySelectorAll<HTMLAnchorElement>('.social-media-icon a.fl-social-link') ?? [],
+      footer?.querySelectorAll<HTMLAnchorElement>('.fl-social-list a.fl-social-link') ?? [],
     ).map((a) => ({
       ariaLabel: a.getAttribute('aria-label'),
       target: a.getAttribute('target'),
-      iconClass: a.querySelector('i')?.className,
+      social: a.getAttribute('data-social'),
+      hasSvg: Boolean(a.querySelector('svg')),
     }));
     expect(socialLinks).toEqual([
-      { ariaLabel: 'اینستاگرام', target: '_blank', iconClass: 'fa-brands fa-instagram' },
-      { ariaLabel: 'توییتر', target: '_blank', iconClass: 'fa-brands fa-twitter' },
-      { ariaLabel: 'لینکدین', target: '_blank', iconClass: 'fa-brands fa-linkedin' },
-      { ariaLabel: 'تلگرام', target: '_blank', iconClass: 'fa-brands fa-paper-plane' },
+      { ariaLabel: 'اینستاگرام', target: '_blank', social: 'instagram', hasSvg: true },
+      { ariaLabel: 'توییتر', target: '_blank', social: 'twitter', hasSvg: true },
+      { ariaLabel: 'لینکدین', target: '_blank', social: 'linkedin', hasSvg: true },
+      { ariaLabel: 'تلگرام', target: '_blank', social: 'telegram', hasSvg: true },
     ]);
   });
 });

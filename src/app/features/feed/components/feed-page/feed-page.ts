@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
-import { FaNumberPipe } from '../../../../shared/pipes/fa-number.pipe';
+import { FaNumberPipe } from '../../../../shared/pipes/fa-number-pipe';
 import { FeedCategory } from '../../models/feed.model';
 import { FeedData } from '../../services/feed-data';
 

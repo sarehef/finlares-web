@@ -1,68 +1,179 @@
 @use "abstracts" as ds;
 
 .fl-hero--fullbleed {
-  position: relative;
   align-self: center;
-  inline-size: 100vw;
+  inline-size: 100dvw;
   max-inline-size: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  outline: 0;
-  box-shadow: none;
-  overflow: hidden;
+  margin-block-start: 0;
+  overflow: clip;
 }
 
 .fl-hero__split {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
-  min-block-size: clamp(28rem, calc(100vh - var(--ds-header-height, 4rem)), 56rem);
-  min-block-size: clamp(28rem, calc(100dvh - var(--ds-header-height, 4rem)), 56rem);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  box-shadow: none;
+  min-block-size: clamp(28rem, calc(100dvh - var(--ds-header-height, #{ds.layout-size("header-height")})), 56rem);
 }
 
 .fl-hero__panel {
   display: flex;
   align-items: center;
   min-inline-size: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  outline: 0;
-  box-shadow: none;
 }
 
 .fl-hero__panel--light {
   justify-content: flex-end;
-  background: var(--color-primary);
-  color: var(--text-on-primary);
+  background-color: ds.color-token("primary");
+  color: ds.color-token("on-primary");
 }
 
 .fl-hero__panel--dark {
   justify-content: flex-start;
-  background: var(--bg-primary);
-  color: var(--color-primary);
+  background-color: ds.color-token("background");
+  color: ds.color-token("primary");
 }
 
 .fl-hero__word {
   display: inline-block;
-  font-family: var(--ds-font-heading, "EB Garamond", Georgia, serif);
+  font-family: var(--fl-font-brand, "EB Garamond", Georgia, serif);
   font-size: clamp(3rem, 9vw, 8.5rem);
-  font-weight: 700;
+  font-weight: ds.font-weight("semibold");
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: ds.letter-spacing("tight");
   user-select: none;
 }
 
-.fl-hero__telegram {
-  cursor: default;
+.fl-intro {
+  padding-block: ds.space(2) ds.space(4);
+}
+
+.fl-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: ds.space(8);
+  align-items: center;
+
+  @include ds.media-up("lg") {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: ds.space(10);
+  }
+}
+
+.fl-hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: ds.space(4);
+}
+
+.fl-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: ds.space(2);
+  font-size: ds.font-size("xs");
+  font-weight: ds.font-weight("medium");
+  color: ds.color-token("secondary-text");
+}
+
+.fl-hero__title {
+  font-size: clamp(#{ds.font-size("3xl")}, 3.2vw, #{ds.font-size("5xl")});
+  font-weight: ds.font-weight("semibold");
+  line-height: ds.line-height("snug");
+  color: ds.color-token("text-primary");
+  max-inline-size: 22ch;
+}
+
+// Hero Moment: Audited Signal Ledger Preview (inherits soft glass from `.fl-glass-card`)
+.fl-ledger-preview {
+  overflow: hidden;
+}
+
+.fl-ledger-preview__head,
+.fl-ledger-preview__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: ds.space(3);
+  padding: ds.space(4) ds.space(5);
+  background-color: ds.color-token("surface-sunken");
+}
+
+.fl-ledger-preview__head {
+  border-block-end: ds.border-width("thin") solid ds.color-token("border");
+}
+
+.fl-ledger-preview__foot {
+  border-block-start: ds.border-width("thin") solid ds.color-token("border");
+}
+
+.fl-ledger-preview__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.fl-ledger-preview__row {
+  display: flex;
+  flex-direction: column;
+  gap: ds.space(2);
+  padding: ds.space(4) ds.space(5);
+  border-block-end: ds.border-width("thin") solid ds.color-token("border-subtle");
+
+  &:last-child {
+    border-block-end: 0;
+  }
+}
+
+// 3-Stage Engine Pipeline (inherits soft glass from `.fl-glass-card`)
+.fl-pipeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: ds.space(2);
+  overflow: hidden;
+
+  @include ds.media-up("md") {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: ds.space(3);
+  }
+}
+
+.fl-pipeline__stage {
+  display: flex;
+  flex-direction: column;
+  gap: ds.space(3);
+  margin: ds.space(2);
+  padding: ds.space(5);
+  border: ds.border-width("thin") solid ds.color-token("border-subtle");
+  border-radius: ds.radius("lg");
+  background-color: color-mix(in srgb, ds.color-token("surface-sunken") 45%, transparent);
+
+  @include ds.media-up("md") {
+    padding: ds.space(6);
+  }
+}
+
+.fl-pipeline__step {
+  font-family: var(--ds-font-family-mono);
+  font-size: ds.font-size("sm");
+  font-weight: ds.font-weight("medium");
+  color: ds.color-token("secondary-text");
+}
+
+.fl-pipeline__points {
+  border-block-start: ds.border-width("thin") solid ds.color-token("border-subtle");
+}
+
+.fl-inline-action {
+  display: inline-flex;
+  align-items: center;
+  gap: ds.space(2);
+  font-size: ds.font-size("sm");
+  font-weight: ds.font-weight("medium");
+  color: ds.color-token("text-primary");
+  text-decoration: none;
+  transition: color ds.duration("fast") var(--fl-ease);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--fl-color-accent);
+  }
 }
 
 .fl-icon-directional {
@@ -71,33 +182,22 @@
   }
 }
 
-.fl-step-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: ds.space(8);
-  block-size: ds.space(8);
-  border-radius: 4px;
-  background: var(--color-primary);
-  color: var(--text-on-primary);
-  border: 1px solid var(--color-accent);
-  box-shadow: 3px 3px 0 var(--color-accent-2);
-  font-weight: 700;
-  font-size: ds.font-size("sm");
-  font-variant-numeric: tabular-nums lining-nums;
+.fl-upcoming-list {
+  display: flex;
+  flex-direction: column;
+  gap: ds.space(3);
 }
 
-.fl-check-dot {
-  inline-size: ds.space(2);
-  block-size: ds.space(2);
-  border-radius: ds.radius("circle");
-  background: var(--color-accent-2);
-}
+.fl-upcoming-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: ds.space(3);
+  padding: ds.space(5) ds.space(6);
 
-.fl-channel-card--active {
-  border-block-start: 2px solid var(--color-accent);
-}
-
-.fl-channel-card--upcoming {
-  border-block-start: 2px solid var(--color-accent-2);
+  @include ds.media-up("md") {
+    flex-direction: row;
+    align-items: center;
+  }
 }

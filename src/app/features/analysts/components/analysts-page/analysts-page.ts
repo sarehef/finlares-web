@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
-import { FaNumberPipe } from '../../../../shared/pipes/fa-number.pipe';
+import { FaNumberPipe } from '../../../../shared/pipes/fa-number-pipe';
 import { AnalystsStore } from '../../services/analysts-store';
 import { AnalystCard } from '../analyst-card/analyst-card';
 

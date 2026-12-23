@@ -2,7 +2,7 @@ import { Component, OnInit, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
-import { FaNumberPipe } from '../../../../shared/pipes/fa-number.pipe';
+import { FaNumberPipe } from '../../../../shared/pipes/fa-number-pipe';
 import { AnalystsStore, StatusFilter } from '../../services/analysts-store';
 import { SignalHistoryTable } from '../signal-history-table/signal-history-table';
 

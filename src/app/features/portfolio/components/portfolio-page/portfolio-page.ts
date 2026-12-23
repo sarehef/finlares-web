@@ -2,7 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { RiskProfileId, RiskProfileStore } from '../../../../core/services/risk-profile-store';
-import { FaNumberPipe } from '../../../../shared/pipes/fa-number.pipe';
+import { FaNumberPipe } from '../../../../shared/pipes/fa-number-pipe';
 import {
   AssetClassId,
   AssetRiskLevel,

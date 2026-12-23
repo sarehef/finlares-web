@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import {
   DOCUMENT,
   Component,
@@ -24,7 +25,7 @@ import { MainNav } from '../navigation/main-nav';
  */
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, AppHeader, MainNav, AppFooter],
+  imports: [NgOptimizedImage, RouterOutlet, RouterLink, AppHeader, MainNav, AppFooter],
   templateUrl: './app-shell.html',
   host: {
     '(document:keydown.escape)': 'closeSidebar()',

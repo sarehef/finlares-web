@@ -12,7 +12,7 @@ describe('HomePage', () => {
     }).compileComponents();
   });
 
-  it('should render borderless two-column Yin-Yang hero banner with only Fin and Lares', async () => {
+  it('should render the two-column Yin-Yang Fin|Lares hero banner and the audited signal ledger preview', async () => {
     const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
@@ -29,10 +29,12 @@ describe('HomePage', () => {
     expect(panels[1]?.classList.contains('fl-hero__panel--dark')).toBe(true);
     expect(panels[1]?.textContent?.trim()).toBe('Lares');
 
-    expect(hero?.querySelectorAll('a, button, p').length).toBe(0);
+    const intro = el.querySelector('.fl-intro');
+    expect(intro?.querySelectorAll('a.btn').length).toBe(2);
+    expect(intro?.querySelectorAll('.fl-ledger-preview__row').length).toBe(3);
   });
 
-  it('should render all three engine capability cards', async () => {
+  it('should render all three engine capability stages', async () => {
     const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
@@ -43,13 +45,13 @@ describe('HomePage', () => {
     expect(text).toContain('LLM-as-a-Judge');
   });
 
-  it('should render active and enterprise glass channel cards without disclaimer banner', async () => {
+  it('should render active and enterprise channel sections without disclaimer banner', async () => {
     const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
-    expect(el.querySelectorAll('.fl-channel-card--active.glass-card').length).toBe(3);
-    expect(el.querySelectorAll('.fl-channel-card--upcoming.glass-card').length).toBe(3);
+    expect(el.querySelectorAll('.fl-channel-card--active.fl-glass-card').length).toBe(3);
+    expect(el.querySelectorAll('.fl-channel-card--upcoming.fl-glass-card').length).toBe(3);
     expect(el.querySelector('app-disclaimer-banner')).toBeNull();
   });
 });

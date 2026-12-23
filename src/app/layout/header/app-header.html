@@ -1,5 +1,5 @@
 <div class="app-header__inner">
-  <!-- Start column (right in RTL): mobile menu toggle (hidden logo below lg) + desktop brand -->
+  <!-- Start column (right in RTL): mobile menu toggle + desktop brand -->
   <div class="app-header__start">
     <button
       #menuButton
@@ -9,12 +9,38 @@
       [attr.aria-controls]="sidebarId()"
       (click)="menuToggle.emit()"
     >
-      <i
-        class="fa-solid"
-        [class.fa-bars]="!sidebarOpen()"
-        [class.fa-times]="sidebarOpen()"
-        aria-hidden="true"
-      ></i>
+      @if (sidebarOpen()) {
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      } @else {
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6h16" />
+          <path d="M4 12h16" />
+          <path d="M4 18h16" />
+        </svg>
+      }
       <span>منو</span>
     </button>
 
@@ -27,21 +53,22 @@
       <span class="app-header__logo">
         <img
           class="app-header__logo-img"
-          src="assets/logo.jpeg"
+          ngSrc="assets/logo.jpeg"
           alt="فین لارس"
           width="40"
           height="40"
+          priority
         />
       </span>
     </a>
   </div>
 
-  <!-- Center column: centered primary navigation links -->
+  <!-- Center column: primary navigation links -->
   <div class="app-header__center d-none d-lg-flex">
     <app-main-nav [items]="items()" orientation="horizontal" label="منوی اصلی دسکتاپ" />
   </div>
 
-  <!-- End column (left in RTL): user profile icon button -->
+  <!-- End column (left in RTL): user profile link -->
   <div class="app-header__end">
     <a
       class="app-header__profile"
@@ -51,7 +78,20 @@
       aria-label="پروفایل کاربر"
       title="پروفایل کاربر"
     >
-      <i class="fa-solid fa-user" aria-hidden="true"></i>
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
     </a>
   </div>
 </div>

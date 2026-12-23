@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component, ElementRef, inject, input, output, viewChild } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -11,7 +12,7 @@ import { MainNav } from '../navigation/main-nav';
  */
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive, MainNav],
+  imports: [NgOptimizedImage, RouterLink, RouterLinkActive, MainNav],
   templateUrl: './app-header.html',
   styleUrl: './app-header.scss',
 })

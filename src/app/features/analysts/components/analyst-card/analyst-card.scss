@@ -11,27 +11,18 @@
   justify-content: space-between;
   gap: ds.space(4);
   block-size: 100%;
-  padding: ds.space(5);
+  min-block-size: ds.space(24);
   text-decoration: none;
-  color: var(--text-primary);
+  color: ds.color-token("text-primary");
   transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease;
-
-  @include ds.media-up("sm") {
-    aspect-ratio: 1 / 1;
-  }
+    background-color ds.duration("fast") var(--fl-ease),
+    border-color ds.duration("fast") var(--fl-ease);
 
   &:hover {
-    color: var(--text-primary);
-
-    @media (prefers-reduced-motion: no-preference) {
-      transform: translateY(-3px);
-    }
+    color: ds.color-token("text-primary");
 
     .fl-analyst-arrow {
-      color: var(--color-primary);
+      color: var(--fl-color-accent);
     }
   }
 }
@@ -43,22 +34,21 @@
   flex-shrink: 0;
   inline-size: ds.space(10);
   block-size: ds.space(10);
-  border-radius: 4px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--color-accent);
-  box-shadow: 3px 3px 0 var(--color-accent-2);
-  color: var(--color-primary);
-  font-weight: 700;
+  border-radius: ds.radius("lg");
+  background-color: ds.color-token("surface-sunken");
+  border: ds.border-width("thin") solid ds.color-token("border-strong");
+  color: ds.color-token("text-primary");
+  font-weight: ds.font-weight("medium");
   font-size: ds.font-size("sm");
 }
 
 .fl-analyst-name {
-  color: var(--text-primary);
+  color: ds.color-token("text-primary");
 }
 
 .fl-analyst-arrow {
-  color: var(--text-secondary);
-  transition: color 180ms ease;
+  color: ds.color-token("text-tertiary");
+  transition: color ds.duration("fast") var(--fl-ease);
 
   :dir(rtl) & {
     transform: scaleX(-1);
@@ -71,7 +61,7 @@
   gap: ds.space(2);
   margin: 0;
   padding-block: ds.space(3);
-  border-block: 1px solid var(--border-default);
+  border-block: ds.border-width("thin") solid ds.color-token("border-subtle");
 }
 
 .fl-metric-cell {
@@ -83,30 +73,20 @@
 
 .fl-metric-label {
   font-size: ds.font-size("xs");
-  font-weight: 400;
-  color: var(--text-secondary);
+  font-weight: ds.font-weight("regular");
+  color: ds.color-token("text-secondary");
   white-space: nowrap;
 }
 
 .fl-metric-value {
   margin: 0;
   font-size: ds.font-size("lg");
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--color-primary);
+  font-weight: ds.font-weight("semibold");
+  line-height: ds.line-height("tight");
+  color: ds.color-token("text-primary");
   white-space: nowrap;
 }
 
 .fl-market-tag {
-  font-size: ds.font-size("xs");
-  font-weight: 500;
   white-space: nowrap;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fl-analyst-card,
-  .fl-analyst-arrow {
-    transition: none;
-    transform: none !important;
-  }
 }

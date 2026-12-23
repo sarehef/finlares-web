@@ -1,50 +1,43 @@
 @use "abstracts" as ds;
 
 .fl-question-card--invalid {
-  border-color: var(--color-loss);
+  border-color: ds.color-token("danger");
 }
 
 .fl-option {
+  --bs-border-color: #{ds.color-token("border")};
   cursor: pointer;
-  background: color-mix(in srgb, var(--bg-primary) 64%, transparent);
-  border-color: var(--border-default) !important;
+  background-color: ds.color-token("surface-sunken");
   transition:
-    border-color 180ms ease,
-    background 180ms ease;
+    border-color ds.duration("fast") var(--fl-ease),
+    background-color ds.duration("fast") var(--fl-ease);
 
   &:hover {
-    border-color: var(--color-accent) !important;
-    background: color-mix(in srgb, var(--bg-elevated) 72%, transparent);
+    --bs-border-color: #{ds.color-token("border-interactive")};
+    background-color: ds.color-token("surface-raised");
   }
 }
 
 .fl-option--selected {
-  border-color: var(--color-accent) !important;
-  background: color-mix(in srgb, var(--color-accent) 14%, var(--bg-elevated));
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-primary) 16%, transparent);
+  --bs-border-color: var(--fl-color-accent);
+  background-color: ds.color-token("surface-raised");
 }
 
 .fl-progress {
-  block-size: ds.space(3);
+  block-size: ds.space(2);
   border-radius: ds.radius("pill");
-  background: var(--bg-primary);
-  border: 1px solid color-mix(in srgb, var(--color-primary) 18%, var(--border-default));
+  background-color: ds.color-token("surface-sunken");
+  border: ds.border-width("thin") solid ds.color-token("border");
   overflow: hidden;
-  box-shadow: inset 0 1px 4px color-mix(in srgb, var(--bg-primary) 85%, transparent);
 }
 
 .fl-progress__bar {
   border-radius: ds.radius("pill");
-  background: linear-gradient(
-    90deg,
-    var(--color-accent) 0%,
-    var(--color-primary) 100%
-  );
-  box-shadow: 0 0 18px -2px color-mix(in srgb, var(--color-primary) 54%, transparent);
-  transition: inline-size 220ms ease;
+  background-color: var(--fl-color-accent);
+  transition: inline-size ds.duration("base") var(--fl-ease);
 }
 
 .fl-constraint-box {
-  background: color-mix(in srgb, var(--bg-primary) 64%, transparent);
-  border-color: var(--border-default) !important;
+  --bs-border-color: #{ds.color-token("border")};
+  background-color: ds.color-token("surface-sunken");
 }

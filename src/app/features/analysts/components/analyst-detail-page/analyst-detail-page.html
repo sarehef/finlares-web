@@ -7,13 +7,13 @@
 
   @if (analyst(); as profile) {
     <!-- Analyst Summary Header (Brutalist Gold) -->
-    <header class="brutalist-card brutalist-card--gold">
+    <header class="fl-brutalist-card fl-brutalist-card--gold">
       <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center gap-4">
         <div class="d-flex flex-column gap-3">
           <h1 class="ds-type-h1 mb-0">{{ profile.name }}</h1>
           <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" aria-label="بازارهای تحت پوشش">
             @for (market of profile.markets; track market) {
-              <li class="badge bg-body-tertiary text-body border">{{ market }}</li>
+              <li class="fl-meta-tag">{{ market }}</li>
             }
           </ul>
         </div>
@@ -42,7 +42,7 @@
     </header>
 
     <!-- Status Filter -->
-    <section class="glass-card glass-card--elevated p-4" aria-label="فیلتر وضعیت سیگنال‌ها">
+    <section class="fl-glass-card fl-glass-card--elevated" aria-label="فیلتر وضعیت سیگنال‌ها">
       <div class="d-flex flex-column gap-2">
         <span id="detail-status-filter-label" class="ds-type-label">فیلتر بر اساس وضعیت</span>
         <div
@@ -60,7 +60,7 @@
               (click)="store.selectStatus(opt.value)"
             >
               <span>{{ opt.label }}</span>
-              <span class="badge bg-body-tertiary text-body border ms-1 ds-numeric">
+              <span class="ms-2 opacity-75 ds-numeric">
                 {{ countForStatus(opt.value) | faNumber }}
               </span>
             </button>

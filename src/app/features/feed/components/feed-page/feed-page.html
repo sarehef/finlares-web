@@ -7,7 +7,7 @@
   </header>
 
   <!-- Category Filters (Brutalist) -->
-  <section class="brutalist-card brutalist-card--elevated" aria-label="فیلتر دسته‌بندی مقالات">
+  <section class="fl-brutalist-card fl-brutalist-card--elevated" aria-label="فیلتر دسته‌بندی مقالات">
     <div class="d-flex flex-wrap gap-2" role="group" aria-label="دسته‌بندی‌ها">
       @for (category of categories; track category) {
         <button
@@ -40,9 +40,9 @@
       <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         @for (article of filteredArticles(); track article.id) {
           <div class="col">
-            <article class="glass-card glass-card--accent h-100 p-4 d-flex flex-column gap-3">
+            <article class="fl-glass-card fl-glass-card--accent h-100 d-flex flex-column gap-3">
               <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-                <span class="badge text-bg-secondary">{{ article.category }}</span>
+                <span class="fl-meta-tag">{{ article.category }}</span>
                 <span class="ds-type-caption text-body-secondary ds-numeric">
                   {{ article.readMinutes | faNumber }} دقیقه مطالعه
                 </span>

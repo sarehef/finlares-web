@@ -23,7 +23,7 @@
     }
     @case ('success') {
       <!-- KPI Summary Bar (Brutalist) -->
-      <section class="brutalist-card brutalist-card--elevated" aria-label="خلاصه آمار تحلیلگران">
+      <section class="fl-brutalist-card fl-brutalist-card--elevated" aria-label="خلاصه آمار تحلیلگران">
         <dl class="row row-cols-3 g-3 mb-0">
           <div class="col">
             <dt class="ds-type-caption text-body-secondary fw-normal text-nowrap">تعداد تحلیلگران</dt>
@@ -46,13 +46,11 @@
         </dl>
       </section>
 
-      <!-- Compact Square Analysts Grid -->
+      <!-- Analysts Auto-Grid -->
       <section aria-label="فهرست تحلیلگران">
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        <div class="ds-auto-grid">
           @for (analyst of store.analysts(); track analyst.id) {
-            <div class="col">
-              <app-analyst-card [analyst]="analyst" />
-            </div>
+            <app-analyst-card [analyst]="analyst" />
           }
         </div>
       </section>

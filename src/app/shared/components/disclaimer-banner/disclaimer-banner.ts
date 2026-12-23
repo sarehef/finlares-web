@@ -4,25 +4,25 @@ export type DisclaimerTone = 'info' | 'warning';
 
 /**
  * Reusable notice banner for regulatory disclaimers, risk warnings, and
- * AI-generated content labels using frosted `.glass-card` surfaces.
+ * AI-generated content labels using quiet hairline surfaces and the 2px audit rule.
  */
 @Component({
   selector: 'app-disclaimer-banner',
   template: `
     <div
-      class="glass-card p-3 p-md-4 mb-0"
-      [class.glass-card--gold]="tone() === 'warning'"
-      [class.glass-card--accent]="tone() === 'info'"
+      class="fl-glass-card fl-audit-rule mb-0"
+      [class.fl-audit-rule--warning]="tone() === 'warning'"
       role="note"
       [attr.aria-label]="ariaLabel()"
     >
       @if (badge()) {
-        <span
-          class="badge me-2"
-          [class.text-bg-primary]="tone() === 'warning'"
-          [class.text-bg-secondary]="tone() === 'info'"
-        >
-          {{ badge() }}
+        <span class="fl-meta-tag me-2">
+          <span
+            class="fl-status-dot"
+            [class.fl-status-dot--warning]="tone() === 'warning'"
+            aria-hidden="true"
+          ></span>
+          <span>{{ badge() }}</span>
         </span>
       }
       <span class="ds-type-body-sm text-body-secondary">{{ message() }}</span>

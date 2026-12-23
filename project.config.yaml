@@ -1,17 +1,17 @@
-# yaml-language-server: $schema=./Finlares-Dashboard/schemas/project-config.schema.json
+# yaml-language-server: $schema=./web-design-blueprint-system/schemas/project-config.schema.json
 # =============================================================================
 # Project configuration — decision record for ONE project
 # -----------------------------------------------------------------------------
-# Validate:  npm --prefix ./Finlares-Dashboard run validate:config -- ./project.config.yaml
-# Schema:    ./Finlares-Dashboard/schemas/project-config.schema.json
-# Guide:     ./Finlares-Dashboard/docs/configuration/configuration.md
+# Validate:  npm --prefix ./web-design-blueprint-system run validate:config -- ./project.config.yaml
+# Schema:    ./web-design-blueprint-system/schemas/project-config.schema.json
+# Guide:     ./web-design-blueprint-system/docs/configuration/configuration.md
 # =============================================================================
 
 schema_version: 1
 
 blueprint:
   version: "2.0.0"
-  source: "./Finlares-Dashboard"
+  source: "./web-design-blueprint-system"
 
 project:
   name: finlares-web
@@ -34,19 +34,18 @@ frontend:
   test_runner: vitest
 
 design:
-  visual_direction: "dark glassmorphism, analytical, refined modern fintech"
+  visual_direction: "measured, ledger-exact institutional dark fintech"
   colors:
-    primary: "#DDF6FA"
-    secondary: "#A9DCE5"
-    neutral: "#0B1722"
+    primary: "#E6F1F5"
+    secondary: "#38A3A5"
+    neutral: "#111720"
     extra:
-      burgundy: "#922F4D"
-      gold: "#C9A66B"
+      accent: "#38A3A5"
   typography:
-    font_family_base: '"iransans", "Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif'
-    font_family_heading: '"EB Garamond", "iransans", "Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif'
+    font_family_base: '"Vazirmatn Variable", "Vazirmatn", Tahoma, system-ui, sans-serif'
+    font_family_heading: '"Vazirmatn Variable", "Vazirmatn", Tahoma, system-ui, sans-serif'
     fonts_by_locale:
-      fa: '"iransans", "Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif'
+      fa: '"Vazirmatn Variable", "Vazirmatn", Tahoma, system-ui, sans-serif'
       en: '"Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif'
     font_loading: self-hosted
   shape: default
@@ -106,6 +105,22 @@ requirements:
       name: B2B Financial Intelligence Solutions
       description: Enterprise page covering the B2B Financial Intelligence API, Customized Financial Intelligence Solutions, and a mock lead-generation/contact form.
       priority: must
+    - id: feed
+      name: Feed & Articles
+      description: Analytical articles and market insight feed curated for retail and institutional readers.
+      priority: should
+    - id: about
+      name: About FinLARES
+      description: Mission, core principles, and platform transparency overview.
+      priority: should
+    - id: contact
+      name: Contact
+      description: Public inquiry form and official communication channels.
+      priority: should
+    - id: profile
+      name: User Profile
+      description: Client-side profile summary linking the saved risk profile and experimental portfolio preview.
+      priority: should
   integrations: []
   constraints:
     - "Release 1 uses mock/in-memory data adapters with typed DTO/Model boundaries (no live backend or auth)."
@@ -123,10 +138,10 @@ customizations:
       rationale: "Allows dark-only builds ($enabled-themes: (\"dark\")) to compile without requiring the light theme to be enabled and aligns Bootstrap button/alert variants with the default dark palette."
       date: "2026-12-21"
     - id: DEV-002
-      standard: "src/styles/components/_surfaces.scss"
-      decision: "Add a Hybrid Brutalist + Glassmorphism surface layer using the specified HSLA :root palette (--bg-primary/--bg-card/--bg-elevated/--color-primary/--color-secondary/--color-accent/--color-accent-2/--color-profit/--color-loss/--color-warning/--color-info), .glass-card, and .brutalist-card utilities."
-      rationale: "Pairs sharp brutalist focal elements (hero, engine cards, KPI/filter bars, primary CTAs, active nav) with frosted glassmorphic supporting panels while maintaining WCAG 2.2 AA readability and respecting prefers-reduced-motion."
-      date: "2026-12-22"
+      standard: "src/styles/layout/_app-shell.scss"
+      decision: "Adapt .ds-shell in src/styles/project/_surfaces.scss to a top horizontal navbar on desktop (hiding the persistent sidebar above lg while keeping the off-canvas drawer below lg) and provide token-driven .fl-glass-card and .fl-brutalist-card surface classes."
+      rationale: "Suits the hybrid public website + dashboard navigation model while keeping all colors, spacing, radii, and motion strictly derived from design-system tokens (--ds-* and ds.*)."
+      date: "2026-12-23"
 
 extensions:
   website_type_note: "Hybrid business-website + experimental web-application dashboard."
