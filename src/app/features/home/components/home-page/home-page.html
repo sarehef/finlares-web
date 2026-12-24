@@ -1,5 +1,5 @@
 <div class="d-flex flex-column">
-  <!-- Full-Width Two-Column Yin-Yang Hero Banner (Fin | Lares) -->
+  <!-- Full-Width Two-Column Yin-Yang Hero Banner (Fin | LARES) -->
   <section
     class="banner fl-hero fl-hero--fullbleed d-print-none"
     aria-labelledby="home-hero-title"
@@ -9,7 +9,7 @@
         <span class="fl-hero__word">Fin</span>
       </span>
       <span class="fl-hero__panel fl-hero__panel--dark">
-        <span class="fl-hero__word">Lares</span>
+        <span class="fl-hero__word">LARES</span>
       </span>
     </h1>
   </section>
@@ -32,8 +32,8 @@
         </h2>
 
         <p class="ds-type-body text-body-secondary ds-measure mb-0">
-          تمامی سیگنال‌های تحلیلگران مجازی با مهر زمانی تغییرناپذیر ثبت می‌شوند؛ پروفایل ریسک شما
-          سنجیده می‌شود و ترکیب سبد پیش از نمایش توسط
+          تمامی سیگنال‌ها با مهر زمانی تغییرناپذیر ثبت می‌شوند؛ پروفایل ریسک شما سنجیده می‌شود و
+          استدلال تخصیص سبد پیش از نمایش توسط
           <bdi lang="en" dir="ltr">JEV Verifier</bdi>
           راستی‌آزمایی می‌گردد.
         </p>
@@ -164,6 +164,9 @@
               <h4 class="ds-type-h5 mb-0">{{ channel.title }}</h4>
               <span class="fl-status-dot fl-status-dot--success" aria-hidden="true"></span>
             </div>
+            @if (channel.technicalLabel) {
+              <code class="fl-meta-tag align-self-start" lang="en" dir="ltr">{{ channel.technicalLabel }}</code>
+            }
             <p class="ds-type-body-sm text-body-secondary mb-0">{{ channel.description }}</p>
             @if (channel.route && channel.actionLabel) {
               <div class="mt-auto pt-3 border-top">
@@ -207,6 +210,9 @@
             <div class="d-flex flex-wrap align-items-center gap-2">
               <h3 class="ds-type-h5 mb-0">{{ channel.title }}</h3>
               <span class="fl-meta-tag fl-meta-tag--gold">{{ channel.statusLabel }}</span>
+              @if (channel.technicalLabel) {
+                <code class="fl-meta-tag" lang="en" dir="ltr">{{ channel.technicalLabel }}</code>
+              }
             </div>
             <p class="ds-type-body-sm text-body-secondary mb-0">{{ channel.description }}</p>
           </div>

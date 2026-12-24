@@ -22,8 +22,8 @@ export class B2bContent {
     },
     {
       id: 'custom',
-      title: 'راهکارهای سفارشی هوش مالی',
-      technicalLabel: 'Customized Enterprise Solutions',
+      title: 'راهکارهای اختصاصی هوش مالی',
+      technicalLabel: 'Customized Financial Intelligence Solutions',
       phaseLabel: 'اختصاصی سازمان',
       description:
         'طراحی و استقرار موتورهای تحلیلی و پشتیبانی تصمیم اختصاصی متناسب با یک کلاس دارایی مشخص یا گردش کار داخلی نهادهای مالی.',

@@ -9,9 +9,10 @@ export class HomeContent {
     {
       id: 'evidence',
       step: 1,
-      title: 'پردازش ساختاریافته شواهد مالی',
+      title: 'موتور هوش مالی مشترک',
+      technicalLabel: 'Financial Intelligence Engine',
       description:
-        'جمع‌آوری و یکپارچه‌سازی داده‌های بازار، شاخص‌ها، اخبار و محدودیت‌های سرمایه‌گذار پیش از هرگونه استدلال تحلیلی.',
+        'یکپارچه‌سازی داده‌های بازار، شاخص‌ها، اخبار و محدودیت‌های سرمایه‌گذار به‌عنوان پایه مشترک تحلیل و تخصیص سبد.',
       highlights: [
         'تلفیق داده‌های قیمتی، شاخص‌های تکنیکال و جریان‌های کلان',
         'لحاظ کردن افق زمانی و سطح ریسک‌پذیری کاربر',
@@ -21,27 +22,27 @@ export class HomeContent {
     {
       id: 'jev-verifier',
       step: 2,
-      title: 'راستی‌آزمایی و اصلاح استدلال',
-      technicalLabel: 'JEV Verifier',
+      title: 'ارزیابی و اصلاح گام‌به‌گام استدلال',
+      technicalLabel: 'Step-Level Reasoning Intervention · JEV Verifier',
       description:
-        'بررسی گام‌به‌گام سازگاری منطقی استدلال‌ها و اصلاح خطاها پیش از انتشار تحلیل یا پیشنهاد سبد.',
+        'ارزیابی و اصلاح گام‌به‌گام استدلال در تخصیص سبد پیش از انتشار تحلیل یا نمایش ترکیب دارایی‌ها.',
       highlights: [
-        'ارزیابی انسجام بین شواهد ورودی و نتیجه‌گیری',
+        'بررسی انسجام بین شواهد ورودی و نتیجه‌گیری در هر گام',
         'شناسایی فرض‌های متناقض یا فاقد پشتوانه داده‌ای',
-        'افزایش دقت و شفافیت گزارش‌های تحلیلی',
+        'راستی‌آزمایی قیود سبد و افزایش دقت گزارش‌های تحلیلی',
       ],
     },
     {
       id: 'multi-agent',
       step: 3,
-      title: 'گفت‌وگوی چندعاملی و داوری نهایی',
-      technicalLabel: 'Multi-Agent Deliberation',
+      title: 'میزگرد تصمیم‌گیری چندعاملی و داوری نهایی',
+      technicalLabel: 'Multi-Agent Deliberation · LLM-as-a-Judge',
       description:
-        'هم‌اندیشی عامل‌های تخصصی تکنیکال، درون‌زنجیره‌ای و کلان اقتصادی با ارزیابی نهایی توسط LLM-as-a-Judge.',
+        'هم‌اندیشی عامل‌های Trader Agents، On-Chain Trader Agent و Economic Calendar Agent برای ارزیابی شرایط معاملاتی و تعیین حد سود (Take Profit) و حد ضرر (Stop Loss) با داوری نهایی LLM-as-a-Judge.',
       highlights: [
-        'بررسی مسئله از سه زاویه مکمل تکنیکال، درون‌زنجیره‌ای و کلان',
+        'ارزیابی شرایط معاملاتی توسط Trader Agents، On-Chain Trader Agent و Economic Calendar Agent',
+        'تعیین مستدل حد سود (Take Profit) و حد ضرر (Stop Loss)',
         'ارزیابی بی‌طرفانه دیدگاه‌ها و جمع‌بندی نهایی با LLM-as-a-Judge',
-        'ارائه خروجی شفاف به همراه دلایل موافق و مخالف',
       ],
     },
   ];
@@ -50,8 +51,9 @@ export class HomeContent {
     {
       id: 'analysts',
       title: 'بازارکده سیگنال',
+      technicalLabel: 'B2C Signal Marketplace',
       description:
-        'مشاهده پروفایل تحلیلگران، عملکرد تاریخی و جزئیات سیگنال‌های ثبت‌شده در بازارهای مختلف.',
+        'مشاهده پروفایل تحلیلگران، عملکرد تاریخی و مقایسه سیگنال‌ها بر اساس امتیاز تناسب اختصاصی سیگنال (Fit Score).',
       status: 'active',
       statusLabel: 'در دسترس',
       route: '/analysts',
@@ -70,6 +72,7 @@ export class HomeContent {
     {
       id: 'portfolio',
       title: 'پنل سبد سرمایه‌گذاری',
+      technicalLabel: 'B2C Subscription-Based Investment Intelligence',
       description:
         'تنظیم پروفایل ریسک و دسترسی به ترکیب پیشنهادی دارایی‌ها از طریق پروفایل کاربر.',
       status: 'active',
@@ -82,15 +85,17 @@ export class HomeContent {
   readonly upcomingChannels: readonly ProductChannel[] = [
     {
       id: 'signal-marketplace',
-      title: 'بازار مستقل سیگنال',
+      title: 'بازارکده سیگنال',
+      technicalLabel: 'B2C Signal Marketplace',
       description:
-        'بستر کشف و مقایسه سیگنال‌های شفاف با امتیاز تناسب شخصی‌سازی‌شده (Fit Score) بر اساس پروفایل ریسک کاربر.',
+        'بستر کشف و مقایسه سیگنال‌های شفاف با امتیاز تناسب اختصاصی سیگنال (Fit Score) بر اساس پروفایل ریسک کاربر.',
       status: 'coming-soon',
       statusLabel: 'در حال توسعه',
     },
     {
       id: 'b2b-api',
-      title: 'رابط برنامه‌نویسی هوش مالی (B2B API)',
+      title: 'رابط برنامه‌نویسی هوش مالی',
+      technicalLabel: 'B2B Financial Intelligence API',
       description:
         'دسترسی ساختاریافته به موتور تحلیل و راستی‌آزمایی FinLARES برای تیم‌ها، کارگزاری‌ها و نهادهای مالی.',
       status: 'coming-soon',
@@ -100,7 +105,8 @@ export class HomeContent {
     },
     {
       id: 'enterprise-solutions',
-      title: 'راهکارهای سفارشی سازمانی',
+      title: 'راهکارهای اختصاصی هوش مالی',
+      technicalLabel: 'Customized Financial Intelligence Solutions',
       description:
         'پیاده‌سازی اختصاصی خط لوله شواهد، عامل‌های تخصصی و داشبوردهای مدیریتی متناسب با سیاست‌های هر سازمان.',
       status: 'coming-soon',

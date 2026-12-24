@@ -30,7 +30,7 @@ export type B2bInquiryErrors = Partial<Record<B2bInquiryField, string>>;
 
 export const B2B_CHANNEL_LABELS: Readonly<Record<B2bChannelChoice, string>> = {
   api: 'API هوش مالی',
-  custom: 'راهکار اختصاصی سازمانی',
+  custom: 'راهکارهای اختصاصی هوش مالی',
   both: 'هر دو مورد',
 };
 

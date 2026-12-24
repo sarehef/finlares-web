@@ -14,6 +14,7 @@ export type ChannelStatus = 'active' | 'coming-soon';
 export interface ProductChannel {
   readonly id: string;
   readonly title: string;
+  readonly technicalLabel?: string;
   readonly description: string;
   readonly status: ChannelStatus;
   readonly statusLabel: string;

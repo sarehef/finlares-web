@@ -34,8 +34,12 @@ describe('AnalystsPage', () => {
     const text = el.textContent ?? '';
 
     expect(text).toContain('بورس');
-    expect(text).toContain('طلا و سکه');
-    expect(text).toContain('ارز دیجیتال');
+    expect(text).toContain('طلای آنلاین');
+    expect(text).toContain('رمزارز');
+    expect(text).not.toContain('فارکس');
+    expect(text).not.toContain('فرابورس');
+    expect(text).not.toContain('طلا و سکه');
+    expect(text).not.toContain('ارز دیجیتال');
     expect(text).not.toContain('تولید شده توسط هوش مصنوعی');
     expect(text).not.toContain('تحلیلگر مجازی');
     expect(text).not.toContain('نسبت ریسک به بازده تعدیل‌شده');

@@ -19,7 +19,7 @@ describe('FeedPage', () => {
     expect(el.querySelectorAll('article').length).toBe(6);
 
     const goldBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
-      b.textContent?.trim() === 'طلا و سکه',
+      b.textContent?.trim() === 'طلای آنلاین',
     );
     goldBtn!.click();
     await fixture.whenStable();

@@ -19,7 +19,8 @@ describe('B2bPage', () => {
     expect(el.querySelectorAll('.fl-solution-card').length).toBe(2);
     expect(el.querySelectorAll('.fl-audience-card').length).toBe(3);
     expect(el.textContent).toContain('B2B Financial Intelligence API');
-    expect(el.textContent).toContain('Customized Enterprise Solutions');
+    expect(el.textContent).toContain('Customized Financial Intelligence Solutions');
+    expect(el.textContent).toContain('راهکارهای اختصاصی هوش مالی');
     expect(el.querySelector('app-disclaimer-banner')).toBeNull();
   });
 

@@ -1,4 +1,4 @@
-export type FeedCategory = 'all' | 'بورس' | 'طلا و سکه' | 'ارز دیجیتال' | 'اقتصاد کلان';
+export type FeedCategory = 'all' | 'بورس' | 'طلای آنلاین' | 'رمزارز' | 'اقتصاد کلان';
 
 export interface FeedArticle {
   readonly id: string;
