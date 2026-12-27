@@ -29,6 +29,9 @@ describe('HomePage', () => {
     expect(panels[1]?.classList.contains('fl-hero__panel--dark')).toBe(true);
     expect(panels[1]?.textContent?.trim()).toBe('LARES');
 
+    expect(hero?.querySelectorAll('.fl-hero__stage .fl-hero__item').length).toBe(6);
+    expect(hero?.querySelectorAll('.fl-hero__stage img').length).toBe(3);
+
     const intro = el.querySelector('.fl-intro');
     expect(intro?.textContent).not.toContain('تحلیلگران مجازی');
     expect(intro?.querySelectorAll('a.btn').length).toBe(2);

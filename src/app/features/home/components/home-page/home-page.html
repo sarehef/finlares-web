@@ -1,5 +1,5 @@
 <div class="d-flex flex-column">
-  <!-- Full-Width Two-Column Yin-Yang Hero Banner (Fin | LARES) -->
+  <!-- Full-Width Two-Column Yin-Yang Hero Banner (Fin | LARES) with Wilmer-inspired Floating Layers -->
   <section
     class="banner fl-hero fl-hero--fullbleed d-print-none"
     aria-labelledby="home-hero-title"
@@ -12,6 +12,68 @@
         <span class="fl-hero__word">LARES</span>
       </span>
     </h1>
+
+    <!-- Decorative Floating Editorial Layers (zero overlap with center wordmark) -->
+    <div class="fl-hero__stage" aria-hidden="true" dir="ltr">
+      <!-- Top-left: Architectural market frame (cropped at top-left edge) -->
+      <figure class="fl-hero__item fl-hero__item--arch">
+        <img
+          src="assets/images/hero/hero-market-architecture.jpg"
+          alt=""
+          width="800"
+          height="600"
+          decoding="async"
+        />
+      </figure>
+
+      <!-- Top-right: Minimal JEV Verifier browser window frame -->
+      <div class="fl-hero__item fl-hero__item--verifier">
+        <div class="fl-hero__chrome">
+          <span class="fl-hero__dot fl-hero__dot--gold"></span>
+          <span class="fl-hero__dot fl-hero__dot--teal"></span>
+          <span class="fl-hero__dot"></span>
+          <span class="fl-hero__chrome-title">JEV · AUDIT</span>
+        </div>
+        <div class="fl-hero__ui-body">
+          <span class="fl-hero__pill">VERIFIED</span>
+          <span class="fl-hero__bar fl-hero__bar--lg"></span>
+          <span class="fl-hero__bar fl-hero__bar--md"></span>
+          <span class="fl-hero__bar fl-hero__bar--teal"></span>
+        </div>
+      </div>
+
+      <!-- Bottom-left: Online Gold & Stability editorial still life -->
+      <figure class="fl-hero__item fl-hero__item--gold">
+        <img
+          src="assets/images/hero/hero-gold-prism.jpg"
+          alt=""
+          width="600"
+          height="800"
+          decoding="async"
+        />
+      </figure>
+
+      <!-- Bottom-center-left: Signal Fit Score mobile preview card -->
+      <div class="fl-hero__item fl-hero__item--signal">
+        <span class="fl-hero__pill">FIT · 94%</span>
+        <span class="fl-hero__bar fl-hero__bar--sm"></span>
+        <span class="fl-hero__bar fl-hero__bar--gold"></span>
+      </div>
+
+      <!-- Bottom-center: Vertical antique-gold seam ruler accent -->
+      <span class="fl-hero__item fl-hero__item--spine"></span>
+
+      <!-- Bottom-right: Layered obsidian glass AI ledger render -->
+      <figure class="fl-hero__item fl-hero__item--ledger">
+        <img
+          src="assets/images/hero/hero-ledger-glass.jpg"
+          alt=""
+          width="800"
+          height="600"
+          decoding="async"
+        />
+      </figure>
+    </div>
   </section>
 
   <!-- Asymmetric RTL Overview: Value Proposition + Audited Signal Ledger Preview -->
