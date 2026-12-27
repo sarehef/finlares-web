@@ -7,9 +7,32 @@
   max-inline-size: none;
   margin-block-start: 0;
   overflow: clip;
+  background-color: ds.color-token("background");
+}
+
+.fl-hero__bg,
+.fl-hero__stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fl-hero__bg,
+.fl-hero__item img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.fl-hero__bg {
+  z-index: 0;
+  object-position: 50% 100%;
+  user-select: none;
 }
 
 .fl-hero__split {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   min-block-size: clamp(32rem, calc(100dvh - var(--ds-header-height, #{ds.layout-size("header-height")})), 58rem);
@@ -20,34 +43,28 @@
   display: flex;
   align-items: center;
   min-inline-size: 0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, currentColor 4%, transparent) 0 1px,
+    transparent 1px 10px
+  );
 }
 
 .fl-hero__panel--light {
   justify-content: flex-end;
-  background-color: ds.color-token("primary");
-  background-image: repeating-linear-gradient(
-    -45deg,
-    color-mix(in srgb, ds.color-token("on-primary") 4%, transparent) 0 1px,
-    transparent 1px 10px
-  );
+  background-color: color-mix(in srgb, ds.color-token("primary") 78%, transparent);
   color: ds.color-token("on-primary");
 }
 
 .fl-hero__panel--dark {
   justify-content: flex-start;
-  background-color: ds.color-token("background");
-  background-image: repeating-linear-gradient(
-    -45deg,
-    color-mix(in srgb, ds.color-token("primary") 4%, transparent) 0 1px,
-    transparent 1px 10px
-  );
+  background-color: color-mix(in srgb, ds.color-token("background") 62%, transparent);
   color: ds.color-token("primary");
 }
 
 .fl-hero__word {
   position: relative;
   z-index: 2;
-  display: inline-block;
   font-family: var(--fl-font-brand, "EB Garamond", Georgia, serif);
   font-size: clamp(3.5rem, 12.5vw, 11.5rem);
   font-weight: ds.font-weight("semibold");
@@ -58,10 +75,7 @@
 
 // Wilmer-inspired floating editorial stage framed around center wordmark
 .fl-hero__stage {
-  position: absolute;
-  inset: 0;
   z-index: 1;
-  pointer-events: none;
 }
 
 .fl-hero__item {
@@ -73,13 +87,11 @@
   opacity: 0;
   transform: translate3d(0, 16px, 0);
   animation: fl-hero-in 750ms var(--fl-ease) forwards;
+}
 
-  img {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-  }
+.fl-hero__item--arch,
+.fl-hero__item--gold {
+  border: 6px solid #fff;
 }
 
 .fl-hero__item--arch {
@@ -87,7 +99,6 @@
   inset-inline-start: -2%;
   inline-size: clamp(10rem, 23vw, 24rem);
   aspect-ratio: 4 / 3;
-  border: 6px solid #fff;
   animation-delay: 80ms;
 }
 
@@ -110,7 +121,6 @@
   inset-inline-start: 3%;
   inline-size: clamp(7rem, 13vw, 12.5rem);
   aspect-ratio: 3 / 4;
-  border: 6px solid #fff;
   animation-delay: 220ms;
 }
 
