@@ -1,7 +1,12 @@
 import { Service, computed, inject, signal } from '@angular/core';
 
 import { IDLE, LoadState } from '../../../shared/models/load-state.model';
-import { AnalystProfile, AnalystSignal, SignalStatus } from '../models/analyst.model';
+import {
+  AnalystProfile,
+  AnalystSignal,
+  MarketplaceSignalItem,
+  SignalStatus,
+} from '../models/analyst.model';
 import { AnalystsApi, AnalystsPayload } from './analysts-api';
 
 export type StatusFilter = SignalStatus | 'all';
@@ -19,8 +24,21 @@ export interface StatusCountSummary {
 export class AnalystsStore {
   private readonly api = inject(AnalystsApi);
 
+  readonly pageSize = 28;
+
   readonly state = signal<LoadState<AnalystsPayload, string>>(IDLE);
   readonly selectedStatus = signal<StatusFilter>('all');
+
+  // Marketplace filters & pagination
+  readonly searchQuery = signal<string>('');
+  readonly selectedMarket = signal<string>('all');
+  readonly minWinRate = signal<number | null>(null);
+  readonly minFinlaresScore = signal<number | null>(null);
+  readonly minRiskReward = signal<number | null>(null);
+  readonly currentPage = signal<number>(1);
+
+  // Client-side shopping cart (selected signal IDs)
+  readonly cartSignalIds = signal<readonly string[]>([]);
 
   readonly analysts = computed<readonly AnalystProfile[]>(() => {
     const current = this.state();
@@ -39,6 +57,107 @@ export class AnalystsStore {
       list.reduce((sum, analyst) => sum + analyst.metrics.winRatePercent, 0) / list.length,
     );
   });
+
+  readonly marketplaceSignals = computed<readonly MarketplaceSignalItem[]>(() => {
+    const analystMap = new Map(this.analysts().map((a) => [a.id, a]));
+    const items: MarketplaceSignalItem[] = [];
+
+    for (const sig of this.allSignals()) {
+      const analyst = analystMap.get(sig.analystId);
+      if (!analyst) continue;
+      items.push({
+        signal: sig,
+        analystInitials: analyst.initials,
+        analystMarkets: analyst.markets,
+        analystMetrics: analyst.metrics,
+      });
+    }
+
+    return items;
+  });
+
+  readonly availableMarkets = computed<readonly string[]>(() => {
+    const markets = new Set<string>();
+    for (const sig of this.allSignals()) {
+      markets.add(sig.market);
+    }
+    return Array.from(markets);
+  });
+
+  readonly filteredMarketplaceSignals = computed<readonly MarketplaceSignalItem[]>(() => {
+    const query = this.searchQuery().trim().toLowerCase();
+    const market = this.selectedMarket();
+    const minWin = this.minWinRate();
+    const minScore = this.minFinlaresScore();
+    const minRR = this.minRiskReward();
+
+    return this.marketplaceSignals().filter((item) => {
+      if (market !== 'all' && item.signal.market !== market) {
+        return false;
+      }
+      if (minWin !== null && item.analystMetrics.winRatePercent < minWin) {
+        return false;
+      }
+      if (minScore !== null && item.signal.finlaresScore < minScore) {
+        return false;
+      }
+      if (minRR !== null && item.signal.riskReward < minRR) {
+        return false;
+      }
+      if (query.length > 0) {
+        // Deliberately exclude hidden symbol/symbolName from marketplace search
+        // so customers cannot infer locked signal symbols prior to purchase.
+        const searchable =
+          `${item.signal.analystName} ${item.signal.market} ${item.signal.id}`.toLowerCase();
+        if (!searchable.includes(query)) {
+          return false;
+        }
+      }
+      return true;
+    });
+  });
+
+  readonly totalFilteredCount = computed<number>(() => this.filteredMarketplaceSignals().length);
+
+  readonly totalPages = computed<number>(() => {
+    const count = this.totalFilteredCount();
+    return Math.max(1, Math.ceil(count / this.pageSize));
+  });
+
+  readonly safeCurrentPage = computed<number>(() => {
+    const page = this.currentPage();
+    const max = this.totalPages();
+    return Math.min(Math.max(1, page), max);
+  });
+
+  readonly paginatedMarketplaceSignals = computed<readonly MarketplaceSignalItem[]>(() => {
+    const page = this.safeCurrentPage();
+    const start = (page - 1) * this.pageSize;
+    return this.filteredMarketplaceSignals().slice(start, start + this.pageSize);
+  });
+
+  readonly pageRangeStart = computed<number>(() => {
+    if (this.totalFilteredCount() === 0) return 0;
+    return (this.safeCurrentPage() - 1) * this.pageSize + 1;
+  });
+
+  readonly pageRangeEnd = computed<number>(() => {
+    const total = this.totalFilteredCount();
+    if (total === 0) return 0;
+    return Math.min(this.safeCurrentPage() * this.pageSize, total);
+  });
+
+  readonly activeFilterCount = computed<number>(() => {
+    let count = 0;
+    if (this.searchQuery().trim().length > 0) count++;
+    if (this.selectedMarket() !== 'all') count++;
+    if (this.minWinRate() !== null) count++;
+    if (this.minFinlaresScore() !== null) count++;
+    if (this.minRiskReward() !== null) count++;
+    return count;
+  });
+
+  readonly cartCount = computed<number>(() => this.cartSignalIds().length);
 
   load(): void {
     if (this.state().status === 'success') return;
@@ -74,5 +193,60 @@ export class AnalystsStore {
 
   resetStatusFilter(): void {
     this.selectedStatus.set('all');
+  }
+
+  setSearchQuery(value: string): void {
+    this.searchQuery.set(value);
+    this.currentPage.set(1);
+  }
+
+  selectMarket(market: string): void {
+    this.selectedMarket.set(market);
+    this.currentPage.set(1);
+  }
+
+  setMinWinRate(value: number | null): void {
+    this.minWinRate.set(value);
+    this.currentPage.set(1);
+  }
+
+  setMinFinlaresScore(value: number | null): void {
+    this.minFinlaresScore.set(value);
+    this.currentPage.set(1);
+  }
+
+  setMinRiskReward(value: number | null): void {
+    this.minRiskReward.set(value);
+    this.currentPage.set(1);
+  }
+
+  setPage(page: number): void {
+    const clamped = Math.min(Math.max(1, page), this.totalPages());
+    this.currentPage.set(clamped);
+  }
+
+  resetMarketplaceFilters(): void {
+    this.searchQuery.set('');
+    this.selectedMarket.set('all');
+    this.minWinRate.set(null);
+    this.minFinlaresScore.set(null);
+    this.minRiskReward.set(null);
+    this.currentPage.set(1);
+  }
+
+  isInCart(signalId: string): boolean {
+    return this.cartSignalIds().includes(signalId);
+  }
+
+  toggleCart(signalId: string): void {
+    this.cartSignalIds.update((current) =>
+      current.includes(signalId)
+        ? current.filter((id) => id !== signalId)
+        : [...current, signalId],
+    );
+  }
+
+  clearCart(): void {
+    this.cartSignalIds.set([]);
   }
 }

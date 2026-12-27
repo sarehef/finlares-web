@@ -1,0 +1,127 @@
+<article
+  class="fl-signal-card"
+  [class.is-in-cart]="inCart()"
+  [attr.data-market]="marketKey()"
+>
+  <!-- Card Header: Analyst Identity + Add to Cart Button (No locked symbol shown) -->
+  <div class="d-flex align-items-center justify-content-between gap-2">
+    <a
+      class="fl-signal-analyst-link d-flex align-items-center gap-2 min-w-0"
+      [routerLink]="['/analysts', item().signal.analystId]"
+      [attr.aria-label]="'مشاهده پروفایل ' + item().signal.analystName"
+    >
+      <span class="fl-signal-avatar" aria-hidden="true">{{ item().analystInitials }}</span>
+      <span class="fl-signal-analyst-name text-truncate">{{ item().signal.analystName }}</span>
+    </a>
+
+    <button
+      type="button"
+      class="fl-cart-btn flex-shrink-0"
+      [class.is-active]="inCart()"
+      [attr.aria-pressed]="inCart()"
+      [attr.aria-label]="
+        inCart()
+          ? 'حذف سیگنال ' + item().signal.id + ' از سبد خرید'
+          : 'افزودن سیگنال ' + item().signal.id + ' به سبد خرید'
+      "
+      [attr.title]="inCart() ? 'در سبد خرید' : 'افزودن به سبد خرید'"
+      (click)="onToggleCart()"
+    >
+      @if (inCart()) {
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      } @else {
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 5v14" />
+          <path d="M5 12h14" />
+        </svg>
+      }
+    </button>
+  </div>
+
+  <!-- Primary 4 Signal Metrics (2×2 Tinted Boxes per Figma) -->
+  <dl class="fl-signal-core-metrics">
+    <div class="fl-metric-box fl-metric-box--tp">
+      <dt class="fl-metric-box__label" lang="en" dir="ltr">TP</dt>
+      <dd class="fl-metric-box__value fl-metric-box__value--tp ds-numeric" dir="ltr">
+        +{{ item().signal.takeProfitPct | faNumber: { minimumFractionDigits: 1, maximumFractionDigits: 1 } }}٪
+      </dd>
+    </div>
+    <div class="fl-metric-box fl-metric-box--sl">
+      <dt class="fl-metric-box__label" lang="en" dir="ltr">SL</dt>
+      <dd class="fl-metric-box__value fl-metric-box__value--sl ds-numeric" dir="ltr">
+        -{{ item().signal.stopLossPct | faNumber: { minimumFractionDigits: 1, maximumFractionDigits: 1 } }}٪
+      </dd>
+    </div>
+    <div class="fl-metric-box fl-metric-box--rr">
+      <dt class="fl-metric-box__label" lang="en" dir="ltr">R/R</dt>
+      <dd class="fl-metric-box__value ds-numeric" dir="ltr">
+        ۱:{{ item().signal.riskReward | faNumber: { minimumFractionDigits: 2, maximumFractionDigits: 2 } }}
+      </dd>
+    </div>
+    <div class="fl-metric-box fl-metric-box--score">
+      <dt class="fl-metric-box__label fl-metric-box__label--score" lang="en" dir="ltr">
+        FinLARES Score
+      </dt>
+      <dd class="fl-metric-box__value fl-metric-box__value--score ds-numeric" dir="ltr">
+        {{ item().signal.finlaresScore | faNumber }}<span class="fl-score-denom">/۱۰۰</span>
+      </dd>
+    </div>
+  </dl>
+
+  <!-- Horizontal Hairline Divider -->
+  <div class="fl-card-divider" aria-hidden="true"></div>
+
+  <!-- Analyst Performance Row with Vertical Hairline Dividers -->
+  <dl class="fl-signal-secondary-metrics">
+    <div class="fl-perf-col">
+      <dt class="fl-perf-label">نرخ موفقیت</dt>
+      <dd class="fl-perf-value ds-numeric">
+        {{ item().analystMetrics.winRatePercent | faNumber }}٪
+      </dd>
+    </div>
+    <div class="fl-perf-divider" aria-hidden="true"></div>
+    <div class="fl-perf-col">
+      <dt class="fl-perf-label">کل سیگنال‌ها</dt>
+      <dd class="fl-perf-value ds-numeric">
+        {{ item().analystMetrics.totalSignals | faNumber }}
+      </dd>
+    </div>
+    <div class="fl-perf-divider" aria-hidden="true"></div>
+    <div class="fl-perf-col">
+      <dt class="fl-perf-label">حداکثر افت</dt>
+      <dd class="fl-perf-value ds-numeric">
+        {{ item().analystMetrics.maxDrawdownPercent | faNumber }}٪
+      </dd>
+    </div>
+  </dl>
+
+  <!-- Market Category Pill Footer -->
+  <div class="d-flex align-items-center justify-content-start">
+    <span class="fl-market-pill">
+      <span class="fl-market-pill__dot" aria-hidden="true"></span>
+      <span>{{ item().signal.market }}</span>
+    </span>
+  </div>
+</article>

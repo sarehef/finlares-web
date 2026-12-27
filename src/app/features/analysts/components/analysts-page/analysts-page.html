@@ -1,9 +1,9 @@
-<div class="fl-page-stack">
+<div class="fl-page-stack fl-marketplace-page">
   <!-- Header -->
   <header class="d-flex flex-column gap-2 ds-measure">
     <h1 class="ds-type-h1 mb-0">بازارکده سیگنال</h1>
     <p class="ds-type-body text-body-secondary mb-0">
-      برای مشاهده تاریخچه کامل سیگنال‌ها و جزئیات عملکرد، یکی از تحلیلگران را انتخاب کنید.
+      مقایسه و فیلتر سیگنال‌های تحلیلی بر اساس حد سود، حد ضرر، نسبت ریسک به ریوارد و اسکور فینلرس.
     </p>
   </header>
 
@@ -14,7 +14,7 @@
         tone="danger"
         role="alert"
         title="خطا در بارگذاری اطلاعات"
-        description="نمایش فهرست تحلیلگران در حال حاضر ممکن نیست."
+        description="نمایش فهرست سیگنال‌ها در حال حاضر ممکن نیست."
       >
         <button emptyStateActions type="button" class="btn btn-primary btn-sm" (click)="store.load()">
           تلاش مجدد
@@ -22,38 +22,312 @@
       </app-empty-state>
     }
     @case ('success') {
-      <!-- KPI Summary Bar (Brutalist) -->
-      <section class="fl-brutalist-card fl-brutalist-card--elevated" aria-label="خلاصه آمار تحلیلگران">
-        <dl class="row row-cols-3 g-3 mb-0">
-          <div class="col">
-            <dt class="ds-type-caption text-body-secondary fw-normal text-nowrap">تعداد تحلیلگران</dt>
-            <dd class="fl-kpi-value ds-numeric mb-0">
-              {{ store.analysts().length | faNumber }}
-            </dd>
+      <!-- Search & Filter Toolbar (Figma #2:6) -->
+      <section class="fl-marketplace-toolbar" aria-label="جستجو و فیلتر سیگنال‌ها">
+        <div class="fl-filter-row">
+          <!-- Search Input (320px on desktop) -->
+          <div class="fl-search-box">
+            <svg
+              class="fl-search-box__icon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <label for="signal-search" class="visually-hidden">جستجو</label>
+            <input
+              id="signal-search"
+              type="search"
+              class="fl-search-box__input"
+              placeholder="جستجوی تحلیلگر یا شناسه..."
+              [value]="store.searchQuery()"
+              (input)="onSearchInput($event)"
+            />
           </div>
-          <div class="col">
-            <dt class="ds-type-caption text-body-secondary fw-normal text-nowrap">کل سیگنال‌ها</dt>
-            <dd class="fl-kpi-value ds-numeric mb-0">
-              {{ store.allSignals().length | faNumber }}
-            </dd>
-          </div>
-          <div class="col">
-            <dt class="ds-type-caption text-body-secondary fw-normal text-nowrap">میانگین موفقیت</dt>
-            <dd class="fl-kpi-value ds-numeric mb-0">
-              {{ store.averageWinRate() | faNumber }}٪
-            </dd>
-          </div>
-        </dl>
-      </section>
 
-      <!-- Analysts Auto-Grid -->
-      <section aria-label="فهرست تحلیلگران">
-        <div class="ds-auto-grid">
-          @for (analyst of store.analysts(); track analyst.id) {
-            <app-analyst-card [analyst]="analyst" />
+          <!-- Stacked Label + Select Controls (54px height) -->
+          <div class="fl-select-box">
+            <label for="filter-win-rate" class="fl-select-box__label">حداقل نرخ موفقیت</label>
+            <select
+              id="filter-win-rate"
+              class="fl-select-box__control"
+              [value]="store.minWinRate() ?? ''"
+              (change)="onWinRateChange($event)"
+            >
+              @for (opt of winRateOptions; track opt.label) {
+                <option [value]="opt.value ?? ''">{{ opt.label }}</option>
+              }
+            </select>
+            <svg
+              class="fl-select-box__chevron"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </div>
+
+          <div class="fl-select-box">
+            <label for="filter-score" class="fl-select-box__label">حداقل اسکور فینلرس</label>
+            <select
+              id="filter-score"
+              class="fl-select-box__control"
+              [value]="store.minFinlaresScore() ?? ''"
+              (change)="onScoreChange($event)"
+            >
+              @for (opt of scoreOptions; track opt.label) {
+                <option [value]="opt.value ?? ''">{{ opt.label }}</option>
+              }
+            </select>
+            <svg
+              class="fl-select-box__chevron"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </div>
+
+          <div class="fl-select-box">
+            <label for="filter-rr" class="fl-select-box__label">
+              حداقل ریسک به ریوارد (<span lang="en" dir="ltr">R/R</span>)
+            </label>
+            <select
+              id="filter-rr"
+              class="fl-select-box__control"
+              [value]="store.minRiskReward() ?? ''"
+              (change)="onRiskRewardChange($event)"
+            >
+              @for (opt of riskRewardOptions; track opt.label) {
+                <option [value]="opt.value ?? ''">{{ opt.label }}</option>
+              }
+            </select>
+            <svg
+              class="fl-select-box__chevron"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Market Filter Pill Chips -->
+        <div
+          class="d-flex flex-wrap align-items-center gap-2"
+          role="group"
+          aria-label="دسته‌بندی بازار"
+        >
+          <button
+            type="button"
+            class="fl-market-chip"
+            [class.is-active]="store.selectedMarket() === 'all'"
+            [attr.aria-pressed]="store.selectedMarket() === 'all'"
+            (click)="store.selectMarket('all')"
+          >
+            @if (store.selectedMarket() === 'all') {
+              <span class="fl-market-chip__dot" aria-hidden="true"></span>
+            }
+            <span>همه</span>
+          </button>
+          @for (market of store.availableMarkets(); track market) {
+            <button
+              type="button"
+              class="fl-market-chip"
+              [class.is-active]="store.selectedMarket() === market"
+              [attr.aria-pressed]="store.selectedMarket() === market"
+              (click)="store.selectMarket(market)"
+            >
+              @if (store.selectedMarket() === market) {
+                <span class="fl-market-chip__dot" aria-hidden="true"></span>
+              }
+              <span>{{ market }}</span>
+            </button>
           }
         </div>
+
+        <div class="fl-toolbar-divider" aria-hidden="true"></div>
+
+        <!-- Utilities Row -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <p class="fl-results-count mb-0 ds-numeric" aria-live="polite">
+            @if (store.totalFilteredCount() > 0) {
+              نمایش {{ store.pageRangeStart() | faNumber }} تا {{ store.pageRangeEnd() | faNumber }} از
+              {{ store.totalFilteredCount() | faNumber }} سیگنال
+            } @else {
+              هیچ سیگنالی مطابق فیلترهای انتخاب‌شده یافت نشد.
+            }
+          </p>
+
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            @if (store.cartCount() > 0) {
+              <span class="fl-cart-summary ds-numeric" aria-live="polite">
+                سبد خرید: {{ store.cartCount() | faNumber }} سیگنال
+              </span>
+              <button
+                type="button"
+                class="fl-utility-btn"
+                (click)="store.clearCart()"
+              >
+                خالی کردن سبد
+              </button>
+            }
+            <button
+              type="button"
+              class="fl-utility-btn"
+              [disabled]="store.activeFilterCount() === 0"
+              (click)="store.resetMarketplaceFilters()"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span>پاک کردن فیلترها</span>
+            </button>
+          </div>
+        </div>
       </section>
+
+      <!-- Signals Grid (28 cards per page: 7 rows × 4 cols on desktop, 20px gap) -->
+      <section #signalsGridSection class="fl-signals-section" aria-label="فهرست سیگنال‌ها">
+        @if (store.paginatedMarketplaceSignals().length > 0) {
+          <div class="fl-signals-grid">
+            @for (item of store.paginatedMarketplaceSignals(); track item.signal.id) {
+              <app-signal-card
+                [item]="item"
+                [inCart]="store.isInCart(item.signal.id)"
+                (toggleCart)="store.toggleCart($event)"
+              />
+            }
+          </div>
+        } @else {
+          <app-empty-state
+            [headingLevel]="2"
+            title="سیگنالی یافت نشد"
+            description="با تغییر یا پاک کردن فیلترها، دوباره جستجو کنید."
+          >
+            <button
+              emptyStateActions
+              type="button"
+              class="btn btn-primary btn-sm"
+              (click)="store.resetMarketplaceFilters()"
+            >
+              بازنشانی فیلترها
+            </button>
+          </app-empty-state>
+        }
+      </section>
+
+      <!-- Pagination Bar (Figma #2:8) -->
+      @if (store.totalPages() > 1) {
+        <nav class="fl-pagination" aria-label="صفحه‌بندی سیگنال‌ها">
+          <button
+            type="button"
+            class="fl-page-nav-btn"
+            [disabled]="store.safeCurrentPage() === 1"
+            (click)="goToPage(store.safeCurrentPage() - 1)"
+          >
+            <svg
+              class="fl-page-chevron"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+            <span>قبلی</span>
+          </button>
+
+          <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-2 mb-0">
+            @for (token of paginationTokens(); track token) {
+              @if (token === 'ellipsis-start' || token === 'ellipsis-end') {
+                <li class="fl-page-ellipsis" aria-hidden="true">…</li>
+              } @else {
+                <li>
+                  <button
+                    type="button"
+                    class="fl-page-num-btn ds-numeric"
+                    [class.is-active]="store.safeCurrentPage() === token"
+                    [attr.aria-current]="store.safeCurrentPage() === token ? 'page' : null"
+                    [attr.aria-label]="'صفحه ' + (token | faNumber)"
+                    (click)="goToPage(token)"
+                  >
+                    {{ token | faNumber }}
+                  </button>
+                </li>
+              }
+            }
+          </ul>
+
+          <button
+            type="button"
+            class="fl-page-nav-btn"
+            [disabled]="store.safeCurrentPage() === store.totalPages()"
+            (click)="goToPage(store.safeCurrentPage() + 1)"
+          >
+            <span>بعدی</span>
+            <svg
+              class="fl-page-chevron"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+        </nav>
+      }
     }
     @default {}
   }

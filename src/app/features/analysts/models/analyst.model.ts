@@ -19,6 +19,11 @@ export interface AnalystSignalDto {
   readonly symbol: string;
   readonly symbol_name: string;
   readonly is_latin_symbol: boolean;
+  readonly market: string;
+  readonly take_profit_pct: number;
+  readonly stop_loss_pct: number;
+  readonly risk_reward: number;
+  readonly finlares_score: number;
   readonly bias: SignalBias;
   readonly status: SignalStatus;
   readonly reference_level: string;
@@ -58,6 +63,11 @@ export interface AnalystSignal {
   readonly symbol: string;
   readonly symbolName: string;
   readonly isLatinSymbol: boolean;
+  readonly market: string;
+  readonly takeProfitPct: number;
+  readonly stopLossPct: number;
+  readonly riskReward: number;
+  readonly finlaresScore: number;
   readonly bias: SignalBias;
   readonly biasLabel: string;
   readonly status: SignalStatus;
@@ -67,6 +77,14 @@ export interface AnalystSignal {
   readonly originalNote: string | null;
   readonly modificationNote: string | null;
   readonly modifiedAtLabel: string | null;
+}
+
+/** Signal card view model combining signal metrics with owning analyst metrics. */
+export interface MarketplaceSignalItem {
+  readonly signal: AnalystSignal;
+  readonly analystInitials: string;
+  readonly analystMarkets: readonly string[];
+  readonly analystMetrics: AnalystMetrics;
 }
 
 export const SIGNAL_STATUS_LABELS: Readonly<Record<SignalStatus, string>> = {
@@ -134,6 +152,11 @@ export function toAnalystSignal(
     symbol: dto.symbol,
     symbolName: dto.symbol_name,
     isLatinSymbol: dto.is_latin_symbol,
+    market: dto.market,
+    takeProfitPct: dto.take_profit_pct,
+    stopLossPct: dto.stop_loss_pct,
+    riskReward: dto.risk_reward,
+    finlaresScore: dto.finlares_score,
     bias: dto.bias,
     biasLabel: SIGNAL_BIAS_LABELS[dto.bias],
     status: dto.status,

@@ -15,12 +15,15 @@ describe('AnalystDetailPage', () => {
 
   it('should display only the selected analyst signals and allow status filtering', async () => {
     const fixture = TestBed.createComponent(AnalystDetailPage);
+    const store = TestBed.inject(AnalystsStore);
     fixture.componentRef.setInput('id', 'arash-radmanesh');
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
+    const arashSignals = store.getSignalsForAnalyst('arash-radmanesh');
+    const expectedModifiedCount = arashSignals.filter((s) => s.status === 'modified').length;
 
     expect(el.querySelector('h1')?.textContent).toContain('آرش رادمنش');
-    expect(el.querySelectorAll('tbody tr').length).toBe(4);
+    expect(el.querySelectorAll('tbody tr').length).toBe(arashSignals.length);
 
     const modifiedBtn = Array.from(
       el.querySelectorAll<HTMLButtonElement>('[aria-labelledby="detail-status-filter-label"] button'),
@@ -28,7 +31,7 @@ describe('AnalystDetailPage', () => {
     modifiedBtn!.click();
     await fixture.whenStable();
 
-    expect(el.querySelectorAll('tbody tr').length).toBe(1);
+    expect(el.querySelectorAll('tbody tr').length).toBe(expectedModifiedCount);
     expect(el.querySelector('tbody')?.textContent).toContain('فملی');
   });
 
