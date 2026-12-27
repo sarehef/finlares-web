@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+  <!-- Woodcut-style apothecary balance scale matching the FinLARES team emblem set -->
+  <g fill="#111720">
+    <!-- Top finial & ring -->
+    <circle cx="120" cy="40" r="8"/>
+    <path d="M115 47h10l3 14h-16l3-14Z"/>
+    <!-- Central pillar -->
+    <path d="M113 62h14l4 114h-22l4-114Z"/>
+    <!-- Decorative collar -->
+    <ellipse cx="120" cy="108" rx="11" ry="4.5"/>
+    <ellipse cx="120" cy="148" rx="12" ry="5"/>
+    <!-- Stepped pedestal base -->
+    <path d="M88 184h64l7 10H81l7-10Z"/>
+    <path d="M74 195h92l4 8H70l4-8Z"/>
+    <!-- Crossbeam -->
+    <path d="M46 72c24-4 49-7 74-7s50 3 74 7l-2 9c-23-3-47-5-72-5s-49 2-72 5l-2-9Z"/>
+    <!-- Beam finials -->
+    <circle cx="48" cy="76" r="6"/>
+    <circle cx="192" cy="76" r="6"/>
+    <!-- Left pan -->
+    <path d="M24 140h48c-2 15-11 24-24 24s-22-9-24-24Z"/>
+    <!-- Right pan -->
+    <path d="M168 140h48c-2 15-11 24-24 24s-22-9-24-24Z"/>
+  </g>
+  <!-- Suspension chains -->
+  <g stroke="#111720" stroke-width="3" stroke-linecap="round">
+    <path d="M48 80 27 141"/>
+    <path d="M48 80 48 141"/>
+    <path d="M48 80 69 141"/>
+    <path d="M192 80 171 141"/>
+    <path d="M192 80 192 141"/>
+    <path d="M192 80 213 141"/>
+  </g>
+  <!-- Crisp negative-space woodcut cuts -->
+  <g stroke="#FFFFFF" stroke-linecap="round">
+    <circle cx="120" cy="40" r="3.2" fill="#FFFFFF" stroke="none"/>
+    <path d="M117 78v92" stroke-width="2"/>
+    <path d="M123 116v24" stroke-width="1.3"/>
+    <path d="M62 72c18-2 38-4 58-4s40 2 58 4" stroke-width="1.8" fill="none"/>
+    <path d="M32 147c4 7 10 11 16 11" stroke-width="1.8" fill="none"/>
+    <path d="M176 147c4 7 10 11 16 11" stroke-width="1.8" fill="none"/>
+    <path d="M92 190h56" stroke-width="1.5"/>
+    <path d="M84 199h72" stroke-width="1.3"/>
+  </g>
+</svg>

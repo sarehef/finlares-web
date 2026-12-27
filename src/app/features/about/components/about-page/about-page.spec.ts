@@ -11,7 +11,7 @@ describe('AboutPage', () => {
     }).compileComponents();
   });
 
-  it('renders the main heading, foundational principle cards, and founding team', () => {
+  it('renders the main heading, foundational principle cards, and six team members', () => {
     const fixture = TestBed.createComponent(AboutPage);
     fixture.detectChanges();
 
@@ -19,6 +19,7 @@ describe('AboutPage', () => {
     const text = el.textContent ?? '';
     expect(el.querySelector('h1')?.textContent?.trim()).toBeTruthy();
     expect(el.querySelectorAll('.fl-glass-card').length).toBeGreaterThanOrEqual(3);
+    expect(el.querySelectorAll('.fl-team-item').length).toBe(6);
     expect(text).toContain('تیم بنیان‌گذار');
     expect(text).toContain('محمد خاکی');
     expect(text).toContain('بهنام تاکی');

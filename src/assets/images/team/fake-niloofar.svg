@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" role="img" aria-label="تصویر پرسنلی جایگزین">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DCE4E8"/>
+      <stop offset="100%" stop-color="#BECCD3"/>
+    </linearGradient>
+    <linearGradient id="coat2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3A434F"/>
+      <stop offset="100%" stop-color="#1B222C"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#bg2)"/>
+  <path d="M78 96c0-31 19-52 42-52s42 21 42 52v34c0 16-12 28-28 32H106c-16-4-28-16-28-32V96Z" fill="#2A333E"/>
+  <path d="M44 240c6-48 34-82 76-82s70 34 76 82H44Z" fill="url(#coat2)"/>
+  <ellipse cx="120" cy="96" rx="26" ry="30" fill="#526070"/>
+  <path d="M88 94c4-22 18-35 32-35s28 13 32 35c-10-14-21-20-32-20s-22 6-32 20Z" fill="#212933"/>
+  <path d="M90 120c10 18 20 26 30 26s20-8 30-26" stroke="#DCE4E8" stroke-width="2.5" fill="none" opacity="0.5"/>
+</svg>
