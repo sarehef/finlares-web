@@ -1,0 +1,215 @@
+<div class="fl-page-stack">
+  <header class="d-flex flex-column gap-2 ds-measure">
+    <h1 class="ds-type-h1 mb-0">
+      کاتالوگ <bdi lang="en" dir="ltr">MVP and Prototype</bdi>
+    </h1>
+    <p class="ds-type-body text-body-secondary mb-0">
+      مرجع متمرکز نمایش نتایج، نسخه‌های اولیه (<bdi lang="en" dir="ltr">MVP</bdi>)، نمونه‌های تعاملی
+      (<bdi lang="en" dir="ltr">Prototype</bdi>) و اثبات مفهوم‌های (<bdi lang="en" dir="ltr">PoC</bdi>)
+      تیم <bdi lang="en" dir="ltr">FinLARES</bdi>.
+    </p>
+  </header>
+
+  <app-disclaimer-banner
+    badge="نسخه نمایشی نتایج"
+    tone="info"
+    ariaLabel="اطلاعیه کاتالوگ نمونه‌های اولیه"
+    message="موارد ثبت‌شده در این صفحه خروجی‌های آزمایشی، نمونه اولیه و اثبات مفهوم برای نمایش پیشرفت فنی هستند و به‌منزله توصیه سرمایه‌گذاری یا سیگنال قطعی معاملاتی نیستند."
+  />
+
+  <!-- Summary KPIs -->
+  <section aria-label="خلاصه آماری کاتالوگ">
+    <div class="row row-cols-2 row-cols-lg-4 g-3 g-md-4">
+      <div class="col">
+        <div class="fl-glass-card h-100 d-flex flex-column gap-1">
+          <span class="ds-type-caption text-body-secondary">کل خروجی‌های ثبت‌شده</span>
+          <span class="fl-kpi-value">{{ summaryCounts().total | faNumber }}</span>
+        </div>
+      </div>
+      <div class="col">
+        <div class="fl-glass-card h-100 d-flex flex-column gap-1">
+          <span class="ds-type-caption text-body-secondary">
+            نسخه‌های <bdi lang="en" dir="ltr">MVP</bdi>
+          </span>
+          <span class="fl-kpi-value">{{ summaryCounts().mvp | faNumber }}</span>
+        </div>
+      </div>
+      <div class="col">
+        <div class="fl-glass-card h-100 d-flex flex-column gap-1">
+          <span class="ds-type-caption text-body-secondary">
+            نمونه‌های <bdi lang="en" dir="ltr">Prototype</bdi>
+          </span>
+          <span class="fl-kpi-value">{{ summaryCounts().prototype | faNumber }}</span>
+        </div>
+      </div>
+      <div class="col">
+        <div class="fl-glass-card h-100 d-flex flex-column gap-1">
+          <span class="ds-type-caption text-body-secondary">
+            اثبات مفهوم (<bdi lang="en" dir="ltr">PoC</bdi>)
+          </span>
+          <span class="fl-kpi-value">{{ summaryCounts().poc | faNumber }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage & Category Filters -->
+  <section
+    class="fl-brutalist-card fl-brutalist-card--elevated d-flex flex-column gap-3"
+    aria-label="فیلترهای کاتالوگ"
+  >
+    <div class="d-flex flex-column gap-2">
+      <span class="ds-type-caption text-body-secondary">فیلتر بر اساس مرحله</span>
+      <div class="d-flex flex-wrap gap-2" role="group" aria-label="مراحل توسعه">
+        @for (stage of stages; track stage) {
+          <button
+            type="button"
+            class="btn btn-sm"
+            [class.btn-primary]="selectedStage() === stage"
+            [class.btn-outline-secondary]="selectedStage() !== stage"
+            [attr.aria-pressed]="selectedStage() === stage"
+            (click)="selectStage(stage)"
+          >
+            @if (stage === 'all') {
+              <span>{{ stageText(stage) }}</span>
+            } @else {
+              <span lang="en" dir="ltr">{{ stageText(stage) }}</span>
+            }
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="d-flex flex-column gap-2 pt-3 border-top">
+      <span class="ds-type-caption text-body-secondary">فیلتر بر اساس حوزه محصول</span>
+      <div class="d-flex flex-wrap gap-2" role="group" aria-label="حوزه‌های محصول">
+        @for (category of categories; track category) {
+          <button
+            type="button"
+            class="btn btn-sm"
+            [class.btn-primary]="selectedCategory() === category"
+            [class.btn-outline-secondary]="selectedCategory() !== category"
+            [attr.aria-pressed]="selectedCategory() === category"
+            (click)="selectCategory(category)"
+          >
+            {{ categoryText(category) }}
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Items Grid -->
+  @if (filteredItems().length === 0) {
+    <app-empty-state
+      [headingLevel]="2"
+      title="موردی با این فیلتر یافت نشد"
+      description="برای مشاهده تمام نسخه‌های MVP و Prototype، فیلترها را بازنشانی کنید."
+    >
+      <button
+        emptyStateActions
+        type="button"
+        class="btn btn-outline-primary btn-sm"
+        (click)="resetFilters()"
+      >
+        بازنشانی فیلترها
+      </button>
+    </app-empty-state>
+  } @else {
+    <section aria-label="فهرست نتایج MVP و Prototype">
+      <div class="row row-cols-1 row-cols-lg-2 g-4">
+        @for (item of filteredItems(); track item.id) {
+          <div class="col">
+            <article class="fl-glass-card fl-glass-card--accent h-100 d-flex flex-column gap-4">
+              <!-- Meta Header -->
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <span class="fl-meta-tag">
+                    <span
+                      class="fl-status-dot"
+                      [class.fl-status-dot--success]="item.stage === 'mvp'"
+                      [class.fl-status-dot--gold]="item.stage === 'prototype'"
+                      aria-hidden="true"
+                    ></span>
+                    <span lang="en" dir="ltr">{{ stageText(item.stage) }}</span>
+                  </span>
+                  <span class="ds-type-caption text-body-secondary">{{ item.category }}</span>
+                </div>
+                <span class="ds-type-caption text-body-secondary ds-numeric" lang="en" dir="ltr">
+                  {{ item.code }}
+                </span>
+              </div>
+
+              <!-- Title & Summary -->
+              <div class="d-flex flex-column gap-2">
+                <h2 class="ds-type-h5 mb-0">{{ item.title }}</h2>
+                <p class="ds-type-body-sm text-body-secondary mb-0">{{ item.summary }}</p>
+              </div>
+
+              <!-- Metrics Strip -->
+              <dl class="row row-cols-2 g-3 mb-0">
+                @for (metric of item.metrics; track metric.label) {
+                  <div class="col">
+                    <dt class="ds-type-caption text-body-secondary fw-normal">{{ metric.label }}</dt>
+                    <dd class="ds-type-body fw-semibold mb-0 ds-numeric">{{ metric.value }}</dd>
+                  </div>
+                }
+              </dl>
+
+              <!-- Expandable Highlights / Results -->
+              @if (isExpanded(item.id)) {
+                <div class="fl-audit-rule d-flex flex-column gap-2" [id]="'details-' + item.id">
+                  <h3 class="ds-type-body-sm fw-semibold mb-0">نتایج و دستاوردهای کلیدی</h3>
+                  <ul class="ds-type-body-sm text-body-secondary mb-0 ps-3 d-flex flex-column gap-1">
+                    @for (highlight of item.highlights; track highlight) {
+                      <li>{{ highlight }}</li>
+                    }
+                  </ul>
+                </div>
+              }
+
+              <!-- Footer -->
+              <footer
+                class="mt-auto pt-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2"
+              >
+                <div class="d-flex flex-column">
+                  <span class="ds-type-caption text-body-secondary">{{ item.statusLabel }}</span>
+                  <span class="ds-type-caption text-body-secondary ds-numeric">
+                    به‌روزرسانی: {{ item.updatedAtLabel }}
+                  </span>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm"
+                    [attr.aria-expanded]="isExpanded(item.id)"
+                    [attr.aria-controls]="'details-' + item.id"
+                    (click)="toggleDetails(item)"
+                  >
+                    {{ isExpanded(item.id) ? 'بستن جزئیات' : 'جزئیات نتایج' }}
+                  </button>
+
+                  @if (item.demoRoute) {
+                    <a class="btn btn-primary btn-sm" [routerLink]="item.demoRoute">
+                      {{ item.demoLabel ?? 'مشاهده دمو' }}
+                    </a>
+                  } @else if (item.externalUrl) {
+                    <a
+                      class="btn btn-primary btn-sm"
+                      [href]="item.externalUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {{ item.externalLabel ?? 'مشاهده لینک' }}
+                    </a>
+                  }
+                </div>
+              </footer>
+            </article>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</div>

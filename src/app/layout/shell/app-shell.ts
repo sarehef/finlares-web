@@ -40,6 +40,7 @@ export class AppShell {
     { label: 'فین لارس', path: '/', exact: true },
     { label: 'بازارکده سیگنال', path: '/analysts' },
     { label: 'فید و مقالات', path: '/feed' },
+    { label: 'کاتالوگ MVP and Prototype', path: '/catalog' },
     { label: 'درباره ما', path: '/about' },
     { label: 'تماس با ما', path: '/contact' },
   ];

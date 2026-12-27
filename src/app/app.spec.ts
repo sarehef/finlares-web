@@ -31,7 +31,7 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render the 3-column top navbar with desktop-only logo, 5 centered links, and profile icon button', async () => {
+  it('should render the 3-column top navbar with desktop-only logo, 6 centered links, and profile icon button', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
@@ -53,6 +53,7 @@ describe('App', () => {
       { href: '/', text: 'فین لارس' },
       { href: '/analysts', text: 'بازارکده سیگنال' },
       { href: '/feed', text: 'فید و مقالات' },
+      { href: '/catalog', text: 'کاتالوگ MVP and Prototype' },
       { href: '/about', text: 'درباره ما' },
       { href: '/contact', text: 'تماس با ما' },
     ]);
@@ -101,7 +102,7 @@ describe('App', () => {
     expect(footer?.textContent).toContain('شبکه‌های اجتماعی');
     expect(footer?.textContent).toContain('تمامی حقوق محفوظ است');
 
-    for (const repeatedRoute of ['/analysts', '/feed', '/about', '/contact', '/profile']) {
+    for (const repeatedRoute of ['/analysts', '/feed', '/catalog', '/about', '/contact', '/profile']) {
       expect(footer?.querySelector(`a[href="${repeatedRoute}"]`)).toBeNull();
     }
 
