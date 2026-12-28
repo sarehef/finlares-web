@@ -1,0 +1,266 @@
+@use "abstracts" as ds;
+
+$_ink: #111720;
+$_burgundy: #8f535d;
+$_up: #155e44;
+$_down: #96323a;
+
+:host {
+  display: block;
+}
+
+.fl-ticker-band {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 44px;
+  padding-block: 64px;
+  border-block: 1px solid rgba($_ink, 0.16);
+  box-shadow:
+    inset 0 8px 22px 0 rgba($_ink, 0.09),
+    inset 0 -7px 20px 0 rgba($_ink, 0.08);
+}
+
+.fl-ticker-band__bg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+  opacity: 0.34;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+// Centered Header
+.fl-ticker-band__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-inline: ds.space("gutter-sm");
+  text-align: center;
+}
+
+.fl-ticker-band__title {
+  color: $_ink;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.fl-ticker-band__divider {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  block-size: 6px;
+}
+
+.fl-ticker-band__dot {
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: 99px;
+  background-color: $_burgundy;
+}
+
+.fl-ticker-band__dash {
+  block-size: 1px;
+  background-color: rgba($_burgundy, 0.91);
+
+  &--1 {
+    inline-size: 12px;
+  }
+
+  &--2 {
+    inline-size: 15px;
+  }
+
+  &--3 {
+    inline-size: 18px;
+  }
+}
+
+.fl-ticker-band__subtitle {
+  color: rgba($_ink, 0.76);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 23px;
+}
+
+// Body (Marquee + Footer Row)
+.fl-ticker-band__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 34px;
+  inline-size: 100%;
+}
+
+.fl-ticker-marquee {
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  block-size: 44px;
+
+  &:hover .fl-ticker-marquee__track,
+  &:focus-within .fl-ticker-marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+.fl-ticker-marquee__viewport {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  block-size: 44px;
+  display: flex;
+  align-items: center;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.fl-ticker-marquee__track {
+  display: flex;
+  align-items: center;
+  inline-size: max-content;
+  will-change: transform;
+  animation: fl-ticker-scroll 38s linear infinite;
+}
+
+.fl-ticker-marquee__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+@keyframes fl-ticker-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+// Individual Quote Item (Figma: padding 0 15px, gap 13px)
+.fl-quote {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  padding-inline: 15px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fl-quote-divider {
+  display: inline-block;
+  inline-size: 1px;
+  block-size: 38px;
+  background-color: rgba($_ink, 0.14);
+  flex-shrink: 0;
+}
+
+.fl-quote__monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 34px;
+  block-size: 34px;
+  border-radius: 99px;
+  background-color: rgba(230, 241, 245, 0.31);
+  border: 1px solid rgba($_ink, 0.31);
+  color: rgba($_ink, 0.86);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  flex-shrink: 0;
+
+  &--latin {
+    font-size: 13px;
+  }
+}
+
+.fl-quote__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: start;
+
+  &--num {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}
+
+.fl-quote__name {
+  color: $_ink;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.fl-quote__symbol {
+  color: rgba($_ink, 0.69);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 17px;
+}
+
+.fl-quote__price {
+  color: $_ink;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.fl-quote__change {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 17px;
+  color: rgba($_ink, 0.69);
+
+  &--up {
+    color: $_up;
+  }
+
+  &--down {
+    color: $_down;
+  }
+}
+
+.fl-quote__spark {
+  flex-shrink: 0;
+  color: rgba($_ink, 0.45);
+
+  &--up {
+    color: $_up;
+  }
+
+  &--down {
+    color: $_down;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-ticker-marquee__viewport {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .fl-ticker-marquee__track {
+    animation: none;
+  }
+
+  .fl-ticker-marquee__group[aria-hidden="true"] {
+    display: none;
+  }
+}

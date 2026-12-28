@@ -2,13 +2,15 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { HomeContent } from '../../services/home-content';
+import { MarketTickerApi } from '../../services/market-ticker-api';
+import { MarketTickerStore } from '../../services/market-ticker-store';
 import HomePage from './home-page';
 
 describe('HomePage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [HomePage],
-      providers: [HomeContent, provideRouter([])],
+      providers: [HomeContent, MarketTickerApi, MarketTickerStore, provideRouter([])],
     }).compileComponents();
   });
 

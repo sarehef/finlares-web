@@ -1,0 +1,203 @@
+<ng-template #assetIcon let-id>
+  @switch (id) {
+    @case ('btc') {
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M14.6 10.6c1.2-.5 1.9-1.5 1.6-3-.3-1.7-1.6-2.4-3.7-2.6V3h-1.4v1.9h-1.1V3H8.6v2H6.5v1.5h1c.6 0 .8.3.8.7v7.5c0 .4-.2.6-.7.6H6.5V17h2.1v2H10v-2h1.1v2h1.4v-2c2.7-.2 4.5-1.3 4.7-3.6.1-1.6-.8-2.6-2.6-2.8Zm-4.6-4.1c1.3 0 2.5.2 2.7 1.4.2 1.1-.8 1.7-2.1 1.7h-.6V6.5Zm1.4 8.9h-1.4v-3.5h1.1c1.5 0 2.8.3 2.8 1.7 0 1.4-1.2 1.8-2.5 1.8Z"
+        />
+      </svg>
+    }
+    @case ('eth') {
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2 5.5 12.2 12 16l6.5-3.8L12 2Z" opacity="0.92" />
+        <path d="M12 17.5 5.5 13.7 12 22l6.5-8.3L12 17.5Z" opacity="0.7" />
+      </svg>
+    }
+    @case ('sol') {
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M5.5 7.5 7.5 5h12l-2 2.5h-12Z" />
+        <path d="M18.5 13.2 16.5 10.7h-12l2 2.5h12Z" />
+        <path d="M5.5 19 7.5 16.5h12L17.5 19h-12Z" />
+      </svg>
+    }
+    @case ('xauusd') {
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 16h12l-2-6H8l-2 6Z" />
+        <path d="M4 19h16" />
+        <path d="M12 5v2" />
+        <path d="m7.5 7.5 1.2 1.2" />
+        <path d="m16.5 7.5-1.2 1.2" />
+      </svg>
+    }
+    @case ('ayar') {
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="7.5" />
+        <path d="m12 8.2 3.2 3.8L12 15.8 8.8 12 12 8.2Z" />
+      </svg>
+    }
+    @case ('fmeli') {
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m12 3 7 4v10l-7 4-7-4V7l7-4Z" />
+        <circle cx="12" cy="12" r="2.5" />
+      </svg>
+    }
+    @case ('foolad') {
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 5h12" />
+        <path d="M6 19h12" />
+        <path d="M9 5v14" />
+        <path d="M15 5v14" />
+        <path d="M9 12h6" />
+      </svg>
+    }
+    @default {
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19h16" />
+        <path d="m5 15 4.5-4.5 3.5 3 6-6.5" />
+        <path d="M15 7h4v4" />
+      </svg>
+    }
+  }
+</ng-template>
+
+<section class="fl-band fl-band--primary fl-ticker-band" aria-labelledby="live-prices-title">
+  <!-- Decorative topographic wave overlay -->
+  <img
+    class="fl-ticker-band__bg"
+    src="assets/ticker-waves.png"
+    alt=""
+    aria-hidden="true"
+  />
+
+  <!-- Centered header -->
+  <div class="fl-ticker-band__head">
+    <h2 id="live-prices-title" class="fl-ticker-band__title mb-0">نمای زنده قیمت بازارها</h2>
+
+    <div class="fl-ticker-band__divider" aria-hidden="true">
+      <span class="fl-ticker-band__dot"></span>
+      <span class="fl-ticker-band__dash fl-ticker-band__dash--1"></span>
+      <span class="fl-ticker-band__dash fl-ticker-band__dash--2"></span>
+      <span class="fl-ticker-band__dash fl-ticker-band__dash--3"></span>
+    </div>
+
+    <p class="fl-ticker-band__subtitle mb-0">
+      پایش لحظه‌ای شاخص‌ها و دارایی‌های کلیدی صرفاً جهت اطلاع‌رسانی
+    </p>
+  </div>
+
+  <!-- Marquee row -->
+  <div class="fl-ticker-band__body">
+    <div class="fl-ticker-marquee">
+      <div class="fl-ticker-marquee__viewport" dir="ltr">
+        <div class="fl-ticker-marquee__track">
+          <!-- Primary track -->
+          <div class="fl-ticker-marquee__group" role="list" aria-label="قیمت دارایی‌ها">
+            @for (item of items(); track item.id) {
+              <div class="fl-quote" role="listitem" dir="rtl">
+                <span class="fl-quote__monogram" [class.fl-quote__monogram--latin]="item.isLatin" aria-hidden="true">
+                  <ng-container *ngTemplateOutlet="assetIcon; context: { $implicit: item.id }" />
+                </span>
+
+                <div class="fl-quote__stack">
+                  <span class="fl-quote__name">{{ item.name }}</span>
+                  <span class="fl-quote__symbol">
+                    @if (item.isLatin) {
+                      <bdi lang="en" dir="ltr">{{ item.symbol }}</bdi>
+                    } @else {
+                      {{ item.symbol }}
+                    }
+                  </span>
+                </div>
+
+                <div class="fl-quote__stack fl-quote__stack--num">
+                  <span class="fl-quote__price">{{ formatPrice(item) }}</span>
+                  <span
+                    class="fl-quote__change"
+                    [class.fl-quote__change--up]="item.trend === 'up'"
+                    [class.fl-quote__change--down]="item.trend === 'down'"
+                  >
+                    <bdi dir="ltr">{{ formatChange(item) }}</bdi>
+                  </span>
+                </div>
+
+                <svg
+                  class="fl-quote__spark"
+                  [class.fl-quote__spark--up]="item.trend === 'up'"
+                  [class.fl-quote__spark--down]="item.trend === 'down'"
+                  [attr.width]="sparkWidth"
+                  [attr.height]="sparkHeight"
+                  [attr.viewBox]="sparkViewBox"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <polyline
+                    [attr.points]="item.sparklinePoints"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="fl-quote-divider" aria-hidden="true"></span>
+            }
+          </div>
+
+          <!-- Duplicate track for seamless infinite loop -->
+          <div class="fl-ticker-marquee__group" aria-hidden="true">
+            @for (item of items(); track item.id) {
+              <div class="fl-quote" dir="rtl">
+                <span class="fl-quote__monogram" [class.fl-quote__monogram--latin]="item.isLatin">
+                  <ng-container *ngTemplateOutlet="assetIcon; context: { $implicit: item.id }" />
+                </span>
+
+                <div class="fl-quote__stack">
+                  <span class="fl-quote__name">{{ item.name }}</span>
+                  <span class="fl-quote__symbol">
+                    @if (item.isLatin) {
+                      <bdi lang="en" dir="ltr">{{ item.symbol }}</bdi>
+                    } @else {
+                      {{ item.symbol }}
+                    }
+                  </span>
+                </div>
+
+                <div class="fl-quote__stack fl-quote__stack--num">
+                  <span class="fl-quote__price">{{ formatPrice(item) }}</span>
+                  <span
+                    class="fl-quote__change"
+                    [class.fl-quote__change--up]="item.trend === 'up'"
+                    [class.fl-quote__change--down]="item.trend === 'down'"
+                  >
+                    <bdi dir="ltr">{{ formatChange(item) }}</bdi>
+                  </span>
+                </div>
+
+                <svg
+                  class="fl-quote__spark"
+                  [class.fl-quote__spark--up]="item.trend === 'up'"
+                  [class.fl-quote__spark--down]="item.trend === 'down'"
+                  [attr.width]="sparkWidth"
+                  [attr.height]="sparkHeight"
+                  [attr.viewBox]="sparkViewBox"
+                  fill="none"
+                >
+                  <polyline
+                    [attr.points]="item.sparklinePoints"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="fl-quote-divider"></span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

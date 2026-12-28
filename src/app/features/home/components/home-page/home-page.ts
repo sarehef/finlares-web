@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 
 import { FaNumberPipe } from '../../../../shared/pipes/fa-number-pipe';
 import { HomeContent } from '../../services/home-content';
+import { LivePriceSection } from '../live-price-section/live-price-section';
 
 interface LedgerPreviewRow {
   readonly id: string;
@@ -17,7 +18,7 @@ interface LedgerPreviewRow {
 /** Public landing page presenting the FinLARES Financial Intelligence platform. */
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, FaNumberPipe],
+  imports: [RouterLink, FaNumberPipe, LivePriceSection],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
