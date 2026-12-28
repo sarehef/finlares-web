@@ -1,5 +1,6 @@
 import { Service, computed, inject, signal } from '@angular/core';
 
+import { CartItem, CartStore } from '../../../core/services/cart-store';
 import { IDLE, LoadState } from '../../../shared/models/load-state.model';
 import {
   AnalystProfile,
@@ -23,6 +24,7 @@ export interface StatusCountSummary {
 @Service({ autoProvided: false })
 export class AnalystsStore {
   private readonly api = inject(AnalystsApi);
+  private readonly cart = inject(CartStore);
 
   readonly pageSize = 28;
 
@@ -37,8 +39,13 @@ export class AnalystsStore {
   readonly minRiskReward = signal<number | null>(null);
   readonly currentPage = signal<number>(1);
 
-  // Client-side shopping cart (selected signal IDs)
-  readonly cartSignalIds = signal<readonly string[]>([]);
+  // Client-side shopping cart (delegated to root-scoped CartStore)
+  readonly cartSignalIds = computed<readonly string[]>(() =>
+    this.cart
+      .items()
+      .filter((item) => item.kind === 'signal')
+      .map((item) => item.id),
+  );
 
   readonly analysts = computed<readonly AnalystProfile[]>(() => {
     const current = this.state();
@@ -157,7 +164,7 @@ export class AnalystsStore {
     return count;
   });
 
-  readonly cartCount = computed<number>(() => this.cartSignalIds().length);
+  readonly cartCount = computed<number>(() => this.cart.count());
 
   load(): void {
     if (this.state().status === 'success') return;
@@ -235,18 +242,28 @@ export class AnalystsStore {
   }
 
   isInCart(signalId: string): boolean {
-    return this.cartSignalIds().includes(signalId);
+    return this.cart.has(signalId);
   }
 
   toggleCart(signalId: string): void {
-    this.cartSignalIds.update((current) =>
-      current.includes(signalId)
-        ? current.filter((id) => id !== signalId)
-        : [...current, signalId],
-    );
+    const signal = this.allSignals().find((s) => s.id === signalId);
+    const item: CartItem = signal
+      ? {
+          id: signal.id,
+          kind: 'signal',
+          title: `سیگنال ${signal.analystName}`,
+          subtitle: signal.market,
+          meta: signal.id,
+        }
+      : {
+          id: signalId,
+          kind: 'signal',
+          title: `سیگنال ${signalId}`,
+        };
+    this.cart.toggle(item);
   }
 
   clearCart(): void {
-    this.cartSignalIds.set([]);
+    this.cart.clear();
   }
 }

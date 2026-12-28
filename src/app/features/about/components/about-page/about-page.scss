@@ -5,8 +5,8 @@
   --_ink: #{ds.color-token("primary")};
   --_muted: color-mix(in srgb, var(--_ink) 68%, transparent);
   --_on: #{ds.color-token("on-primary")};
-  --_t: #{ds.duration("base")} var(--fl-ease);
   --_st: .6s var(--fl-ease) .15s;
+  --_t: var(--_st);
   --_bg: #{ds.color-token("surface")};
   --_fg: var(--_ink);
   --_sub: var(--_muted);

@@ -25,15 +25,15 @@ describe('AboutPage', () => {
       a.getAttribute('href'),
     );
     expect(links).toEqual([
-      'https://linkedin.com/in/sareh-eftekhari',
-      'https://github.com/sarehef',
-      'https://www.instagram.com/sarehef',
-      'https://www.linkedin.com/in/mohammad-khaki',
-      'https://github.com/khakimoh',
-      'https://www.instagram.com/khaki_mim',
       'https://www.linkedin.com/in/behnam-taki-9a442a79/',
       'https://github.com/Behnam-Taki',
       'https://www.instagram.com/behnamtaki_/',
+      'https://www.linkedin.com/in/mohammad-khaki',
+      'https://github.com/khakimoh',
+      'https://www.instagram.com/khaki_mim',
+      'https://linkedin.com/in/sareh-eftekhari',
+      'https://github.com/sarehef',
+      'https://www.instagram.com/sarehef',
     ]);
     expect(text).toContain('تیم بنیان‌گذار');
     expect(text).toContain('محمد خاکی');
