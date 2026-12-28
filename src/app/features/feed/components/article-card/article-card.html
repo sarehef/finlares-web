@@ -1,0 +1,103 @@
+<article
+  class="fl-article-card"
+  [class.is-bookmarked]="bookmarked()"
+  [attr.data-category]="categoryKey()"
+>
+  <!-- Header: Author Identity + Bookmark Toggle -->
+  <div class="d-flex align-items-center justify-content-between gap-2">
+    <div class="d-flex align-items-center gap-2 min-w-0">
+      <span class="fl-article-avatar" aria-hidden="true">{{ article().authorInitials }}</span>
+      <div class="d-flex flex-column min-w-0">
+        <span class="fl-article-author text-truncate">{{ article().author }}</span>
+        <span class="fl-article-code ds-numeric" lang="en" dir="ltr">{{ article().code }}</span>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="fl-bookmark-btn flex-shrink-0"
+      [class.is-active]="bookmarked()"
+      [attr.aria-pressed]="bookmarked()"
+      [attr.aria-label]="
+        bookmarked()
+          ? 'حذف مقاله «' + article().title + '» از نشان‌شده‌ها'
+          : 'افزودن مقاله «' + article().title + '» به نشان‌شده‌ها'
+      "
+      [attr.title]="bookmarked() ? 'حذف از نشان‌شده‌ها' : 'نشان کردن مقاله'"
+      (click)="onToggleBookmark()"
+    >
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        [attr.fill]="bookmarked() ? 'currentColor' : 'none'"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Category Pill + Content Type + Read Time -->
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <span class="fl-category-pill">
+        <span class="fl-category-pill__dot" aria-hidden="true"></span>
+        <span>{{ article().category }}</span>
+      </span>
+      <span class="fl-type-chip">{{ article().contentType }}</span>
+    </div>
+    <span class="fl-read-time ds-numeric">{{ article().readMinutes | faNumber }} دقیقه</span>
+  </div>
+
+  <!-- Title & Excerpt -->
+  <div class="d-flex flex-column gap-2 flex-grow-1">
+    <h2 class="fl-article-title mb-0">
+      <a class="fl-article-title__link" [routerLink]="['/feed', article().id]">
+        {{ article().title }}
+      </a>
+    </h2>
+    <p class="fl-article-excerpt mb-0">{{ article().excerpt }}</p>
+  </div>
+
+  <!-- Tags Strip -->
+  @if (article().tags.length > 0) {
+    <ul class="list-unstyled d-flex flex-wrap gap-1 mb-0" aria-label="برچسب‌ها">
+      @for (tag of article().tags.slice(0, 3); track tag) {
+        <li class="fl-tag-chip">#{{ tag }}</li>
+      }
+    </ul>
+  }
+
+  <div class="fl-card-divider" aria-hidden="true"></div>
+
+  <!-- Footer: Date + Read CTA -->
+  <footer class="d-flex align-items-center justify-content-between gap-2">
+    <time
+      class="fl-article-date ds-numeric"
+      [attr.datetime]="article().publishedAtIso"
+    >
+      {{ article().publishedAtLabel }}
+    </time>
+    <a class="fl-read-link" [routerLink]="['/feed', article().id]">
+      <span>مطالعه مقاله</span>
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m15 18-6-6 6-6" />
+      </svg>
+    </a>
+  </footer>
+</article>

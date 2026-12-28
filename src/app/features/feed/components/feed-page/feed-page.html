@@ -1,64 +1,295 @@
-<div class="fl-page-stack">
+<div class="fl-page-stack fl-feed-page">
   <header class="d-flex flex-column gap-2 ds-measure">
     <h1 class="ds-type-h1 mb-0">فید و مقالات</h1>
     <p class="ds-type-body text-body-secondary mb-0">
-      تازه‌ترین اخبار بازار، یادداشت‌های تحلیلی و گزارش‌های کلان اقتصادی در دسته‌بندی‌های تخصصی.
+      آرشیو جستجوپذیر و صفحه‌بندی‌شده گزارش‌های تحلیلی، یادداشت‌های بازار و پژوهش‌های اقتصاد کلان.
     </p>
   </header>
 
-  <!-- Category Filters (Brutalist) -->
-  <section class="fl-brutalist-card fl-brutalist-card--elevated" aria-label="فیلتر دسته‌بندی مقالات">
-    <div class="d-flex flex-wrap gap-2" role="group" aria-label="دسته‌بندی‌ها">
-      @for (category of categories; track category) {
+  <!-- Search & Filter Toolbar (matches Signal Marketplace) -->
+  <section class="fl-feed-toolbar" aria-label="جستجو و فیلتر مقالات">
+    <div class="fl-filter-row">
+      <div class="fl-search-box">
+        <svg
+          class="fl-search-box__icon"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <label for="feed-search" class="visually-hidden">جستجو در مقالات</label>
+        <input
+          id="feed-search"
+          type="search"
+          class="fl-search-box__input"
+          placeholder="جستجوی عنوان، نویسنده یا برچسب..."
+          [value]="store.searchQuery()"
+          (input)="onSearchInput($event)"
+        />
+      </div>
+
+      <div class="fl-select-box">
+        <label for="filter-content-type" class="fl-select-box__label">نوع محتوا</label>
+        <select
+          id="filter-content-type"
+          class="fl-select-box__control"
+          [value]="store.selectedContentType()"
+          (change)="onContentTypeChange($event)"
+        >
+          @for (type of store.contentTypes; track type) {
+            <option [value]="type">{{ labelForContentType(type) }}</option>
+          }
+        </select>
+        <svg
+          class="fl-select-box__chevron"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </div>
+
+      <div class="fl-select-box">
+        <label for="filter-read-time" class="fl-select-box__label">زمان مطالعه</label>
+        <select
+          id="filter-read-time"
+          class="fl-select-box__control"
+          [value]="store.readTimeFilter()"
+          (change)="onReadTimeChange($event)"
+        >
+          @for (opt of readTimeOptions; track opt.value) {
+            <option [value]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+        <svg
+          class="fl-select-box__chevron"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </div>
+
+      <div class="fl-select-box">
+        <label for="filter-sort" class="fl-select-box__label">مرتب‌سازی</label>
+        <select
+          id="filter-sort"
+          class="fl-select-box__control"
+          [value]="store.sortBy()"
+          (change)="onSortChange($event)"
+        >
+          @for (opt of sortOptions; track opt.value) {
+            <option [value]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+        <svg
+          class="fl-select-box__chevron"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Category Filter Pill Chips -->
+    <div class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="دسته‌بندی‌ها">
+      @for (category of store.categories; track category) {
         <button
           type="button"
-          class="btn btn-sm"
-          [class.btn-primary]="selectedCategory() === category"
-          [class.btn-outline-secondary]="selectedCategory() !== category"
-          [attr.aria-pressed]="selectedCategory() === category"
-          (click)="selectCategory(category)"
+          class="fl-category-chip"
+          [class.is-active]="store.selectedCategory() === category"
+          [attr.aria-pressed]="store.selectedCategory() === category"
+          (click)="store.selectCategory(category)"
         >
-          {{ labelFor(category) }}
+          @if (store.selectedCategory() === category) {
+            <span class="fl-category-chip__dot" aria-hidden="true"></span>
+          }
+          <span>{{ labelForCategory(category) }}</span>
         </button>
       }
     </div>
+
+    <div class="fl-toolbar-divider" aria-hidden="true"></div>
+
+    <!-- Utilities Row -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <p class="fl-results-count mb-0 ds-numeric" aria-live="polite">
+        @if (store.totalFilteredCount() > 0) {
+          نمایش {{ store.pageRangeStart() | faNumber }} تا {{ store.pageRangeEnd() | faNumber }} از
+          {{ store.totalFilteredCount() | faNumber }} مقاله
+        } @else {
+          هیچ مقاله‌ای مطابق فیلترهای انتخاب‌شده یافت نشد.
+        }
+      </p>
+
+      <div class="d-flex flex-wrap align-items-center gap-3">
+        @if (store.bookmarkCount() > 0) {
+          <button
+            type="button"
+            class="fl-bookmark-filter-btn ds-numeric"
+            [class.is-active]="store.showBookmarkedOnly()"
+            [attr.aria-pressed]="store.showBookmarkedOnly()"
+            (click)="store.toggleShowBookmarkedOnly()"
+          >
+            نشان‌شده‌ها: {{ store.bookmarkCount() | faNumber }}
+          </button>
+          <button type="button" class="fl-utility-btn" (click)="store.clearBookmarks()">
+            پاک کردن نشان‌شده‌ها
+          </button>
+        }
+        <button
+          type="button"
+          class="fl-utility-btn"
+          [disabled]="store.activeFilterCount() === 0"
+          (click)="store.resetFilters()"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>پاک کردن فیلترها</span>
+        </button>
+      </div>
+    </div>
   </section>
 
-  <!-- Articles Grid (Glassmorphism) -->
-  @if (filteredArticles().length === 0) {
-    <app-empty-state
-      [headingLevel]="2"
-      title="مقاله‌ای در این دسته یافت نشد"
-      description="برای مشاهده تمام گزارش‌ها، فیلتر دسته‌بندی را بازنشانی کنید."
-    >
-      <button emptyStateActions type="button" class="btn btn-outline-primary btn-sm" (click)="selectCategory('all')">
-        نمایش همه مقالات
-      </button>
-    </app-empty-state>
-  } @else {
-    <section aria-label="فهرست مقالات">
-      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-        @for (article of filteredArticles(); track article.id) {
-          <div class="col">
-            <article class="fl-glass-card fl-glass-card--accent h-100 d-flex flex-column gap-3">
-              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-                <span class="fl-meta-tag">{{ article.category }}</span>
-                <span class="ds-type-caption text-body-secondary ds-numeric">
-                  {{ article.readMinutes | faNumber }} دقیقه مطالعه
-                </span>
-              </div>
-
-              <h2 class="ds-type-h5 mb-0">{{ article.title }}</h2>
-              <p class="ds-type-body-sm text-body-secondary mb-0">{{ article.excerpt }}</p>
-
-              <footer class="mt-auto pt-3 border-top d-flex align-items-center justify-content-between gap-2 ds-type-caption text-body-secondary">
-                <span>{{ article.author }}</span>
-                <span class="ds-numeric">{{ article.publishedAtLabel }}</span>
-              </footer>
-            </article>
-          </div>
+  <!-- Articles Grid (12 cards per page: 4 rows × 3 cols on desktop) -->
+  <section #articlesGridSection class="fl-articles-section" aria-label="فهرست مقالات">
+    @if (store.paginatedArticles().length > 0) {
+      <div class="fl-articles-grid">
+        @for (article of store.paginatedArticles(); track article.id) {
+          <app-article-card
+            [article]="article"
+            [bookmarked]="store.isBookmarked(article.id)"
+            (toggleBookmark)="store.toggleBookmark($event)"
+          />
         }
       </div>
-    </section>
+    } @else {
+      <app-empty-state
+        [headingLevel]="2"
+        title="مقاله‌ای یافت نشد"
+        description="با تغییر یا پاک کردن فیلترها، دوباره جستجو کنید."
+      >
+        <button
+          emptyStateActions
+          type="button"
+          class="btn btn-primary btn-sm"
+          (click)="store.resetFilters()"
+        >
+          بازنشانی فیلترها
+        </button>
+      </app-empty-state>
+    }
+  </section>
+
+  <!-- Pagination Bar (matches Signal Marketplace) -->
+  @if (store.totalPages() > 1) {
+    <nav class="fl-pagination" aria-label="صفحه‌بندی مقالات">
+      <button
+        type="button"
+        class="fl-page-nav-btn"
+        [disabled]="store.safeCurrentPage() === 1"
+        (click)="goToPage(store.safeCurrentPage() - 1)"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+        <span>قبلی</span>
+      </button>
+
+      <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-2 mb-0">
+        @for (token of paginationTokens(); track token) {
+          @if (token === 'ellipsis-start' || token === 'ellipsis-end') {
+            <li class="fl-page-ellipsis" aria-hidden="true">…</li>
+          } @else {
+            <li>
+              <button
+                type="button"
+                class="fl-page-num-btn ds-numeric"
+                [class.is-active]="store.safeCurrentPage() === token"
+                [attr.aria-current]="store.safeCurrentPage() === token ? 'page' : null"
+                [attr.aria-label]="'صفحه ' + (token | faNumber)"
+                (click)="goToPage(token)"
+              >
+                {{ token | faNumber }}
+              </button>
+            </li>
+          }
+        }
+      </ul>
+
+      <button
+        type="button"
+        class="fl-page-nav-btn"
+        [disabled]="store.safeCurrentPage() === store.totalPages()"
+        (click)="goToPage(store.safeCurrentPage() + 1)"
+      >
+        <span>بعدی</span>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+    </nav>
   }
 </div>

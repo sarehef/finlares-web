@@ -15,7 +15,8 @@
         <article class="fl-glass-card h-100 d-flex flex-column gap-2">
           <h2 class="ds-type-h4 mb-0">شفافیت کامل</h2>
           <p class="ds-type-body-sm text-body-secondary mb-0">
-            تمامی سیگنال‌ها، اصلاح‌ها و نتایج ثبت‌شده با برچسب زمانی مشخص نگهداری می‌شوند تا ارزیابی عملکرد بدون گزینش انجام شود.
+            تمامی سیگنال‌ها، اصلاح‌ها و نتایج ثبت‌شده با برچسب زمانی مشخص نگهداری می‌شوند تا ارزیابی عملکرد بدون گزینش
+            انجام شود.
           </p>
         </article>
       </div>
@@ -23,7 +24,8 @@
         <article class="fl-glass-card h-100 d-flex flex-column gap-2">
           <h2 class="ds-type-h4 mb-0">مبتنی بر شواهد</h2>
           <p class="ds-type-body-sm text-body-secondary mb-0">
-            هر گزارش تحلیلی پیش از انتشار توسط لایه راستی‌آزمایی منطقی (<span lang="en" dir="ltr">JEV Verifier</span>) بررسی و با داده‌های بازار تطبیق داده می‌شود.
+            هر گزارش تحلیلی پیش از انتشار توسط لایه راستی‌آزمایی منطقی (<span lang="en" dir="ltr">JEV Verifier</span>)
+            بررسی و با داده‌های بازار تطبیق داده می‌شود.
           </p>
         </article>
       </div>
@@ -38,33 +40,109 @@
     </div>
   </section>
 
-  <section class="fl-band fl-band--primary" aria-labelledby="about-team-title">
-    <div class="fl-band__inner">
-      <div class="fl-team-band__header d-flex flex-column gap-2">
-        <span class="fl-team-band__eyebrow" lang="en" dir="ltr">People &amp; Roles</span>
-        <h2 id="about-team-title" class="ds-type-h2 mb-0">اعضای تیم و بنیان‌گذاران</h2>
-        <p class="ds-type-body-sm text-body-secondary mb-0">
-          تیم بنیان‌گذار <span lang="en" dir="ltr">FinLARES</span> از دانشگاه علم و صنعت ایران در کنار نقش‌های کلیدی تحلیل، طراحی و امنیت.
-        </p>
-      </div>
+  <section class="fl-team-section" aria-labelledby="about-team-title">
+    <div class="fl-team-section__header">
+      <span class="fl-team-section__eyebrow" lang="en" dir="ltr">People &amp; Roles</span>
+      <h2 id="about-team-title" class="fl-team-section__title">اعضای تیم و بنیان‌گذاران</h2>
+      <p class="fl-team-section__subtitle mb-0">
+        تیم بنیان‌گذار <span lang="en" dir="ltr">FinLARES</span> از دانشگاه علم و صنعت ایران در کنار نقش‌های کلیدی
+        تحلیل، طراحی و امنیت.
+      </p>
+    </div>
 
-      <div class="fl-team-grid">
-        @for (member of teamMembers; track member.id) {
-          <article class="fl-team-item">
-            <div class="fl-team-item__avatar">
-              <img [src]="member.photoPath" [alt]="member.photoAlt" width="128" height="128" loading="lazy" />
+    <div class="fl-team-grid">
+      @for (member of teamMembers; track member.id) {
+      <article class="fl-team-card">
+        <div class="fl-team-card__media">
+          <img [src]="member.photoPath" [alt]="member.photoAlt" width="384" height="346" loading="lazy" />
+        </div>
+        <div class="fl-team-card__body">
+          <div class="fl-team-card__info">
+            <div class="fl-team-card__heading">
+              <h3 class="fl-team-card__name">{{ member.name }}</h3>
+              <span class="fl-team-card__divider" aria-hidden="true"></span>
             </div>
-            <span class="fl-team-item__code" lang="en" dir="ltr">{{ member.roleCode }}</span>
-            <h3 class="fl-team-item__name">{{ member.name }}</h3>
-            <p class="fl-team-item__role">{{ member.roleLabel }}</p>
-            <p class="fl-team-item__bio">{{ member.bio }}</p>
-          </article>
-        }
-      </div>
+            <div class="fl-team-card__meta">
+              <p class="fl-team-card__role mb-0">
+                <span class="fl-team-card__code" lang="en" dir="ltr">{{ member.roleCode }}</span>
+                <span class="fl-team-card__dot" aria-hidden="true">·</span>
+                <span class="fl-team-card__role-label">{{ member.roleLabel }}</span>
+              </p>
+              <div class="fl-team-card__bio d-flex flex-column gap-1">
+                @for (line of member.bio; track line) {
+                  <p class="mb-0">{{ line }}</p>
+                }
+              </div>
+            </div>
+          </div>
+
+          <ul class="fl-team-card__socials" [attr.aria-label]="'راه‌های ارتباطی ' + member.name">
+            @for (social of member.socials; track social.platform) {
+            <li>
+              @if (social.href) {
+              <a class="fl-team-card__social-btn" [href]="social.href" target="_blank" rel="noopener noreferrer"
+                [attr.aria-label]="social.label + ' ' + member.name">
+                @switch (social.platform) {
+                @case ('linkedin') {
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-2.5 14v-4.6c0-2.1-1.1-3.1-2.6-3.1-1.2 0-1.7.7-2 1.1V9.5h-2.3c0 .6 0 7.5 0 7.5h2.3v-4.2c0-.2 0-.4.1-.6.2-.4.6-.9 1.3-.9.9 0 1.2.7 1.2 1.7V17h2zm-9.4-8.4c.8 0 1.3-.5 1.3-1.2s-.5-1.2-1.3-1.2-1.3.5-1.3 1.2.5 1.2 1.3 1.2zm1.2 8.4V9.5H6v7.5h2.3z" />
+                </svg>
+                }
+                @case ('github') {
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                }
+                @case ('instagram') {
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+                }
+                }
+              </a>
+              } @else {
+              <button type="button" class="fl-team-card__social-btn"
+                [attr.aria-label]="social.label + ' ' + member.name + ' (به‌زودی)'" aria-disabled="true">
+                @switch (social.platform) {
+                @case ('linkedin') {
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-2.5 14v-4.6c0-2.1-1.1-3.1-2.6-3.1-1.2 0-1.7.7-2 1.1V9.5h-2.3c0 .6 0 7.5 0 7.5h2.3v-4.2c0-.2 0-.4.1-.6.2-.4.6-.9 1.3-.9.9 0 1.2.7 1.2 1.7V17h2zm-9.4-8.4c.8 0 1.3-.5 1.3-1.2s-.5-1.2-1.3-1.2-1.3.5-1.3 1.2.5 1.2 1.3 1.2zm1.2 8.4V9.5H6v7.5h2.3z" />
+                </svg>
+                }
+                @case ('github') {
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                }
+                @case ('instagram') {
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+                }
+                }
+              </button>
+              }
+            </li>
+            }
+          </ul>
+        </div>
+      </article>
+      }
     </div>
   </section>
 
-  <section class="fl-glass-card d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+  <section
+    class="fl-glass-card d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
     <div class="d-flex flex-column gap-1">
       <h2 class="ds-type-h4 mb-0">آماده همکاری یا گفت‌وگو هستید؟</h2>
       <p class="ds-type-body-sm text-body-secondary mb-0">
