@@ -1,22 +1,76 @@
 <div class="d-flex flex-column">
-  <!-- Full-Width Two-Column Yin-Yang Hero Banner (Fin | LARES) with Wilmer-inspired Floating Layers -->
+  <!-- Full-Width 50/50 Split Hero Banner (Fin | LARES) matching Figma Hero Design -->
   <section
     class="banner fl-hero fl-hero--fullbleed d-print-none"
     aria-labelledby="home-hero-title"
+    dir="ltr"
   >
+    <!-- Full-bleed HD Background Image (1920x1080) with viewport-specific perspective crop -->
+    <div class="fl-hero__bg" aria-hidden="true">
+      <img
+        class="fl-hero__bg-img"
+        src="assets/images/hero/h6-slide2-background-100x50.jpg"
+        alt=""
+        width="1920"
+        height="1080"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+
+    <!-- 50/50 Translucent Light/Dark Overlays + Diagonal -45deg Pinstripes + FinLARES Wordmark -->
     <h1 id="home-hero-title" class="fl-hero__split mb-0" dir="ltr" lang="en">
       <span class="fl-hero__panel fl-hero__panel--light">
-        <span class="fl-hero__word">Fin</span>
+        <span class="fl-hero__word fl-hero__word--left">Fin</span>
       </span>
       <span class="fl-hero__panel fl-hero__panel--dark">
-        <span class="fl-hero__word">LARES</span>
+        <span class="fl-hero__word fl-hero__word--right">LARES</span>
       </span>
     </h1>
 
-    <!-- Decorative Floating Editorial Layers (zero overlap with center wordmark) -->
+    <!-- Antique-Gold Center Seam Signature Hairline & Approved Perimeter Floating Assets -->
     <div class="fl-hero__stage" aria-hidden="true" dir="ltr">
-      <!-- Bottom-center: Vertical antique-gold seam ruler accent -->
       <span class="fl-hero__item fl-hero__item--spine"></span>
+
+      <figure class="fl-hero__item fl-hero__item--collectible">
+        <img
+          src="assets/images/hero/rkgmv.png"
+          alt=""
+          width="1024"
+          height="1024"
+          decoding="async"
+        />
+      </figure>
+
+      <figure class="fl-hero__item fl-hero__item--wallet">
+        <img
+          src="assets/images/hero/wall.png"
+          alt=""
+          width="368"
+          height="320"
+          decoding="async"
+        />
+      </figure>
+
+      <figure class="fl-hero__item fl-hero__item--cards">
+        <img
+          src="assets/images/hero/hero-bank-cards.png"
+          alt=""
+          width="1284"
+          height="1094"
+          decoding="async"
+        />
+      </figure>
+
+      <figure class="fl-hero__item fl-hero__item--bitcoin">
+        <img
+          src="assets/images/hero/h7-slajder-img-12.png"
+          alt=""
+          width="194"
+          height="277"
+          decoding="async"
+        />
+      </figure>
     </div>
   </section>
 

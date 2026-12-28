@@ -1,18 +1,44 @@
 @use "abstracts" as ds;
 
+/* rtl:begin:ignore */
 .fl-hero--fullbleed {
+  --fl-hero-light-color: #e6f1f5;
+  --fl-hero-dark-color: #0b0f14;
+  --fl-hero-light-opacity: 82%;
+  --fl-hero-dark-opacity: 84%;
+  --fl-hero-bg-pos: 61.5% 50%;
+  --fl-hero-gold: var(--fl-color-gold, #b49a5a);
+
   position: relative;
   align-self: center;
   inline-size: 100dvw;
   max-inline-size: none;
   margin-block-start: 0;
   overflow: clip;
+  background-color: var(--fl-hero-light-color);
+  direction: ltr;
+}
+
+.fl-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.fl-hero__bg-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--fl-hero-bg-pos);
 }
 
 .fl-hero__split {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  min-block-size: clamp(32rem, calc(100dvh - var(--ds-header-height, #{ds.layout-size("header-height")})), 58rem);
+  min-block-size: clamp(32rem, calc(100dvh - var(--ds-header-height, #{ds.layout-size("header-height")})), 61.375rem);
 }
 
 .fl-hero__panel {
@@ -22,83 +48,250 @@
   min-inline-size: 0;
   background-image: repeating-linear-gradient(
     -45deg,
-    color-mix(in srgb, currentColor 4%, transparent) 0 1px,
-    transparent 1px 10px
+    color-mix(in srgb, currentColor 4.8%, transparent) 0 1px,
+    transparent 1px 16px
   );
 }
 
 .fl-hero__panel--light {
   justify-content: flex-end;
-  background-color: ds.color-token("primary");
-  color: ds.color-token("on-primary");
+  background-color: color-mix(in srgb, var(--fl-hero-light-color) var(--fl-hero-light-opacity), transparent);
+  color: #091017;
 }
 
 .fl-hero__panel--dark {
   justify-content: flex-start;
-  background-color: ds.color-token("background");
-  color: ds.color-token("primary");
+  background-color: color-mix(in srgb, var(--fl-hero-dark-color) var(--fl-hero-dark-opacity), transparent);
+  color: var(--fl-hero-light-color);
 }
 
 .fl-hero__word {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   font-family: var(--fl-font-brand, "EB Garamond", Georgia, serif);
-  font-size: clamp(3.5rem, 12.5vw, 11.5rem);
+  font-size: clamp(2.85rem, 1rem + 9.8vw, 3.65rem);
   font-weight: ds.font-weight("semibold");
-  line-height: 0.96;
-  letter-spacing: -0.03em;
+  line-height: 1.08;
   user-select: none;
+  white-space: nowrap;
 }
 
-// Wilmer-inspired floating editorial stage framed around center wordmark
+.fl-hero__word--left {
+  padding-right: 0.5px;
+  letter-spacing: -0.015em;
+}
+
+.fl-hero__word--right {
+  padding-left: 0.5px;
+  letter-spacing: -0.005em;
+}
+
 .fl-hero__stage {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
+  overflow: clip;
 }
 
 .fl-hero__item {
   position: absolute;
   margin: 0;
-  overflow: hidden;
-  border-radius: 10px;
-  box-shadow: 0 24px 60px color-mix(in srgb, ds.color-token("shadow") 36%, transparent);
-  opacity: 0;
-  transform: translate3d(0, 16px, 0);
-  animation: fl-hero-in 750ms var(--fl-ease) forwards;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
 }
 
 .fl-hero__item--spine {
-  inset-block-end: 0;
-  inset-inline-start: 50%;
-  inline-size: 3px;
-  block-size: clamp(3rem, 11vh, 6.5rem);
-  border-radius: 2px 2px 0 0;
-  background: linear-gradient(180deg, var(--fl-color-gold), color-mix(in srgb, var(--fl-color-gold) 25%, transparent));
-  box-shadow: none;
-  transform: translate3d(-50%, 16px, 0);
-  animation: fl-hero-spine 700ms var(--fl-ease) 180ms forwards;
+  bottom: 0;
+  left: 50%;
+  width: 1.5px;
+  height: 4.5rem;
+  transform: translateX(-50%);
+  background-color: color-mix(in srgb, var(--fl-hero-gold) 85%, transparent);
+  z-index: 1;
 }
 
-@keyframes fl-hero-spine {
-  to {
-    opacity: 1;
-    transform: translate3d(-50%, 0, 0);
+// Mobile (360-767px): curated 2-asset composition strictly inside viewport
+.fl-hero__item--collectible,
+.fl-hero__item--cards {
+  display: none;
+}
+
+.fl-hero__item--wallet {
+  left: 4.6%;
+  top: 8%;
+  width: clamp(7.2rem, 34vw, 8.6rem);
+  aspect-ratio: 368 / 320;
+  transform: translate(-18%, -18%) rotate(5deg);
+  filter: drop-shadow(0 10px 18px rgb(9 16 23 / 0.12));
+  z-index: 2;
+}
+
+.fl-hero__item--bitcoin {
+  right: 7%;
+  bottom: 4.5%;
+  width: clamp(6.8rem, 33vw, 8.3rem);
+  aspect-ratio: 194 / 277;
+  transform: translate(18%, 18%) rotate(5deg);
+  filter: drop-shadow(0 12px 20px rgb(0 0 0 / 0.36));
+  z-index: 2;
+}
+
+// Tablet (768-1023px): 4 perimeter assets, portrait canyon crop
+@media (min-width: 768px) {
+  .fl-hero--fullbleed {
+    --fl-hero-bg-pos: 65% 50%;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .fl-hero__item {
-    opacity: 1;
-    transform: none;
-    animation: none;
+  .fl-hero__word {
+    font-size: clamp(5.2rem, 1.4rem + 10.2vw, 6.5rem);
+  }
+
+  .fl-hero__word--left {
+    padding-right: 1px;
+  }
+
+  .fl-hero__word--right {
+    padding-left: 1px;
   }
 
   .fl-hero__item--spine {
-    transform: translate3d(-50%, 0, 0);
+    height: 6rem;
+  }
+
+  .fl-hero__item--collectible {
+    display: block;
+    left: calc(21% - clamp(2.75rem, 6.4vw, 3.2rem));
+    top: 3.3%;
+    width: clamp(5.2rem, 12vw, 6.2rem);
+    aspect-ratio: 1;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--fl-hero-gold) 30%, transparent);
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgb(9 16 23 / 0.08);
+    transform: rotate(-5deg);
+    z-index: 1;
+  }
+
+  .fl-hero__item--wallet {
+    left: -2.8%;
+    top: 5.3%;
+    width: clamp(11.5rem, 26.5vw, 13.2rem);
+    transform: translate(-24%, -22%) rotate(6deg);
+    filter: drop-shadow(0 12px 22px rgb(9 16 23 / 0.12));
+  }
+
+  .fl-hero__item--cards {
+    display: block;
+    right: -6%;
+    top: 2.3%;
+    width: clamp(16rem, 37vw, 18.5rem);
+    aspect-ratio: 642 / 547;
+    transform: translate(22%, -22%) rotate(5deg);
+    filter: drop-shadow(0 16px 28px rgb(0 0 0 / 0.32));
+    z-index: 2;
+  }
+
+  .fl-hero__item--bitcoin {
+    right: 4.7%;
+    bottom: 4.3%;
+    width: clamp(9.5rem, 21.8vw, 11rem);
+    transform: translate(24%, 24%) rotate(6deg);
+    filter: drop-shadow(0 14px 24px rgb(0 0 0 / 0.36));
   }
 }
+
+// Laptop (1024-1399px): balanced widescreen split
+@media (min-width: 1024px) {
+  .fl-hero--fullbleed {
+    --fl-hero-bg-pos: 84% 50%;
+  }
+
+  .fl-hero__word {
+    font-size: clamp(6.8rem, 1.5rem + 9.8vw, 8.6rem);
+  }
+
+  .fl-hero__item--spine {
+    height: 4.75rem;
+  }
+
+  .fl-hero__item--collectible {
+    left: calc(14.3% - clamp(2.75rem, 4.6vw, 3.7rem));
+    top: 2.3%;
+    width: clamp(5.2rem, 8.4vw, 6.8rem);
+    transform: rotate(-6deg);
+  }
+
+  .fl-hero__item--wallet {
+    left: -2.3%;
+    top: 3.9%;
+    width: clamp(11.5rem, 19.1vw, 15.5rem);
+    transform: translate(-24%, -22%) rotate(7deg);
+  }
+
+  .fl-hero__item--cards {
+    right: -4.1%;
+    top: -2.9%;
+    width: clamp(17rem, 28.5vw, 23.5rem);
+    transform: translate(22%, -22%) rotate(5deg);
+  }
+
+  .fl-hero__item--bitcoin {
+    right: 4.7%;
+    bottom: 2.6%;
+    width: clamp(9rem, 15vw, 11.75rem);
+    transform: translate(24%, 24%) rotate(6deg);
+  }
+}
+
+// Desktop (1400px+): master 1440x982 Figma proportions
+@media (min-width: 1400px) {
+  .fl-hero--fullbleed {
+    --fl-hero-bg-pos: 94% 50%;
+  }
+
+  .fl-hero__word {
+    font-size: clamp(8.5rem, 1.5rem + 10vw, 10.5rem);
+  }
+
+  .fl-hero__item--spine {
+    height: 6rem;
+  }
+
+  .fl-hero__item--collectible {
+    left: calc(14% - 4rem);
+    top: 2.2%;
+    width: 7.25rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgb(9 16 23 / 0.08);
+  }
+
+  .fl-hero__item--wallet {
+    left: -1.9%;
+    top: 3.9%;
+    width: 16.5rem;
+    filter: drop-shadow(0 14px 24px rgb(9 16 23 / 0.12));
+  }
+
+  .fl-hero__item--cards {
+    right: -3.5%;
+    top: -2.2%;
+    width: 24.75rem;
+    filter: drop-shadow(0 18px 32px rgb(0 0 0 / 0.32));
+  }
+
+  .fl-hero__item--bitcoin {
+    right: 4.7%;
+    bottom: 1.7%;
+    width: 12.125rem;
+    filter: drop-shadow(0 14px 24px rgb(0 0 0 / 0.38));
+  }
+}
+/* rtl:end:ignore */
 
 .fl-intro {
   // Uses `.ds-section` for responsive vertical padding (40px -> 64px).
