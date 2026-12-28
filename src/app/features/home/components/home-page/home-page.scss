@@ -115,7 +115,11 @@
   z-index: 1;
 }
 
-// Mobile (360-767px): curated 4-asset composition across all 4 quadrants
+// Mobile (360-767px): curated 3-asset composition strictly inside viewport
+.fl-hero__item--cards {
+  display: none;
+}
+
 .fl-hero__item--collectible {
   display: block;
   left: 6%;
@@ -128,17 +132,6 @@
   box-shadow: 0 8px 16px rgb(9 16 23 / 0.08);
   transform: rotate(-5deg);
   z-index: 1;
-}
-
-.fl-hero__item--cards {
-  display: block;
-  right: -3%;
-  top: 4%;
-  width: clamp(8.5rem, 39vw, 12.5rem);
-  aspect-ratio: 642 / 547;
-  transform: translate(20%, -20%) rotate(5deg);
-  filter: drop-shadow(0 12px 22px rgb(0 0 0 / 0.32));
-  z-index: 2;
 }
 
 .fl-hero__item--wallet {
