@@ -1,0 +1,214 @@
+@use "abstracts" as ds;
+
+:host {
+  display: block;
+  block-size: 100%;
+}
+
+.fl-article-card {
+  --fl-category-tone: var(--fl-color-accent);
+
+  display: flex;
+  flex-direction: column;
+  gap: ds.space(3);
+  block-size: 100%;
+  padding: ds.space(4);
+  border-radius: ds.radius("xl");
+  background-color: color-mix(in srgb, ds.color-token("surface") 72%, transparent);
+  border: ds.border-width("thin") solid color-mix(in srgb, ds.color-token("text-primary") 12%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: ds.color-token("text-primary");
+  transition:
+    background-color ds.duration("fast") var(--fl-ease),
+    border-color ds.duration("fast") var(--fl-ease);
+
+  &:hover {
+    background-color: color-mix(in srgb, ds.color-token("surface-raised") 84%, transparent);
+    border-color: color-mix(in srgb, var(--fl-color-accent) 36%, color-mix(in srgb, ds.color-token("text-primary") 12%, transparent));
+  }
+
+  &.is-bookmarked {
+    border-color: color-mix(in srgb, var(--fl-color-accent) 68%, transparent);
+  }
+
+  &[data-category="bourse"] {
+    --fl-category-tone: color-mix(in srgb, var(--fl-color-accent) 62%, #{ds.color-token("text-primary")});
+  }
+
+  &[data-category="gold"] {
+    --fl-category-tone: var(--fl-color-gold);
+  }
+
+  &[data-category="macro"] {
+    --fl-category-tone: color-mix(in srgb, #{ds.color-token("info")} 68%, #{ds.color-token("text-primary")});
+  }
+
+  &[data-category="crypto"] {
+    --fl-category-tone: color-mix(in srgb, var(--fl-color-burgundy) 55%, #{ds.color-token("info")});
+  }
+}
+
+.fl-article-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: ds.space(8);
+  block-size: ds.space(8);
+  border-radius: ds.radius("pill");
+  background-color: color-mix(in srgb, var(--fl-category-tone) 12%, transparent);
+  border: ds.border-width("thin") solid color-mix(in srgb, var(--fl-category-tone) 26%, transparent);
+  color: var(--fl-category-tone);
+  font-weight: ds.font-weight("bold");
+  font-size: ds.font-size("xs");
+}
+
+.fl-article-author {
+  font-size: ds.font-size("xs");
+  font-weight: ds.font-weight("semibold");
+  line-height: 1.4;
+  color: ds.color-token("text-primary");
+}
+
+.fl-article-code {
+  align-self: flex-start;
+  font-size: 0.625rem;
+  color: color-mix(in srgb, ds.color-token("text-primary") 55%, transparent);
+  letter-spacing: 0.04em;
+}
+
+.fl-bookmark-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: ds.space(8);
+  block-size: ds.space(8);
+  border-radius: ds.radius("md");
+  border: ds.border-width("thin") solid color-mix(in srgb, ds.color-token("text-primary") 13%, transparent);
+  background-color: color-mix(in srgb, ds.color-token("surface-sunken") 72%, transparent);
+  color: ds.color-token("text-primary");
+  cursor: pointer;
+  transition:
+    background-color ds.duration("fast") var(--fl-ease),
+    border-color ds.duration("fast") var(--fl-ease),
+    color ds.duration("fast") var(--fl-ease);
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--fl-color-accent) 75%, transparent);
+    color: var(--fl-color-accent);
+  }
+
+  &:focus-visible {
+    @include ds.focus-ring;
+  }
+
+  &.is-active {
+    background-color: color-mix(in srgb, var(--fl-color-accent) 18%, transparent);
+    border-color: color-mix(in srgb, var(--fl-color-accent) 85%, transparent);
+    color: var(--fl-color-accent);
+  }
+}
+
+.fl-category-pill,
+.fl-type-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: ds.space(1);
+  padding: 2px ds.space(2);
+  border-radius: ds.radius("pill");
+  font-size: ds.font-size("xs");
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.fl-category-pill {
+  background-color: color-mix(in srgb, var(--fl-category-tone) 10%, transparent);
+  border: ds.border-width("thin") solid color-mix(in srgb, var(--fl-category-tone) 22%, transparent);
+  color: var(--fl-category-tone);
+  font-weight: ds.font-weight("semibold");
+}
+
+.fl-category-pill__dot {
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: ds.radius("circle");
+  background-color: var(--fl-category-tone);
+}
+
+.fl-type-chip {
+  background-color: color-mix(in srgb, ds.color-token("text-primary") 4%, transparent);
+  border: ds.border-width("thin") solid color-mix(in srgb, ds.color-token("text-primary") 10%, transparent);
+  color: color-mix(in srgb, ds.color-token("text-primary") 72%, transparent);
+}
+
+.fl-read-time,
+.fl-article-date {
+  font-size: ds.font-size("xs");
+  color: color-mix(in srgb, ds.color-token("text-primary") 62%, transparent);
+  white-space: nowrap;
+}
+
+.fl-article-title {
+  font-size: ds.font-size("md");
+  font-weight: ds.font-weight("bold");
+  line-height: 1.55;
+}
+
+.fl-article-title__link {
+  color: ds.color-token("text-primary");
+  text-decoration: none;
+  transition: color ds.duration("fast") var(--fl-ease);
+
+  &:hover {
+    color: var(--fl-color-accent);
+  }
+
+  &:focus-visible {
+    @include ds.focus-ring;
+    border-radius: ds.radius("sm");
+  }
+}
+
+.fl-article-excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: ds.font-size("sm");
+  line-height: 1.7;
+  color: color-mix(in srgb, ds.color-token("text-primary") 72%, transparent);
+}
+
+.fl-tag-chip {
+  font-size: 0.6875rem;
+  color: color-mix(in srgb, ds.color-token("text-primary") 60%, transparent);
+  background-color: color-mix(in srgb, ds.color-token("surface-sunken") 55%, transparent);
+  padding: 1px ds.space(2);
+  border-radius: ds.radius("sm");
+}
+
+.fl-card-divider {
+  block-size: ds.border-width("thin");
+  background-color: color-mix(in srgb, ds.color-token("text-primary") 10%, transparent);
+}
+
+.fl-read-link {
+  display: inline-flex;
+  align-items: center;
+  gap: ds.space(1);
+  color: var(--fl-color-accent);
+  font-size: ds.font-size("xs");
+  font-weight: ds.font-weight("semibold");
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    @include ds.focus-ring;
+    border-radius: ds.radius("sm");
+  }
+}

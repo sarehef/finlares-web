@@ -1,0 +1,117 @@
+<div class="fl-page-stack fl-article-detail-page">
+  <nav aria-label="مسیر صفحه">
+    <a class="fl-back-link" routerLink="/feed">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+      <span>بازگشت به فید و مقالات</span>
+    </a>
+  </nav>
+
+  @if (article(); as item) {
+    <article class="fl-glass-card d-flex flex-column gap-4">
+      <header class="d-flex flex-column gap-3 border-bottom pb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="fl-meta-tag">{{ item.category }}</span>
+            <span class="ds-type-caption text-body-secondary">{{ item.contentType }}</span>
+            <span class="ds-type-caption text-body-secondary ds-numeric" lang="en" dir="ltr">
+              {{ item.code }}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-sm"
+            [class.btn-primary]="store.isBookmarked(item.id)"
+            [class.btn-outline-secondary]="!store.isBookmarked(item.id)"
+            [attr.aria-pressed]="store.isBookmarked(item.id)"
+            (click)="store.toggleBookmark(item.id)"
+          >
+            {{ store.isBookmarked(item.id) ? 'نشان‌شده' : 'نشان کردن مقاله' }}
+          </button>
+        </div>
+
+        <h1 class="ds-type-h2 mb-0">{{ item.title }}</h1>
+        <p class="ds-type-body text-body-secondary mb-0 ds-measure">{{ item.excerpt }}</p>
+
+        <div class="d-flex flex-wrap align-items-center gap-3 ds-type-caption text-body-secondary">
+          <span>نویسنده: {{ item.author }}</span>
+          <span aria-hidden="true">•</span>
+          <time class="ds-numeric" [attr.datetime]="item.publishedAtIso">
+            {{ item.publishedAtLabel }}
+          </time>
+          <span aria-hidden="true">•</span>
+          <span class="ds-numeric">{{ item.readMinutes | faNumber }} دقیقه مطالعه</span>
+        </div>
+      </header>
+
+      <section class="fl-takeaways-box d-flex flex-column gap-2" aria-label="نکات کلیدی مقاله">
+        <h2 class="ds-type-h5 mb-0">جمع‌بندی و نکات کلیدی</h2>
+        <ul class="mb-0 ps-3 d-flex flex-column gap-2 ds-type-body-sm">
+          @for (point of item.keyTakeaways; track point) {
+            <li>{{ point }}</li>
+          }
+        </ul>
+      </section>
+
+      <div class="fl-article-body d-flex flex-column gap-3 ds-measure">
+        @for (paragraph of item.content; track paragraph) {
+          <p class="mb-0">{{ paragraph }}</p>
+        }
+      </div>
+
+      @if (item.tags.length > 0) {
+        <footer class="pt-3 border-top d-flex flex-wrap align-items-center gap-2">
+          <span class="ds-type-caption text-body-secondary">برچسب‌ها:</span>
+          @for (tag of item.tags; track tag) {
+            <span class="fl-detail-tag">#{{ tag }}</span>
+          }
+        </footer>
+      }
+    </article>
+
+    <app-disclaimer-banner
+      badge="اطلاعیه تحلیلی"
+      tone="info"
+      ariaLabel="سلب مسئولیت تحلیلی"
+      message="مطالب این صفحه صرفاً جنبه آموزشی و اطلاع‌رسانی تحلیلی دارند و توصیه سرمایه‌گذاری یا سیگنال خرید و فروش محسوب نمی‌شوند."
+    />
+
+    @if (relatedArticles().length > 0) {
+      <section class="d-flex flex-column gap-3" aria-label="مقالات مرتبط">
+        <h2 class="ds-type-h3 mb-0">مقالات مرتبط</h2>
+        <div class="fl-related-grid">
+          @for (related of relatedArticles(); track related.id) {
+            <app-article-card
+              [article]="related"
+              [bookmarked]="store.isBookmarked(related.id)"
+              (toggleBookmark)="store.toggleBookmark($event)"
+            />
+          }
+        </div>
+      </section>
+    }
+  } @else {
+    <app-empty-state
+      [headingLevel]="1"
+      tone="danger"
+      title="مقاله مورد نظر یافت نشد"
+      description="ممکن است نشانی مقاله تغییر کرده یا حذف شده باشد."
+    >
+      <a emptyStateActions class="btn btn-primary btn-sm" routerLink="/feed">
+        بازگشت به آرشیو مقالات
+      </a>
+    </app-empty-state>
+  }
+</div>
