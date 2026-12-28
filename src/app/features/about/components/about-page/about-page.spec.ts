@@ -19,7 +19,22 @@ describe('AboutPage', () => {
     const text = el.textContent ?? '';
     expect(el.querySelector('h1')?.textContent?.trim()).toBeTruthy();
     expect(el.querySelectorAll('.fl-glass-card').length).toBeGreaterThanOrEqual(3);
-    expect(el.querySelectorAll('.fl-team-item').length).toBe(6);
+    expect(el.querySelectorAll('.fl-team-card').length).toBe(6);
+    expect(el.querySelectorAll('.fl-team-card__social-btn').length).toBe(18);
+    const links = Array.from(el.querySelectorAll('a.fl-team-card__social-btn')).map((a) =>
+      a.getAttribute('href'),
+    );
+    expect(links).toEqual([
+      'https://linkedin.com/in/sareh-eftekhari',
+      'https://github.com/sarehef',
+      'https://www.instagram.com/sarehef',
+      'https://www.linkedin.com/in/mohammad-khaki',
+      'https://github.com/khakimoh',
+      'https://www.instagram.com/khaki_mim',
+      'https://www.linkedin.com/in/behnam-taki-9a442a79/',
+      'https://github.com/Behnam-Taki',
+      'https://www.instagram.com/behnamtaki_/',
+    ]);
     expect(text).toContain('تیم بنیان‌گذار');
     expect(text).toContain('محمد خاکی');
     expect(text).toContain('بهنام تاکی');
