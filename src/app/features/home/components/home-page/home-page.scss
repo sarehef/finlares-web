@@ -4,9 +4,8 @@
 .fl-hero--fullbleed {
   --fl-hero-light-color: #e6f1f5;
   --fl-hero-dark-color: #0b0f14;
-  --fl-hero-light-opacity: 82%;
-  --fl-hero-dark-opacity: 84%;
-  --fl-hero-bg-pos: 61.5% 50%;
+  --fl-hero-light-overlay: rgb(230 241 245 / 0.82);
+  --fl-hero-dark-overlay: rgb(11 15 20 / 0.85);
   --fl-hero-gold: var(--fl-color-gold, #b49a5a);
 
   position: relative;
@@ -19,26 +18,36 @@
   direction: ltr;
 }
 
-.fl-hero__bg {
+// Shared 1440x760 coordinate canvas so background honeycomb & featured hexes stay locked together
+.fl-hero__canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  aspect-ratio: 1440 / 760;
+  transform: translate(-50%, -50%);
+}
+
+// Layer 0: Full-bleed oversized honeycomb background behind both translucent overlays
+.fl-hero__bg-layer {
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: clip;
   pointer-events: none;
 }
 
-.fl-hero__bg-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: var(--fl-hero-bg-pos);
+.fl-hero__bg-honeycomb {
+  background: url("/assets/images/hero/hero-fullbleed-honeycomb.svg") center / 100% 100% no-repeat;
 }
 
+// Layer 1 & 4: Translucent 50/50 Light/Dark overlays + diagonal -45deg pinstripes + FinLARES wordmark
 .fl-hero__split {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  min-block-size: clamp(32rem, calc(100dvh - var(--ds-header-height, #{ds.layout-size("header-height")})), 61.375rem);
+  min-block-size: clamp(23rem, 52.778dvw, 47.5rem);
 }
 
 .fl-hero__panel {
@@ -46,22 +55,27 @@
   display: flex;
   align-items: center;
   min-inline-size: 0;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    color-mix(in srgb, currentColor 4.8%, transparent) 0 1px,
-    transparent 1px 16px
-  );
 }
 
 .fl-hero__panel--light {
   justify-content: flex-end;
-  background-color: color-mix(in srgb, var(--fl-hero-light-color) var(--fl-hero-light-opacity), transparent);
-  color: #091017;
+  background-color: var(--fl-hero-light-overlay);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(9 16 23 / 0.032) 0 1px,
+    transparent 1px 12px
+  );
+  color: #0b0f14;
 }
 
 .fl-hero__panel--dark {
   justify-content: flex-start;
-  background-color: color-mix(in srgb, var(--fl-hero-dark-color) var(--fl-hero-dark-opacity), transparent);
+  background-color: var(--fl-hero-dark-overlay);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(230 241 245 / 0.042) 0 1px,
+    transparent 1px 12px
+  );
   color: var(--fl-hero-light-color);
 }
 
@@ -69,23 +83,23 @@
   position: relative;
   z-index: 4;
   font-family: var(--fl-font-brand, "EB Garamond", Georgia, serif);
-  font-size: clamp(2.85rem, 1rem + 9.8vw, 3.65rem);
-  font-weight: ds.font-weight("semibold");
-  line-height: 1.08;
+  font-size: clamp(2.35rem, 7.64vw, 6.875rem);
+  font-weight: 700;
+  line-height: 1.055;
+  letter-spacing: -0.0123em;
   user-select: none;
   white-space: nowrap;
 }
 
 .fl-hero__word--left {
-  padding-right: 0.5px;
-  letter-spacing: -0.015em;
+  padding-right: clamp(0.45rem, 1.18vw, 1.0625rem);
 }
 
 .fl-hero__word--right {
-  padding-left: 0.5px;
-  letter-spacing: -0.005em;
+  padding-left: clamp(0.45rem, 1.18vw, 1.0625rem);
 }
 
+// Layer 2 & 3: Gold seam spine + 4 crisp featured hexagons above the overlays
 .fl-hero__stage {
   position: absolute;
   inset: 0;
@@ -97,212 +111,130 @@
 .fl-hero__item {
   position: absolute;
   margin: 0;
+}
+
+.fl-hero__item--spine {
+  inset-block: 0;
+  left: 50%;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background-image: linear-gradient(
+    180deg,
+    rgba(180, 154, 90, 0) 0%,
+    rgba(180, 154, 90, 0.26) 6%,
+    rgba(180, 154, 90, 0.86) 19%,
+    #b49a5a 31%,
+    #b49a5a 69%,
+    rgba(180, 154, 90, 0.86) 81%,
+    rgba(180, 154, 90, 0.26) 94%,
+    rgba(180, 154, 90, 0) 100%
+  );
+  z-index: 3;
+}
+
+.fl-hero__featured-layer {
+  z-index: 2;
+}
+
+// Unified 210x242 frosted hexagon slots mapped directly onto the 1440x760 Figma grid
+.fl-hero__hex-slot {
+  width: 14.5833%;
+  height: 31.8421%;
 
   img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
   }
 }
 
-.fl-hero__item--spine {
-  bottom: 0;
-  left: 50%;
-  width: 1.5px;
-  height: 4.5rem;
-  transform: translateX(-50%);
-  background-color: color-mix(in srgb, var(--fl-hero-gold) 85%, transparent);
+.fl-hero__hex-frame {
+  position: absolute;
+  left: -8.5714%;
+  top: -4.1322%;
+  width: 117.1429%;
+  height: 114.876%;
+  background: url("/assets/images/hero/hero-hex-frosted.svg") center / 100% 100% no-repeat;
   z-index: 1;
 }
 
-// Mobile (360-767px): curated 3-asset composition strictly inside viewport
-.fl-hero__item--cards {
-  display: none;
+.fl-hero__hex-img {
+  position: absolute;
+  object-fit: contain;
+  z-index: 2;
 }
 
-.fl-hero__item--collectible {
-  display: block;
-  left: 6%;
-  bottom: 6%;
-  width: clamp(4.75rem, 22vw, 6.2rem);
-  aspect-ratio: 1;
-  border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--fl-hero-gold) 30%, transparent);
+.fl-hero__hex-cover {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
   overflow: hidden;
-  box-shadow: 0 8px 16px rgb(9 16 23 / 0.08);
-  transform: rotate(-5deg);
-  z-index: 1;
-}
-
-.fl-hero__item--wallet {
-  left: 4.6%;
-  top: 8%;
-  width: clamp(7.2rem, 34vw, 8.6rem);
-  aspect-ratio: 368 / 320;
-  transform: translate(-18%, -18%) rotate(5deg);
-  filter: drop-shadow(0 10px 18px rgb(9 16 23 / 0.12));
   z-index: 2;
-}
 
-.fl-hero__item--bitcoin {
-  right: 7%;
-  bottom: 4.5%;
-  width: clamp(6.8rem, 33vw, 8.3rem);
-  aspect-ratio: 194 / 277;
-  transform: translate(18%, 18%) rotate(5deg);
-  filter: drop-shadow(0 12px 20px rgb(0 0 0 / 0.36));
-  z-index: 2;
-}
-
-// Tablet (768-1023px): 4 perimeter assets, portrait canyon crop
-@media (min-width: 768px) {
-  .fl-hero--fullbleed {
-    --fl-hero-bg-pos: 65% 50%;
-  }
-
-  .fl-hero__word {
-    font-size: clamp(5.2rem, 1.4rem + 10.2vw, 6.5rem);
-  }
-
-  .fl-hero__word--left {
-    padding-right: 1px;
-  }
-
-  .fl-hero__word--right {
-    padding-left: 1px;
-  }
-
-  .fl-hero__item--spine {
-    height: 6rem;
-  }
-
-  .fl-hero__item--collectible {
-    display: block;
-    left: calc(21% - clamp(2.75rem, 6.4vw, 3.2rem));
-    top: 3.3%;
-    bottom: auto;
-    width: clamp(5.2rem, 12vw, 6.2rem);
-    aspect-ratio: 1;
-    border-radius: 10px;
-    border: 1px solid color-mix(in srgb, var(--fl-hero-gold) 30%, transparent);
-    overflow: hidden;
-    box-shadow: 0 8px 16px rgb(9 16 23 / 0.08);
-    transform: rotate(-5deg);
-    z-index: 1;
-  }
-
-  .fl-hero__item--wallet {
-    left: -2.8%;
-    top: 5.3%;
-    width: clamp(11.5rem, 26.5vw, 13.2rem);
-    transform: translate(-24%, -22%) rotate(6deg);
-    filter: drop-shadow(0 12px 22px rgb(9 16 23 / 0.12));
-  }
-
-  .fl-hero__item--cards {
-    display: block;
-    right: -6%;
-    top: 2.3%;
-    width: clamp(16rem, 37vw, 18.5rem);
-    aspect-ratio: 642 / 547;
-    transform: translate(22%, -22%) rotate(5deg);
-    filter: drop-shadow(0 16px 28px rgb(0 0 0 / 0.32));
-    z-index: 2;
-  }
-
-  .fl-hero__item--bitcoin {
-    right: 4.7%;
-    bottom: 4.3%;
-    width: clamp(9.5rem, 21.8vw, 11rem);
-    transform: translate(24%, 24%) rotate(6deg);
-    filter: drop-shadow(0 14px 24px rgb(0 0 0 / 0.36));
+  img {
+    object-fit: cover;
   }
 }
 
-// Laptop (1024-1399px): balanced widescreen split
-@media (min-width: 1024px) {
-  .fl-hero--fullbleed {
-    --fl-hero-bg-pos: 84% 50%;
-  }
+// Hex [0,1] · wall.png (x: 158, y: 67) — light panel, upper-left
+.fl-hero__hex-slot--wallet {
+  left: 10.9722%;
+  top: 8.8158%;
 
-  .fl-hero__word {
-    font-size: clamp(6.8rem, 1.5rem + 9.8vw, 8.6rem);
-  }
-
-  .fl-hero__item--spine {
-    height: 4.75rem;
-  }
-
-  .fl-hero__item--collectible {
-    left: calc(14.3% - clamp(2.75rem, 4.6vw, 3.7rem));
-    top: 2.3%;
-    width: clamp(5.2rem, 8.4vw, 6.8rem);
-    transform: rotate(-6deg);
-  }
-
-  .fl-hero__item--wallet {
-    left: -2.3%;
-    top: 3.9%;
-    width: clamp(11.5rem, 19.1vw, 15.5rem);
-    transform: translate(-24%, -22%) rotate(7deg);
-  }
-
-  .fl-hero__item--cards {
-    right: -4.1%;
-    top: -2.9%;
-    width: clamp(17rem, 28.5vw, 23.5rem);
-    transform: translate(22%, -22%) rotate(5deg);
-  }
-
-  .fl-hero__item--bitcoin {
-    right: 4.7%;
-    bottom: 2.6%;
-    width: clamp(9rem, 15vw, 11.75rem);
-    transform: translate(24%, 24%) rotate(6deg);
+  .fl-hero__hex-img {
+    left: 14.0476%;
+    top: 22.7273%;
+    width: 71.9048%;
+    height: 54.5455%;
   }
 }
 
-// Desktop (1400px+): master 1440x982 Figma proportions
-@media (min-width: 1400px) {
-  .fl-hero--fullbleed {
-    --fl-hero-bg-pos: 94% 50%;
+// Hex [1,5] · h7-slajder-img-12.png (x: 1157, y: 259) — dark panel, mid-far-right
+.fl-hero__hex-slot--bitcoin {
+  left: 80.3472%;
+  top: 34.0789%;
+
+  .fl-hero__hex-frame {
+    opacity: 0.42;
+    filter: brightness(0.75);
   }
 
-  .fl-hero__word {
-    font-size: clamp(8.5rem, 1.5rem + 10vw, 10.5rem);
+  .fl-hero__hex-img {
+    left: 23.5714%;
+    top: 18.8017%;
+    width: 52.8571%;
+    height: 62.3967%;
+  }
+}
+
+// Hex [2,2] · rkgmv.png (x: 380, y: 451) — light panel, lower-mid-left
+.fl-hero__hex-slot--collectible {
+  left: 26.3889%;
+  top: 59.3421%;
+}
+
+// Hex [0,4] · hero-bank-cards.png (x: 824, y: 67) — dark panel, upper-center-right
+.fl-hero__hex-slot--cards {
+  left: 57.2222%;
+  top: 8.8158%;
+
+  .fl-hero__hex-frame {
+    opacity: 0.42;
+    filter: brightness(0.75);
   }
 
-  .fl-hero__item--spine {
-    height: 6rem;
+  .fl-hero__hex-img {
+    left: 10%;
+    top: 19.0083%;
+    width: 80%;
+    height: 61.9835%;
   }
+}
 
-  .fl-hero__item--collectible {
-    left: calc(14% - 4rem);
-    top: 2.2%;
-    width: 7.25rem;
-    border-radius: 12px;
-    box-shadow: 0 10px 20px rgb(9 16 23 / 0.08);
-  }
-
-  .fl-hero__item--wallet {
-    left: -1.9%;
-    top: 3.9%;
-    width: 16.5rem;
-    filter: drop-shadow(0 14px 24px rgb(9 16 23 / 0.12));
-  }
-
-  .fl-hero__item--cards {
-    right: -3.5%;
-    top: -2.2%;
-    width: 24.75rem;
-    filter: drop-shadow(0 18px 32px rgb(0 0 0 / 0.32));
-  }
-
-  .fl-hero__item--bitcoin {
-    right: 4.7%;
-    bottom: 1.7%;
-    width: 12.125rem;
-    filter: drop-shadow(0 14px 24px rgb(0 0 0 / 0.38));
+// Mobile (< 768px): scale both locked canvases identically so slots stay aligned
+@media (max-width: 767.98px) {
+  .fl-hero__canvas {
+    width: 142%;
   }
 }
 /* rtl:end:ignore */

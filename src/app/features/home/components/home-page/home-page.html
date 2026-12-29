@@ -1,24 +1,12 @@
 <div class="d-flex flex-column">
-  <!-- Full-Width 50/50 Split Hero Banner (Fin | LARES) matching Figma Hero Design -->
-  <section
-    class="banner fl-hero fl-hero--fullbleed d-print-none"
-    aria-labelledby="home-hero-title"
-    dir="ltr"
-  >
-    <!-- Full-bleed HD Background Image (1920x1080) with viewport-specific perspective crop -->
-    <div class="fl-hero__bg" aria-hidden="true">
-      <img
-        class="fl-hero__bg-img"
-        src="assets/images/hero/h6-slide2-background-100x50.jpg"
-        alt=""
-        width="1920"
-        height="1080"
-        fetchpriority="high"
-        decoding="async"
-      />
+  <!-- Full-Width 50/50 Split Hero Banner (Fin | LARES) matching Figma Full-Bleed Honeycomb Design -->
+  <section class="banner fl-hero fl-hero--fullbleed d-print-none" aria-labelledby="home-hero-title" dir="ltr">
+    <!-- Layer 0: Full-bleed oversized honeycomb background -->
+    <div class="fl-hero__bg-layer" aria-hidden="true">
+      <div class="fl-hero__canvas fl-hero__bg-honeycomb"></div>
     </div>
 
-    <!-- 50/50 Translucent Light/Dark Overlays + Diagonal -45deg Pinstripes + FinLARES Wordmark -->
+    <!-- Layer 1 & 4: Translucent 50/50 Light/Dark Overlays + Diagonal Pinstripes + FinLARES Wordmark -->
     <h1 id="home-hero-title" class="fl-hero__split mb-0" dir="ltr" lang="en">
       <span class="fl-hero__panel fl-hero__panel--light">
         <span class="fl-hero__word fl-hero__word--left">Fin</span>
@@ -28,49 +16,33 @@
       </span>
     </h1>
 
-    <!-- Antique-Gold Center Seam Signature Hairline & Approved Perimeter Floating Assets -->
+    <!-- Layer 2 & 3: Gold Center Seam Spine + 4 Featured Hexagons Above Overlays -->
     <div class="fl-hero__stage" aria-hidden="true" dir="ltr">
       <span class="fl-hero__item fl-hero__item--spine"></span>
 
-      <figure class="fl-hero__item fl-hero__item--collectible">
-        <img
-          src="assets/images/hero/rkgmv.png"
-          alt=""
-          width="1024"
-          height="1024"
-          decoding="async"
-        />
-      </figure>
+      <div class="fl-hero__canvas fl-hero__featured-layer">
+        <figure class="fl-hero__item fl-hero__hex-slot fl-hero__hex-slot--wallet">
+          <span class="fl-hero__hex-frame"></span>
+          <img class="fl-hero__hex-img" src="assets/images/hero/wall.png" alt="" width="368" height="320" decoding="async" />
+        </figure>
 
-      <figure class="fl-hero__item fl-hero__item--wallet">
-        <img
-          src="assets/images/hero/wall.png"
-          alt=""
-          width="368"
-          height="320"
-          decoding="async"
-        />
-      </figure>
+        <figure class="fl-hero__item fl-hero__hex-slot fl-hero__hex-slot--bitcoin">
+          <span class="fl-hero__hex-frame"></span>
+          <img class="fl-hero__hex-img" src="assets/images/hero/h7-slajder-img-12.png" alt="" width="194" height="277" decoding="async" />
+        </figure>
 
-      <figure class="fl-hero__item fl-hero__item--cards">
-        <img
-          src="assets/images/hero/hero-bank-cards.png"
-          alt=""
-          width="1284"
-          height="1094"
-          decoding="async"
-        />
-      </figure>
+        <figure class="fl-hero__item fl-hero__hex-slot fl-hero__hex-slot--collectible">
+          <span class="fl-hero__hex-frame"></span>
+          <span class="fl-hero__hex-cover">
+            <img src="assets/images/hero/rkgmv.png" alt="" width="1024" height="1024" decoding="async" />
+          </span>
+        </figure>
 
-      <figure class="fl-hero__item fl-hero__item--bitcoin">
-        <img
-          src="assets/images/hero/h7-slajder-img-12.png"
-          alt=""
-          width="194"
-          height="277"
-          decoding="async"
-        />
-      </figure>
+        <figure class="fl-hero__item fl-hero__hex-slot fl-hero__hex-slot--cards">
+          <span class="fl-hero__hex-frame"></span>
+          <img class="fl-hero__hex-img" src="assets/images/hero/hero-bank-cards.png" alt="" width="1284" height="1094" decoding="async" />
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -108,7 +80,8 @@
       </div>
 
       <!-- Hero Moment: Live-Coded Audited Signal Ledger -->
-      <aside class="fl-glass-card fl-glass-card--flush fl-ledger-preview" aria-label="پیش‌نمایش دفتر کل سیگنال‌های ممیزی‌شده">
+      <aside class="fl-glass-card fl-glass-card--flush fl-ledger-preview"
+        aria-label="پیش‌نمایش دفتر کل سیگنال‌های ممیزی‌شده">
         <div class="fl-ledger-preview__head">
           <div class="d-flex align-items-center gap-2">
             <span class="fl-status-dot fl-status-dot--gold" aria-hidden="true"></span>
@@ -121,36 +94,30 @@
 
         <ul class="fl-ledger-preview__list list-unstyled mb-0">
           @for (row of ledgerPreview; track row.id) {
-            <li
-              class="fl-ledger-preview__row fl-audit-rule"
-              [class.fl-audit-rule--success]="row.status === 'successful'"
-              [class.fl-audit-rule--warning]="row.status === 'modified'"
-              [class.fl-audit-rule--danger]="row.status === 'failed'"
-            >
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <strong class="ds-type-body-sm">{{ row.symbol }}</strong>
-                  <span class="ds-type-caption text-body-secondary">{{ row.market }}</span>
-                </div>
-                <span class="fl-meta-tag">
-                  <span
-                    class="fl-status-dot"
-                    [class.fl-status-dot--success]="row.status === 'successful'"
-                    [class.fl-status-dot--warning]="row.status === 'modified'"
-                    [class.fl-status-dot--danger]="row.status === 'failed'"
-                    aria-hidden="true"
-                  ></span>
-                  <span>{{ row.statusLabel }}</span>
-                </span>
+          <li class="fl-ledger-preview__row fl-audit-rule" [class.fl-audit-rule--success]="row.status === 'successful'"
+            [class.fl-audit-rule--warning]="row.status === 'modified'"
+            [class.fl-audit-rule--danger]="row.status === 'failed'">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <strong class="ds-type-body-sm">{{ row.symbol }}</strong>
+                <span class="ds-type-caption text-body-secondary">{{ row.market }}</span>
               </div>
+              <span class="fl-meta-tag">
+                <span class="fl-status-dot" [class.fl-status-dot--success]="row.status === 'successful'"
+                  [class.fl-status-dot--warning]="row.status === 'modified'"
+                  [class.fl-status-dot--danger]="row.status === 'failed'" aria-hidden="true"></span>
+                <span>{{ row.statusLabel }}</span>
+              </span>
+            </div>
 
-              <p class="ds-type-caption text-body-secondary mb-0">{{ row.note }}</p>
+            <p class="ds-type-caption text-body-secondary mb-0">{{ row.note }}</p>
 
-              <div class="d-flex align-items-center justify-content-between gap-2 ds-type-caption text-body-tertiary ds-numeric">
-                <code lang="en" dir="ltr">{{ row.id }}</code>
-                <span>{{ row.timestamp }}</span>
-              </div>
-            </li>
+            <div
+              class="d-flex align-items-center justify-content-between gap-2 ds-type-caption text-body-tertiary ds-numeric">
+              <code lang="en" dir="ltr">{{ row.id }}</code>
+              <span>{{ row.timestamp }}</span>
+            </div>
+          </li>
           }
         </ul>
 
@@ -178,25 +145,25 @@
 
       <div class="fl-glass-card fl-pipeline">
         @for (item of engineCapabilities; track item.id) {
-          <article class="fl-pipeline__stage">
-            <div class="d-flex align-items-center justify-content-between gap-2">
-              <span class="fl-pipeline__step ds-numeric">۰{{ item.step | faNumber }}</span>
-              @if (item.technicalLabel) {
-                <code class="fl-meta-tag" lang="en" dir="ltr">{{ item.technicalLabel }}</code>
-              }
-            </div>
+        <article class="fl-pipeline__stage">
+          <div class="d-flex align-items-center justify-content-between gap-2">
+            <span class="fl-pipeline__step ds-numeric">۰{{ item.step | faNumber }}</span>
+            @if (item.technicalLabel) {
+            <code class="fl-meta-tag" lang="en" dir="ltr">{{ item.technicalLabel }}</code>
+            }
+          </div>
 
-            <h3 class="ds-type-h4 mb-0">{{ item.title }}</h3>
-            <p class="ds-type-body-sm text-body-secondary mb-0">{{ item.description }}</p>
+          <h3 class="ds-type-h4 mb-0">{{ item.title }}</h3>
+          <p class="ds-type-body-sm text-body-secondary mb-0">{{ item.description }}</p>
 
-            <ul class="fl-pipeline__points list-unstyled d-flex flex-column gap-2 mb-0 mt-auto pt-3">
-              @for (point of item.highlights; track point) {
-                <li class="ds-type-caption text-body-secondary fl-audit-rule">
-                  {{ point }}
-                </li>
-              }
-            </ul>
-          </article>
+          <ul class="fl-pipeline__points list-unstyled d-flex flex-column gap-2 mb-0 mt-auto pt-3">
+            @for (point of item.highlights; track point) {
+            <li class="ds-type-caption text-body-secondary fl-audit-rule">
+              {{ point }}
+            </li>
+            }
+          </ul>
+        </article>
         }
       </div>
     </div>
@@ -222,38 +189,29 @@
 
       <div class="ds-auto-grid">
         @for (channel of activeChannels; track channel.id) {
-          <article class="fl-glass-card fl-surface-interactive d-flex flex-column gap-3 fl-channel-card--active">
-            <div class="d-flex align-items-center justify-content-between gap-2">
-              <h4 class="ds-type-h5 mb-0">{{ channel.title }}</h4>
-              <span class="fl-status-dot fl-status-dot--success" aria-hidden="true"></span>
-            </div>
-            @if (channel.technicalLabel) {
-              <code class="fl-meta-tag align-self-start" lang="en" dir="ltr">{{ channel.technicalLabel }}</code>
-            }
-            <p class="ds-type-body-sm text-body-secondary mb-0">{{ channel.description }}</p>
-            @if (channel.route && channel.actionLabel) {
-              <div class="mt-auto pt-3 border-top">
-                <a class="fl-inline-action" [routerLink]="channel.route">
-                  <span>{{ channel.actionLabel }}</span>
-                  <svg
-                    class="fl-icon-directional"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
-                </a>
-              </div>
-            }
-          </article>
+        <article class="fl-glass-card fl-surface-interactive d-flex flex-column gap-3 fl-channel-card--active">
+          <div class="d-flex align-items-center justify-content-between gap-2">
+            <h4 class="ds-type-h5 mb-0">{{ channel.title }}</h4>
+            <span class="fl-status-dot fl-status-dot--success" aria-hidden="true"></span>
+          </div>
+          @if (channel.technicalLabel) {
+          <code class="fl-meta-tag align-self-start" lang="en" dir="ltr">{{ channel.technicalLabel }}</code>
+          }
+          <p class="ds-type-body-sm text-body-secondary mb-0">{{ channel.description }}</p>
+          @if (channel.route && channel.actionLabel) {
+          <div class="mt-auto pt-3 border-top">
+            <a class="fl-inline-action" [routerLink]="channel.route">
+              <span>{{ channel.actionLabel }}</span>
+              <svg class="fl-icon-directional" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+          }
+        </article>
         }
       </div>
     </div>
@@ -268,23 +226,23 @@
 
     <div class="fl-upcoming-list">
       @for (channel of upcomingChannels; track channel.id) {
-        <article class="fl-glass-card fl-upcoming-row fl-channel-card--upcoming">
-          <div class="d-flex flex-column gap-1">
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <h3 class="ds-type-h5 mb-0">{{ channel.title }}</h3>
-              <span class="fl-meta-tag fl-meta-tag--gold">{{ channel.statusLabel }}</span>
-              @if (channel.technicalLabel) {
-                <code class="fl-meta-tag" lang="en" dir="ltr">{{ channel.technicalLabel }}</code>
-              }
-            </div>
-            <p class="ds-type-body-sm text-body-secondary mb-0">{{ channel.description }}</p>
+      <article class="fl-glass-card fl-upcoming-row fl-channel-card--upcoming">
+        <div class="d-flex flex-column gap-1">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <h3 class="ds-type-h5 mb-0">{{ channel.title }}</h3>
+            <span class="fl-meta-tag fl-meta-tag--gold">{{ channel.statusLabel }}</span>
+            @if (channel.technicalLabel) {
+            <code class="fl-meta-tag" lang="en" dir="ltr">{{ channel.technicalLabel }}</code>
+            }
           </div>
-          @if (channel.route && channel.actionLabel) {
-            <a class="btn btn-outline-secondary btn-sm text-nowrap flex-shrink-0" [routerLink]="channel.route">
-              {{ channel.actionLabel }}
-            </a>
-          }
-        </article>
+          <p class="ds-type-body-sm text-body-secondary mb-0">{{ channel.description }}</p>
+        </div>
+        @if (channel.route && channel.actionLabel) {
+        <a class="btn btn-outline-secondary btn-sm text-nowrap flex-shrink-0" [routerLink]="channel.route">
+          {{ channel.actionLabel }}
+        </a>
+        }
+      </article>
       }
     </div>
   </section>
