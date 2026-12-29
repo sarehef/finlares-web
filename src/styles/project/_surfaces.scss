@@ -447,6 +447,126 @@ a.fl-glass-card:hover,
   }
 }
 
+.fl-nav-dropdown {
+  position: relative;
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: ds.space(1);
+    inline-size: 100%;
+    background-color: transparent;
+    cursor: pointer;
+  }
+
+  &__chevron {
+    flex-shrink: 0;
+    transition: transform 260ms var(--fl-ease);
+  }
+
+  &--open &__chevron {
+    transform: rotate(180deg);
+  }
+
+  &__menu {
+    @include fl-soft-glass(56%);
+    position: absolute;
+    // Flush against the bottom edge of the sticky header bar (padding-block: space(3) + 1px border).
+    inset-block-start: calc(100% + #{ds.space(3)} + 1px);
+    inset-inline-start: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: ds.space(1);
+    min-inline-size: max(13.5rem, 100%);
+    width: max-content;
+    padding: ds.space(2);
+    border-block-start: 0;
+    border-radius: 0 0 #{ds.radius("xl")} #{ds.radius("xl")};
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px) scale(0.98);
+    transform-origin: top center;
+    transition:
+      opacity 260ms var(--fl-ease),
+      transform 280ms var(--fl-ease),
+      visibility 0s linear 260ms;
+
+    // Invisible hover bridge covering the header's bottom padding between toggle and menu.
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block-start: calc(-1 * (#{ds.space(3)} + 1px));
+      inset-inline: 0;
+      block-size: calc(#{ds.space(3)} + 1px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transform: none;
+      transition: opacity 150ms ease, visibility 0s linear 150ms;
+    }
+  }
+
+  &--open > &__menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 260ms var(--fl-ease),
+      transform 280ms var(--fl-ease),
+      visibility 0s;
+  }
+
+  &__item {
+    display: block;
+    inline-size: 100%;
+    padding: ds.space(2) ds.space(3);
+    border-radius: ds.radius("md");
+    text-align: start;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      background-color: color-mix(in srgb, ds.color-token("text-primary") 10%, transparent);
+    }
+  }
+
+  &--vertical {
+    .fl-nav-dropdown__toggle {
+      justify-content: space-between;
+    }
+
+    .fl-nav-dropdown__menu {
+      position: static;
+      min-inline-size: 0;
+      width: auto;
+      margin-block-start: ds.space(1);
+      padding-block: ds.space(1);
+      padding-inline: ds.space(3) 0;
+      border: 0;
+      border-inline-start: ds.border-width("thin") solid ds.color-token("border");
+      border-radius: 0;
+      background-color: transparent;
+      background-image: none;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+      transition: none;
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+}
+
 .ds-shell__footer {
   background-color: ds.color-token("surface-sunken");
   border-block-start: ds.border-width("thin") solid ds.color-token("border");

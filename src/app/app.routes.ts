@@ -19,6 +19,10 @@ export const routes: Routes = [
     loadChildren: () => import('./features/catalog/catalog.routes'),
   },
   {
+    path: 'copy-trader',
+    loadChildren: () => import('./features/copy-trader/copy-trader.routes'),
+  },
+  {
     path: 'about',
     loadChildren: () => import('./features/about/about.routes'),
   },

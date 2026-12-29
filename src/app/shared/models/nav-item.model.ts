@@ -5,4 +5,6 @@ export interface NavItem {
   readonly path: string;
   /** Match the path exactly when marking the item as current. */
   readonly exact?: boolean;
+  /** Optional nested navigation items rendered inside a dropdown menu. */
+  readonly children?: readonly NavItem[];
 }

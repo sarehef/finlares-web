@@ -10,17 +10,94 @@
     [class.fl-top-nav]="orientation() === 'horizontal'"
   >
     @for (item of items(); track item.path) {
-      <li class="nav-item">
-        <a
-          class="nav-link"
-          [routerLink]="item.path"
-          routerLinkActive="active"
-          [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
-          ariaCurrentWhenActive="page"
+      @if (item.children?.length) {
+        <li
+          class="nav-item fl-nav-dropdown"
+          [class.fl-nav-dropdown--open]="isOpen(item.path)"
+          [class.fl-nav-dropdown--vertical]="orientation() === 'vertical'"
+          (mouseenter)="onMouseEnter(item.path)"
+          (mouseleave)="onMouseLeave(item.path)"
         >
-          {{ item.label }}
-        </a>
-      </li>
+          <button
+            type="button"
+            class="nav-link fl-nav-dropdown__toggle"
+            [class.active]="isGroupActive(item)"
+            [attr.aria-expanded]="isOpen(item.path)"
+            [attr.aria-haspopup]="orientation() === 'horizontal' ? 'menu' : null"
+            (click)="toggleMenu(item.path)"
+          >
+            <span>{{ item.label }}</span>
+            <svg
+              class="fl-nav-dropdown__chevron"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+
+          @if (orientation() === 'horizontal') {
+            <ul
+              class="fl-nav-dropdown__menu list-unstyled mb-0"
+              role="menu"
+              [attr.aria-hidden]="!isOpen(item.path)"
+              [attr.inert]="!isOpen(item.path) ? '' : null"
+            >
+              @for (child of item.children; track child.path) {
+                <li role="none">
+                  <a
+                    class="nav-link fl-nav-dropdown__item"
+                    [routerLink]="child.path"
+                    routerLinkActive="active"
+                    [routerLinkActiveOptions]="{ exact: child.exact ?? false }"
+                    ariaCurrentWhenActive="page"
+                    role="menuitem"
+                    (click)="closeMenu()"
+                  >
+                    {{ child.label }}
+                  </a>
+                </li>
+              }
+            </ul>
+          } @else if (isOpen(item.path)) {
+            <ul class="fl-nav-dropdown__menu list-unstyled mb-0">
+              @for (child of item.children; track child.path) {
+                <li>
+                  <a
+                    class="nav-link fl-nav-dropdown__item"
+                    [routerLink]="child.path"
+                    routerLinkActive="active"
+                    [routerLinkActiveOptions]="{ exact: child.exact ?? false }"
+                    ariaCurrentWhenActive="page"
+                    (click)="closeMenu()"
+                  >
+                    {{ child.label }}
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        </li>
+      } @else {
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+            ariaCurrentWhenActive="page"
+          >
+            {{ item.label }}
+          </a>
+        </li>
+      }
     }
   </ul>
 </nav>

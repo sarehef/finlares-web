@@ -1,0 +1,77 @@
+<div class="fl-page-stack">
+  <header class="d-flex flex-column gap-2 ds-measure">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <span class="fl-meta-tag">
+        <span class="fl-status-dot fl-status-dot--gold" aria-hidden="true"></span>
+        <span>در حال توسعه · <bdi lang="en" dir="ltr">Copy Trader</bdi></span>
+      </span>
+    </div>
+    <h1 class="ds-type-h1 mb-0">کپی تریدر</h1>
+    <p class="ds-type-body text-body-secondary mb-0">
+      سامانه هوشمند کپی معاملات (<bdi lang="en" dir="ltr">Copy Trading</bdi>) فین لارس برای اتصال
+      شفاف و کنترل‌شده به استراتژی‌های منتخب تحلیلگران با رعایت دقیق قواعد مدیریت ریسک.
+    </p>
+  </header>
+
+  <app-disclaimer-banner
+    badge="معرفی محصول"
+    tone="info"
+    ariaLabel="اطلاعیه محصول کپی تریدر"
+    message="این صفحه معرفی اولیه محصول کپی تریدر است. نسخه عملیاتی به‌زودی پس از تکمیل آزمون‌های ایمنی و مدیریت ریسک در دسترس کاربران قرار خواهد گرفت."
+  />
+
+  <!-- Key Highlights -->
+  <section aria-label="ویژگی‌های کلیدی کپی تریدر" class="d-flex flex-column gap-3">
+    <h2 class="ds-type-h4 mb-0">ویژگی‌های کلیدی</h2>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      @for (feature of features; track feature.code) {
+        <div class="col">
+          <article class="fl-glass-card fl-glass-card--accent h-100 d-flex flex-column gap-2">
+            <span class="ds-type-caption text-body-secondary ds-numeric" lang="en" dir="ltr">
+              {{ feature.code }}
+            </span>
+            <h3 class="ds-type-h5 mb-0">{{ feature.title }}</h3>
+            <p class="ds-type-body-sm text-body-secondary mb-0">{{ feature.description }}</p>
+          </article>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section
+    class="fl-brutalist-card fl-brutalist-card--elevated d-flex flex-column gap-4"
+    aria-label="نحوه کارکرد کپی تریدر"
+  >
+    <h2 class="ds-type-h4 mb-0">نحوه کارکرد در سه گام</h2>
+    <div class="row row-cols-1 row-cols-lg-3 g-4">
+      @for (item of steps; track item.step) {
+        <div class="col">
+          <div class="d-flex flex-column gap-2 h-100">
+            <span class="fl-kpi-value ds-numeric">{{ item.step }}</span>
+            <h3 class="ds-type-h6 mb-0">{{ item.title }}</h3>
+            <p class="ds-type-body-sm text-body-secondary mb-0">{{ item.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Actions -->
+  <section
+    class="fl-glass-card d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3"
+    aria-label="مسیرهای مرتبط"
+  >
+    <div class="d-flex flex-column gap-1">
+      <h2 class="ds-type-h5 mb-0">آماده آشنایی بیشتر هستید؟</h2>
+      <p class="ds-type-body-sm text-body-secondary mb-0">
+        می‌توانید همین حالا عملکرد تحلیلگران را در بازارکده سیگنال بررسی کنید یا برای دسترسی زودهنگام
+        با ما در تماس باشید.
+      </p>
+    </div>
+    <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+      <a class="btn btn-primary btn-sm" routerLink="/analysts">بازارکده سیگنال</a>
+      <a class="btn btn-outline-secondary btn-sm" routerLink="/contact">تماس با ما</a>
+    </div>
+  </section>
+</div>

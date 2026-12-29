@@ -34,7 +34,7 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render the 3-column top navbar with desktop-only logo, 6 centered links, and profile icon button', async () => {
+  it('should render the 3-column top navbar with desktop-only logo, 5 centered items including Products dropdown, and profile icon button', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
@@ -46,20 +46,70 @@ describe('App', () => {
     expect(headerBrand?.classList.contains('d-none')).toBe(true);
     expect(headerBrand?.classList.contains('d-lg-inline-flex')).toBe(true);
 
-    const desktopLinks = Array.from(
-      compiled.querySelectorAll('header .fl-top-nav a.nav-link'),
-    ).map((a) => ({
-      href: a.getAttribute('href'),
-      text: a.textContent?.trim(),
-    }));
-    expect(desktopLinks).toEqual([
-      { href: '/', text: 'فین لارس' },
-      { href: '/analysts', text: 'بازارکده سیگنال' },
-      { href: '/feed', text: 'فید و مقالات' },
-      { href: '/catalog', text: 'کاتالوگ MVP and Prototype' },
-      { href: '/about', text: 'درباره ما' },
-      { href: '/contact', text: 'تماس با ما' },
+    const desktopItems = Array.from(
+      compiled.querySelectorAll('header .fl-top-nav > li.nav-item'),
+    ).map((li) => {
+      const link = li.querySelector<HTMLAnchorElement>(':scope > a.nav-link');
+      const toggle = li.querySelector<HTMLButtonElement>(':scope > button.fl-nav-dropdown__toggle');
+      return {
+        href: link?.getAttribute('href') ?? null,
+        text: (link ?? toggle)?.textContent?.trim() ?? '',
+        isDropdown: Boolean(toggle),
+      };
+    });
+    expect(desktopItems).toEqual([
+      { href: '/', text: 'فین لارس', isDropdown: false },
+      { href: null, text: 'محصولات', isDropdown: true },
+      { href: '/feed', text: 'فید و مقالات', isDropdown: false },
+      { href: '/about', text: 'درباره ما', isDropdown: false },
+      { href: '/contact', text: 'تماس با ما', isDropdown: false },
     ]);
+
+    const productsItem = compiled.querySelector<HTMLLIElement>(
+      'header .fl-top-nav > li.fl-nav-dropdown',
+    )!;
+    const productsToggle = productsItem.querySelector<HTMLButtonElement>(
+      'button.fl-nav-dropdown__toggle',
+    )!;
+    expect(productsToggle.getAttribute('aria-expanded')).toBe('false');
+
+    vi.useFakeTimers();
+    try {
+      const menu = productsItem.querySelector<HTMLUListElement>('.fl-nav-dropdown__menu')!;
+      expect(menu.getAttribute('aria-hidden')).toBe('true');
+
+      productsItem.dispatchEvent(new MouseEvent('mouseenter'));
+      fixture.detectChanges();
+      expect(productsToggle.getAttribute('aria-expanded')).toBe('false');
+      expect(menu.getAttribute('aria-hidden')).toBe('true');
+
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
+      expect(productsToggle.getAttribute('aria-expanded')).toBe('true');
+      expect(menu.getAttribute('aria-hidden')).toBe('false');
+
+      const productLinks = Array.from(menu.querySelectorAll('a.nav-link')).map((a) => ({
+        href: a.getAttribute('href'),
+        text: a.textContent?.trim(),
+      }));
+      expect(productLinks).toEqual([
+        { href: '/analysts', text: 'بازارکده سیگنال' },
+        { href: '/catalog', text: 'کاتالوگ MVP and Prototype' },
+        { href: '/copy-trader', text: 'کپی تریدر' },
+      ]);
+
+      productsItem.dispatchEvent(new MouseEvent('mouseleave'));
+      fixture.detectChanges();
+      expect(productsToggle.getAttribute('aria-expanded')).toBe('true');
+      expect(menu.getAttribute('aria-hidden')).toBe('false');
+
+      vi.advanceTimersByTime(200);
+      fixture.detectChanges();
+      expect(productsToggle.getAttribute('aria-expanded')).toBe('false');
+      expect(menu.getAttribute('aria-hidden')).toBe('true');
+    } finally {
+      vi.useRealTimers();
+    }
 
     const cartBtn = compiled.querySelector<HTMLButtonElement>(
       'header .app-header__end button.app-header__cart',

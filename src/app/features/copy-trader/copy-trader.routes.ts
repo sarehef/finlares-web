@@ -1,0 +1,11 @@
+import { Routes } from '@angular/router';
+
+const routes: Routes = [
+  {
+    path: '',
+    title: 'کپی تریدر',
+    loadComponent: () => import('./components/copy-trader-page/copy-trader-page'),
+  },
+];
+
+export default routes;
