@@ -1,10 +1,5 @@
 @use "abstracts" as ds;
 
-$_ink: #111720;
-$_burgundy: #8f535d;
-$_up: #155e44;
-$_down: #96323a;
-
 :host {
   display: block;
 }
@@ -17,10 +12,12 @@ $_down: #96323a;
   align-items: center;
   gap: 44px;
   padding-block: 64px;
-  border-block: 1px solid rgba($_ink, 0.16);
+  background-color: ds.color-token("surface-sunken");
+  color: ds.color-token("text-primary");
+  border-block: ds.border-width("thin") solid ds.color-token("border");
   box-shadow:
-    inset 0 8px 22px 0 rgba($_ink, 0.09),
-    inset 0 -7px 20px 0 rgba($_ink, 0.08);
+    inset 0 8px 24px 0 color-mix(in srgb, ds.color-token("shadow") 45%, transparent),
+    inset 0 -8px 24px 0 color-mix(in srgb, ds.color-token("shadow") 45%, transparent);
 }
 
 .fl-ticker-band__bg {
@@ -30,8 +27,9 @@ $_down: #96323a;
   block-size: 100%;
   object-fit: cover;
   object-position: center 60%;
-  opacity: 0.34;
-  mix-blend-mode: overlay;
+  opacity: 0.08;
+  filter: blur(1.5px);
+  mix-blend-mode: screen;
   pointer-events: none;
   user-select: none;
   z-index: 0;
@@ -50,7 +48,7 @@ $_down: #96323a;
 }
 
 .fl-ticker-band__title {
-  color: $_ink;
+  color: ds.color-token("text-primary");
   font-size: clamp(1.5rem, 2.8vw, 2rem);
   font-weight: 700;
   line-height: 1.35;
@@ -68,12 +66,13 @@ $_down: #96323a;
   inline-size: 4px;
   block-size: 4px;
   border-radius: 99px;
-  background-color: $_burgundy;
+  background-color: var(--fl-color-burgundy);
 }
 
 .fl-ticker-band__dash {
   block-size: 1px;
-  background-color: rgba($_burgundy, 0.91);
+  background-color: var(--fl-color-burgundy);
+  opacity: 0.9;
 
   &--1 {
     inline-size: 12px;
@@ -89,13 +88,13 @@ $_down: #96323a;
 }
 
 .fl-ticker-band__subtitle {
-  color: rgba($_ink, 0.76);
+  color: ds.color-token("text-secondary");
   font-size: 15px;
   font-weight: 400;
   line-height: 23px;
 }
 
-// Body (Marquee + Footer Row)
+// Body (Marquee)
 .fl-ticker-band__body {
   position: relative;
   z-index: 1;
@@ -151,7 +150,7 @@ $_down: #96323a;
   }
 }
 
-// Individual Quote Item (Figma: padding 0 15px, gap 13px)
+// Individual Quote Item
 .fl-quote {
   display: inline-flex;
   align-items: center;
@@ -165,7 +164,7 @@ $_down: #96323a;
   display: inline-block;
   inline-size: 1px;
   block-size: 38px;
-  background-color: rgba($_ink, 0.14);
+  background-color: ds.color-token("border-subtle");
   flex-shrink: 0;
 }
 
@@ -176,9 +175,9 @@ $_down: #96323a;
   inline-size: 34px;
   block-size: 34px;
   border-radius: 99px;
-  background-color: rgba(230, 241, 245, 0.31);
-  border: 1px solid rgba($_ink, 0.31);
-  color: rgba($_ink, 0.86);
+  background-color: color-mix(in srgb, ds.color-token("surface-raised") 72%, transparent);
+  border: ds.border-width("thin") solid ds.color-token("border-strong");
+  color: ds.color-token("text-primary");
   font-size: 15px;
   font-weight: 600;
   line-height: 20px;
@@ -202,21 +201,21 @@ $_down: #96323a;
 }
 
 .fl-quote__name {
-  color: $_ink;
+  color: ds.color-token("text-primary");
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
 }
 
 .fl-quote__symbol {
-  color: rgba($_ink, 0.69);
+  color: ds.color-token("text-secondary");
   font-size: 12px;
   font-weight: 400;
   line-height: 17px;
 }
 
 .fl-quote__price {
-  color: $_ink;
+  color: ds.color-token("text-primary");
   font-size: 15px;
   font-weight: 700;
   line-height: 20px;
@@ -226,27 +225,27 @@ $_down: #96323a;
   font-size: 12px;
   font-weight: 600;
   line-height: 17px;
-  color: rgba($_ink, 0.69);
+  color: ds.color-token("text-secondary");
 
   &--up {
-    color: $_up;
+    color: ds.color-token("success");
   }
 
   &--down {
-    color: $_down;
+    color: ds.color-token("danger");
   }
 }
 
 .fl-quote__spark {
   flex-shrink: 0;
-  color: rgba($_ink, 0.45);
+  color: ds.color-token("text-tertiary");
 
   &--up {
-    color: $_up;
+    color: ds.color-token("success");
   }
 
   &--down {
-    color: $_down;
+    color: ds.color-token("danger");
   }
 }
 
