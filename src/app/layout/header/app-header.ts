@@ -5,7 +5,6 @@ import {
   inject,
   input,
   output,
-  signal,
   viewChild,
 } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
@@ -25,10 +24,6 @@ import { MainNav } from '../navigation/main-nav';
   imports: [NgOptimizedImage, RouterLink, RouterLinkActive, MainNav, FaNumberPipe],
   templateUrl: './app-header.html',
   styleUrl: './app-header.scss',
-  host: {
-    '(document:keydown.escape)': 'closeCart()',
-    '(document:click)': 'onDocumentClick($event)',
-  },
 })
 export class AppHeader {
   readonly items = input.required<readonly NavItem[]>();
@@ -40,33 +35,10 @@ export class AppHeader {
   // Kept injected so ColorModeStore enforces data-bs-theme="dark" at runtime.
   protected readonly colorMode = inject(ColorModeStore);
   protected readonly cart = inject(CartStore);
-  protected readonly cartOpen = signal(false);
-  protected readonly cartPanelId = 'app-header-cart-panel';
 
   private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
-  private readonly cartWrapper = viewChild<ElementRef<HTMLElement>>('cartWrapper');
-  private readonly cartButton = viewChild<ElementRef<HTMLButtonElement>>('cartButton');
 
   focusMenuButton(): void {
     this.menuButton()?.nativeElement.focus();
-  }
-
-  protected toggleCart(): void {
-    this.cartOpen.update((open) => !open);
-  }
-
-  protected closeCart(): void {
-    if (!this.cartOpen()) return;
-    this.cartOpen.set(false);
-    this.cartButton()?.nativeElement.focus();
-  }
-
-  protected onDocumentClick(event: MouseEvent): void {
-    if (!this.cartOpen()) return;
-    const wrapper = this.cartWrapper()?.nativeElement;
-    const target = event.target as Node | null;
-    if (wrapper && target && !wrapper.contains(target)) {
-      this.cartOpen.set(false);
-    }
   }
 }

@@ -1,0 +1,137 @@
+<div class="fl-page-stack">
+  <header class="fl-brutalist-card fl-brutalist-card--elevated">
+    <div
+      class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-4"
+    >
+      <div class="d-flex flex-column gap-2">
+        <h1 class="ds-type-h1 mb-0">سبد خرید</h1>
+        <p class="ds-type-body text-body-secondary mb-0">
+          مرور، مدیریت و حذف سیگنال‌ها و محصولات انتخاب‌شده در حساب شما.
+        </p>
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-3">
+        <span class="fl-meta-tag fl-meta-tag--gold ds-numeric" aria-live="polite">
+          <span class="fl-status-dot fl-status-dot--gold" aria-hidden="true"></span>
+          <span>{{ cart.count() | faNumber }} مورد انتخاب‌شده</span>
+        </span>
+        @if (cart.count() > 0) {
+          <button type="button" class="btn btn-outline-secondary btn-sm" (click)="cart.clear()">
+            خالی کردن سبد
+          </button>
+        }
+      </div>
+    </div>
+  </header>
+
+  @if (cart.items().length === 0) {
+    <app-empty-state
+      title="سبد خرید شما خالی است"
+      description="هنوز سیگنال یا محصولی به سبد خرید اضافه نکرده‌اید. برای انتخاب سیگنال‌ها به بازارکده مراجعه کنید."
+    >
+      <svg
+        emptyStateIcon
+        width="32"
+        height="32"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="8" cy="21" r="1" />
+        <circle cx="19" cy="21" r="1" />
+        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+      </svg>
+      <a emptyStateActions class="btn btn-primary btn-sm" routerLink="/analysts">
+        مشاهده بازارکده سیگنال
+      </a>
+    </app-empty-state>
+  } @else {
+    <div class="row g-4 align-items-start">
+      <div class="col-12 col-lg-8">
+        <section class="fl-glass-card fl-glass-card--flush" aria-label="فهرست اقلام سبد خرید">
+          <div class="fl-cart-list-head">
+            <h2 class="ds-type-h5 mb-0">اقلام انتخاب‌شده</h2>
+            <span class="ds-type-caption text-body-secondary ds-numeric">
+              {{ cart.count() | faNumber }} مورد
+            </span>
+          </div>
+
+          <ul class="fl-cart-list list-unstyled mb-0">
+            @for (item of cart.items(); track item.id) {
+              <li class="fl-cart-row fl-audit-rule fl-audit-rule--gold">
+                <div class="d-flex flex-column gap-1 min-w-0">
+                  <div class="d-flex flex-wrap align-items-center gap-2">
+                    <span class="ds-type-body fw-semibold">{{ item.title }}</span>
+                    <span class="fl-meta-tag">{{ kindLabel(item.kind) }}</span>
+                  </div>
+                  @if (item.subtitle || item.meta) {
+                    <div class="d-flex flex-wrap align-items-center gap-2 ds-type-caption text-body-secondary">
+                      @if (item.subtitle) {
+                        <span>{{ item.subtitle }}</span>
+                      }
+                      @if (item.subtitle && item.meta) {
+                        <span aria-hidden="true">·</span>
+                      }
+                      @if (item.meta) {
+                        <code class="ds-numeric" lang="en" dir="ltr">{{ item.meta }}</code>
+                      }
+                    </div>
+                  }
+                </div>
+
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary btn-sm flex-shrink-0 fl-cart-remove-btn"
+                  [attr.aria-label]="'حذف ' + item.title + ' از سبد خرید'"
+                  (click)="cart.remove(item.id)"
+                >
+                  حذف
+                </button>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+
+      <div class="col-12 col-lg-4">
+        <aside class="fl-glass-card d-flex flex-column gap-4" aria-label="خلاصه سبد خرید">
+          <h2 class="ds-type-h5 mb-0">خلاصه سبد خرید</h2>
+
+          <dl class="fl-cart-summary-list mb-0">
+            <div class="fl-cart-summary-row">
+              <dt class="ds-type-body-sm text-body-secondary">تعداد کل اقلام</dt>
+              <dd class="ds-type-body-sm fw-semibold ds-numeric mb-0">
+                {{ cart.count() | faNumber }}
+              </dd>
+            </div>
+            <div class="fl-cart-summary-row">
+              <dt class="ds-type-body-sm text-body-secondary">سیگنال‌ها</dt>
+              <dd class="ds-type-body-sm ds-numeric mb-0">{{ signalCount() | faNumber }}</dd>
+            </div>
+            @if (productCount() > 0) {
+              <div class="fl-cart-summary-row">
+                <dt class="ds-type-body-sm text-body-secondary">محصولات</dt>
+                <dd class="ds-type-body-sm ds-numeric mb-0">{{ productCount() | faNumber }}</dd>
+              </div>
+            }
+          </dl>
+
+          <p class="ds-type-caption text-body-secondary mb-0">
+            امکان تسویه و نهایی‌سازی سفارش در نسخه بعدی فعال خواهد شد.
+          </p>
+
+          <div class="d-flex flex-column gap-2">
+            <a class="btn btn-primary btn-sm" routerLink="/analysts">افزودن سیگنال بیشتر</a>
+            <button type="button" class="btn btn-outline-secondary btn-sm" (click)="cart.clear()">
+              خالی کردن سبد
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  }
+</div>

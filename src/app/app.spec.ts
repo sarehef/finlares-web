@@ -134,10 +134,11 @@ describe('App', () => {
       vi.useRealTimers();
     }
 
-    const cartBtn = compiled.querySelector<HTMLButtonElement>(
-      'header .app-header__end button.app-header__cart',
+    const cartBtn = compiled.querySelector<HTMLAnchorElement>(
+      'header .app-header__end a.app-header__cart',
     );
     expect(cartBtn).toBeTruthy();
+    expect(cartBtn?.getAttribute('href')).toBe('/cart');
     expect(cartBtn?.getAttribute('aria-label')).toBe('سبد خرید');
     expect(cartBtn?.getAttribute('title')).toBe('سبد خرید');
     expect(cartBtn?.querySelector('svg')).toBeTruthy();
@@ -153,7 +154,7 @@ describe('App', () => {
     expect(compiled.querySelector('header')?.classList.contains('is-scrolled')).toBe(false);
   });
 
-  it('should display cart badge count when items are added and toggle the cart popover', async () => {
+  it('should display cart badge count when items are added and clear when removed', async () => {
     const fixture = TestBed.createComponent(App);
     const cartStore = TestBed.inject(CartStore);
     await fixture.whenStable();
@@ -169,26 +170,18 @@ describe('App', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const cartBtn = compiled.querySelector<HTMLButtonElement>('header button.app-header__cart')!;
-    const badge = cartBtn.querySelector('.app-header__cart-badge');
+    const cartLink = compiled.querySelector<HTMLAnchorElement>('header a.app-header__cart')!;
+    expect(cartLink.getAttribute('href')).toBe('/cart');
+    const badge = cartLink.querySelector('.app-header__cart-badge');
     expect(badge?.textContent?.trim()).toBe('۱');
-    expect(cartBtn.getAttribute('aria-label')).toContain('۱ محصول انتخاب شده');
+    expect(cartLink.getAttribute('aria-label')).toContain('۱ محصول انتخاب شده');
 
-    cartBtn.click();
-    fixture.detectChanges();
-    await fixture.whenStable();
-
-    const panel = compiled.querySelector('#app-header-cart-panel');
-    expect(panel).toBeTruthy();
-    expect(panel?.textContent).toContain('سیگنال آرش رادمنش');
-
-    const removeBtn = panel?.querySelector<HTMLButtonElement>('.app-header__cart-remove')!;
-    removeBtn.click();
+    cartStore.remove('SIG-101');
     fixture.detectChanges();
     await fixture.whenStable();
 
     expect(cartStore.count()).toBe(0);
-    expect(cartBtn.querySelector('.app-header__cart-badge')).toBeNull();
+    expect(cartLink.querySelector('.app-header__cart-badge')).toBeNull();
   });
 
   it('should render the FinLARES brand inside the mobile drawer above main navigation', async () => {

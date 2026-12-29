@@ -190,9 +190,9 @@
 
           <div class="d-flex flex-wrap align-items-center gap-3">
             @if (store.cartCount() > 0) {
-              <span class="fl-cart-summary ds-numeric" aria-live="polite">
+              <a class="fl-cart-summary text-decoration-none ds-numeric" routerLink="/cart" aria-live="polite">
                 سبد خرید: {{ store.cartCount() | faNumber }} سیگنال
-              </span>
+              </a>
               <button
                 type="button"
                 class="fl-utility-btn"

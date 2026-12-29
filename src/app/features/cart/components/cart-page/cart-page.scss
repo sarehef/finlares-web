@@ -1,0 +1,51 @@
+@use "abstracts" as ds;
+
+.fl-cart-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: ds.space(3);
+  padding: ds.space(4) ds.space(5);
+  border-block-end: ds.border-width("thin") solid ds.color-token("border");
+}
+
+.fl-cart-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.fl-cart-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: ds.space(4);
+  padding: ds.space(4) ds.space(5);
+  border-block-end: ds.border-width("thin") solid ds.color-token("border-subtle");
+
+  &:last-child {
+    border-block-end: 0;
+  }
+}
+
+.fl-cart-remove-btn {
+  &:hover,
+  &:focus-visible {
+    border-color: ds.color-token("danger");
+    color: ds.color-token("danger");
+  }
+}
+
+.fl-cart-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: ds.space(2);
+  padding-block: ds.space(3);
+  border-block: ds.border-width("thin") solid ds.color-token("border-subtle");
+}
+
+.fl-cart-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: ds.space(3);
+}

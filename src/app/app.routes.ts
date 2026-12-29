@@ -35,6 +35,10 @@ export const routes: Routes = [
     loadChildren: () => import('./features/profile/profile.routes'),
   },
   {
+    path: 'cart',
+    loadChildren: () => import('./features/cart/cart.routes'),
+  },
+  {
     path: 'risk-assessment',
     loadChildren: () => import('./features/risk-assessment/risk-assessment.routes'),
   },

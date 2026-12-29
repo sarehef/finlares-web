@@ -85,10 +85,6 @@
   transform: scale(1.28);
 }
 
-.app-header__cart-wrap {
-  position: relative;
-}
-
 .app-header__action {
   position: relative;
   display: inline-flex;
@@ -141,88 +137,3 @@
   line-height: 1;
 }
 
-.app-header__cart-panel {
-  position: absolute;
-  inset-block-start: calc(100% + #{ds.space(2)});
-  inset-inline-end: 0;
-  z-index: 40;
-  inline-size: min(19rem, calc(100vw - #{ds.space(6)}));
-  padding: ds.space(3);
-  border-radius: ds.radius("xl");
-  border: ds.border-width("thin") solid ds.color-token("border-strong");
-  background-color: ds.color-token("surface-raised");
-  box-shadow: ds.shadow("lg");
-  color: ds.color-token("text-primary");
-}
-
-.app-header__cart-panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: ds.space(2);
-  padding-block-end: ds.space(2);
-  border-block-end: ds.border-width("thin") solid ds.color-token("border");
-}
-
-.app-header__cart-clear,
-.app-header__cart-remove {
-  border: 0;
-  background: transparent;
-  padding: 0;
-  color: ds.color-token("text-secondary");
-  cursor: pointer;
-  transition: color ds.duration("fast") var(--fl-ease);
-
-  &:hover,
-  &:focus-visible {
-    color: ds.color-token("danger");
-  }
-}
-
-.app-header__cart-clear {
-  font-size: ds.font-size("xs");
-  font-weight: ds.font-weight("medium");
-}
-
-.app-header__cart-empty {
-  padding-block: ds.space(4);
-  text-align: center;
-  color: ds.color-token("text-secondary");
-}
-
-.app-header__cart-list {
-  display: flex;
-  flex-direction: column;
-  max-block-size: 16rem;
-  overflow-y: auto;
-}
-
-.app-header__cart-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: ds.space(2);
-  padding-block: ds.space(2);
-  border-block-end: ds.border-width("thin") solid ds.color-token("border");
-
-  &:last-child {
-    border-block-end: 0;
-    padding-block-end: 0;
-  }
-}
-
-.app-header__cart-item-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.app-header__cart-remove {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  inline-size: ds.space(8);
-  block-size: ds.space(8);
-  border-radius: ds.radius("md");
-}

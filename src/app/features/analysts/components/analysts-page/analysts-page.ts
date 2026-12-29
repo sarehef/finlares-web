@@ -1,4 +1,5 @@
 import { Component, ElementRef, OnInit, computed, inject, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
 import { FaNumberPipe } from '../../../../shared/pipes/fa-number-pipe';
@@ -15,7 +16,7 @@ type PaginationToken = number | 'ellipsis-start' | 'ellipsis-end';
 /** Signal Marketplace page (`/analysts`): Figma-aligned search, filters, 28-card paginated grid, and cart toggle. */
 @Component({
   selector: 'app-analysts-page',
-  imports: [SignalCard, EmptyState, FaNumberPipe],
+  imports: [RouterLink, SignalCard, EmptyState, FaNumberPipe],
   templateUrl: './analysts-page.html',
   styleUrl: './analysts-page.scss',
 })
