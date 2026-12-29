@@ -1,0 +1,26 @@
+<svg width="222" height="384" viewBox="0 0 222 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hexGrad" x1="0" y1="0" x2="0" y2="242" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BDC5CC"/>
+      <stop offset="0.47" stop-color="#AFB8C0"/>
+      <stop offset="1" stop-color="#9CA7B0"/>
+    </linearGradient>
+    <path id="hex" d="M99.7934 2.5188C103.264 0.4937 106.736 0.4937 110.207 2.5188L204.793 57.7029C208.264 59.728 210 62.7657 210 66.8159V177.184C210 181.234 208.264 184.272 204.793 186.297L110.207 241.481C106.736 243.506 103.264 243.506 99.7934 241.481L5.2067 186.297C1.7356 184.272 0 181.234 0 177.184V66.8159C0 62.7657 1.7356 59.728 5.2067 57.7029L99.7934 2.5188Z"/>
+  </defs>
+  <rect width="222" height="384" fill="#727C85"/>
+  <g transform="translate(6, 71)">
+    <use href="#hex" fill="url(#hexGrad)" stroke="#46515B" stroke-opacity="0.52" stroke-width="1"/>
+  </g>
+  <g transform="translate(-105, -121)">
+    <use href="#hex" fill="url(#hexGrad)" stroke="#46515B" stroke-opacity="0.52" stroke-width="1"/>
+  </g>
+  <g transform="translate(117, -121)">
+    <use href="#hex" fill="url(#hexGrad)" stroke="#46515B" stroke-opacity="0.52" stroke-width="1"/>
+  </g>
+  <g transform="translate(-105, 263)">
+    <use href="#hex" fill="url(#hexGrad)" stroke="#46515B" stroke-opacity="0.52" stroke-width="1"/>
+  </g>
+  <g transform="translate(117, 263)">
+    <use href="#hex" fill="url(#hexGrad)" stroke="#46515B" stroke-opacity="0.52" stroke-width="1"/>
+  </g>
+</svg>

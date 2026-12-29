@@ -7,6 +7,7 @@
   --fl-hero-light-overlay: rgb(230 241 245 / 0.82);
   --fl-hero-dark-overlay: rgb(11 15 20 / 0.85);
   --fl-hero-gold: var(--fl-color-gold, #b49a5a);
+  --fl-hex-scale: 1;
 
   position: relative;
   align-self: center;
@@ -18,17 +19,17 @@
   direction: ltr;
 }
 
-// Shared 1440x760 coordinate canvas so background honeycomb & featured hexes stay locked together
+// Shared 1440x760 coordinate canvas so featured hexes stay locked to the tiled background grid
 .fl-hero__canvas {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 100%;
+  width: calc(100% * var(--fl-hex-scale));
   aspect-ratio: 1440 / 760;
   transform: translate(-50%, -50%);
 }
 
-// Layer 0: Full-bleed oversized honeycomb background behind both translucent overlays
+// Layer 0: Infinite repeating honeycomb background (covers any dynamic viewport height without distortion)
 .fl-hero__bg-layer {
   position: absolute;
   inset: 0;
@@ -37,10 +38,16 @@
   pointer-events: none;
 }
 
-.fl-hero__bg-honeycomb {
-  background-position: center;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+.fl-hero__bg-tile {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  background-position:
+    calc(50% - 0.9028vw * var(--fl-hex-scale))
+    calc(50% - 13.3333vw * var(--fl-hex-scale));
+  background-size:
+    calc(15.4167vw * var(--fl-hex-scale))
+    calc(26.6667vw * var(--fl-hex-scale));
 }
 
 // Layer 1 & 4: Translucent 50/50 Light/Dark overlays + diagonal -45deg pinstripes + FinLARES wordmark
@@ -49,7 +56,11 @@
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  min-block-size: clamp(23rem, 52.778dvw, 47.5rem);
+  min-block-size: clamp(
+    26rem,
+    calc(100dvh - var(--ds-header-height, #{ds.layout-size("header-height")})),
+    58rem
+  );
 }
 
 .fl-hero__panel {
@@ -235,10 +246,10 @@
   }
 }
 
-// Mobile (< 768px): scale both locked canvases identically so slots stay aligned
+// Mobile (< 768px): scale honeycomb & locked canvas uniformly while filling full dynamic height
 @media (max-width: 767.98px) {
-  .fl-hero__canvas {
-    width: 142%;
+  .fl-hero--fullbleed {
+    --fl-hex-scale: 1.6;
   }
 }
 /* rtl:end:ignore */
