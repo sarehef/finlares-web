@@ -19,39 +19,65 @@
   </nav>
 
   @if (article(); as item) {
-    <article class="fl-glass-card d-flex flex-column gap-4">
+    <article class="fl-detail-shell d-flex flex-column gap-4">
+      <!-- 21:9 Banner (Figma #2:145) -->
+      <figure class="fl-detail-banner mb-0">
+        <img
+          class="fl-detail-banner__img"
+          [src]="item.bannerUrl"
+          [alt]="item.imageAlt"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <span class="fl-detail-banner__vignette" aria-hidden="true"></span>
+      </figure>
+
+      <!-- Masthead (Figma #2:148) -->
       <header class="d-flex flex-column gap-3 border-bottom pb-4">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
           <div class="d-flex flex-wrap align-items-center gap-2">
             <span class="fl-meta-tag">{{ item.category }}</span>
             <span class="ds-type-caption text-body-secondary">{{ item.contentType }}</span>
-            <span class="ds-type-caption text-body-secondary ds-numeric" lang="en" dir="ltr">
-              {{ item.code }}
-            </span>
           </div>
 
           <button
             type="button"
-            class="btn btn-sm"
-            [class.btn-primary]="store.isBookmarked(item.id)"
-            [class.btn-outline-secondary]="!store.isBookmarked(item.id)"
+            class="fl-detail-bookmark"
+            [class.is-active]="store.isBookmarked(item.id)"
             [attr.aria-pressed]="store.isBookmarked(item.id)"
+            [attr.aria-label]="store.isBookmarked(item.id) ? 'حذف از نشان‌شده‌ها' : 'نشان کردن مقاله'"
             (click)="store.toggleBookmark(item.id)"
           >
-            {{ store.isBookmarked(item.id) ? 'نشان‌شده' : 'نشان کردن مقاله' }}
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              [attr.fill]="store.isBookmarked(item.id) ? 'currentColor' : 'none'"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+            </svg>
           </button>
         </div>
 
-        <h1 class="ds-type-h2 mb-0">{{ item.title }}</h1>
-        <p class="ds-type-body text-body-secondary mb-0 ds-measure">{{ item.excerpt }}</p>
+        <h1 class="fl-detail-title mb-0">{{ item.title }}</h1>
 
         <div class="d-flex flex-wrap align-items-center gap-3 ds-type-caption text-body-secondary">
-          <span>نویسنده: {{ item.author }}</span>
-          <span aria-hidden="true">•</span>
+          <span class="d-inline-flex align-items-center gap-2">
+            <span class="fl-detail-avatar" aria-hidden="true">{{ item.authorInitials }}</span>
+            <strong class="text-body fw-semibold">{{ item.author }}</strong>
+          </span>
+          <span class="fl-meta-dot" aria-hidden="true"></span>
           <time class="ds-numeric" [attr.datetime]="item.publishedAtIso">
             {{ item.publishedAtLabel }}
           </time>
-          <span aria-hidden="true">•</span>
+          <span class="fl-meta-dot" aria-hidden="true"></span>
+          <span class="ds-numeric" lang="en" dir="ltr">{{ item.code }}</span>
+          <span class="fl-meta-dot" aria-hidden="true"></span>
           <span class="ds-numeric">{{ item.readMinutes | faNumber }} دقیقه مطالعه</span>
         </div>
       </header>

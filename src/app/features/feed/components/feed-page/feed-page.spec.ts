@@ -18,8 +18,14 @@ describe('FeedPage', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
-    expect(el.querySelectorAll('article').length).toBe(12);
+    const articles = el.querySelectorAll('article');
+    expect(articles.length).toBe(12);
     expect(el.querySelector('nav[aria-label="صفحه‌بندی مقالات"]')).not.toBeNull();
+
+    const firstImg = articles[0].querySelector<HTMLImageElement>('img.fl-article-cover__img');
+    expect(firstImg).not.toBeNull();
+    expect(firstImg!.getAttribute('src')).toMatch(/^assets\/images\/feed\/cover-.*\.png$/);
+    expect(firstImg!.getAttribute('alt')?.trim().length).toBeGreaterThan(0);
 
     const page2Btn = el.querySelector<HTMLButtonElement>('button[aria-label="صفحه ۲"]');
     expect(page2Btn).not.toBeNull();

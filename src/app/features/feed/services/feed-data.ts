@@ -6,6 +6,7 @@ import {
   FeedContentType,
   formatPersianDate,
   getAuthorInitials,
+  getCategoryMedia,
 } from '../models/feed.model';
 
 interface ArticleSeed {
@@ -24,10 +25,14 @@ interface ArticleSeed {
 }
 
 function buildArticle(seed: ArticleSeed): FeedArticle {
+  const media = getCategoryMedia(seed.category);
   return {
     ...seed,
     publishedAtLabel: formatPersianDate(seed.publishedAtIso),
     authorInitials: getAuthorInitials(seed.author),
+    imageUrl: media.imageUrl,
+    bannerUrl: media.bannerUrl,
+    imageAlt: `${media.altPrefix} — ${seed.title}`,
   };
 }
 

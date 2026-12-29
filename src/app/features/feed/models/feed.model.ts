@@ -26,6 +26,44 @@ export interface FeedArticle {
   readonly readMinutes: number;
   readonly author: string;
   readonly authorInitials: string;
+  readonly imageUrl: string;
+  readonly bannerUrl: string;
+  readonly imageAlt: string;
+}
+
+export interface CategoryMedia {
+  readonly imageUrl: string;
+  readonly bannerUrl: string;
+  readonly altPrefix: string;
+}
+
+export function getCategoryMedia(category: Exclude<FeedCategory, 'all'>): CategoryMedia {
+  switch (category) {
+    case 'بورس':
+      return {
+        imageUrl: 'assets/images/feed/cover-bourse.png',
+        bannerUrl: 'assets/images/feed/banner-bourse.png',
+        altPrefix: 'تصویر تحلیلی بازار سرمایه و بورس',
+      };
+    case 'طلای آنلاین':
+      return {
+        imageUrl: 'assets/images/feed/cover-gold.png',
+        bannerUrl: 'assets/images/feed/cover-gold.png',
+        altPrefix: 'تصویر تحلیلی طلای آنلاین و انس جهانی',
+      };
+    case 'رمزارز':
+      return {
+        imageUrl: 'assets/images/feed/cover-crypto.png',
+        bannerUrl: 'assets/images/feed/cover-crypto.png',
+        altPrefix: 'تصویر تحلیلی بازار دارایی‌های دیجیتال',
+      };
+    case 'اقتصاد کلان':
+      return {
+        imageUrl: 'assets/images/feed/cover-macro.png',
+        bannerUrl: 'assets/images/feed/cover-macro.png',
+        altPrefix: 'تصویر تحلیلی اقتصاد کلان و سیاست پولی',
+      };
+  }
 }
 
 const persianDateFormatter = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
