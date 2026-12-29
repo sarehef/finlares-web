@@ -34,7 +34,7 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render the 3-column top navbar with desktop-only logo, 5 centered items including Products dropdown, and profile icon button', async () => {
+  it('should render the 3-column top navbar with desktop-only logo, 6 centered items including Products dropdown, and profile icon button', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
@@ -61,6 +61,7 @@ describe('App', () => {
       { href: '/', text: 'فین لارس', isDropdown: false },
       { href: null, text: 'محصولات', isDropdown: true },
       { href: '/feed', text: 'فید و مقالات', isDropdown: false },
+      { href: '/catalog', text: 'کاتالوگ MVP and Prototype', isDropdown: false },
       { href: '/about', text: 'درباره ما', isDropdown: false },
       { href: '/contact', text: 'تماس با ما', isDropdown: false },
     ]);
@@ -88,13 +89,35 @@ describe('App', () => {
       expect(productsToggle.getAttribute('aria-expanded')).toBe('true');
       expect(menu.getAttribute('aria-hidden')).toBe('false');
 
+      // Clicking right after hover opened the menu pins it open instead of snapping shut.
+      productsToggle.click();
+      fixture.detectChanges();
+      expect(productsToggle.getAttribute('aria-expanded')).toBe('true');
+
+      // Leaving while pinned keeps it open.
+      productsItem.dispatchEvent(new MouseEvent('mouseleave'));
+      vi.advanceTimersByTime(250);
+      fixture.detectChanges();
+      expect(productsToggle.getAttribute('aria-expanded')).toBe('true');
+
+      // Second click closes it cleanly.
+      productsToggle.click();
+      fixture.detectChanges();
+      expect(productsToggle.getAttribute('aria-expanded')).toBe('false');
+      expect(menu.getAttribute('aria-hidden')).toBe('true');
+
+      // Fresh hover open & leave auto-closes after delay.
+      productsItem.dispatchEvent(new MouseEvent('mouseenter'));
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
+      expect(productsToggle.getAttribute('aria-expanded')).toBe('true');
+
       const productLinks = Array.from(menu.querySelectorAll('a.nav-link')).map((a) => ({
         href: a.getAttribute('href'),
         text: a.textContent?.trim(),
       }));
       expect(productLinks).toEqual([
         { href: '/analysts', text: 'بازارکده سیگنال' },
-        { href: '/catalog', text: 'کاتالوگ MVP and Prototype' },
         { href: '/copy-trader', text: 'کپی تریدر' },
       ]);
 

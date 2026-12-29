@@ -18,6 +18,7 @@ import { NavItem } from '../../shared/models/nav-item.model';
 export class MainNav {
   private static readonly hoverOpenDelayMs = 120;
   private static readonly hoverCloseDelayMs = 180;
+  private static readonly hoverClickGraceMs = 450;
 
   readonly items = input.required<readonly NavItem[]>();
   readonly orientation = input<'horizontal' | 'vertical'>('vertical');
@@ -33,6 +34,8 @@ export class MainNav {
 
   private openTimer: ReturnType<typeof setTimeout> | null = null;
   private closeTimer: ReturnType<typeof setTimeout> | null = null;
+  private openedByHoverAt: number | null = null;
+  private pinnedPath: string | null = null;
 
   constructor() {
     this.destroyRef.onDestroy(() => this.clearHoverTimers());
@@ -54,11 +57,32 @@ export class MainNav {
 
   protected toggleMenu(path: string): void {
     this.clearHoverTimers();
-    this.openPath.update((current) => (current === path ? null : path));
+    const isCurrentlyOpen = this.openPath() === path;
+
+    if (!isCurrentlyOpen) {
+      this.openPath.set(path);
+      this.pinnedPath = path;
+      this.openedByHoverAt = null;
+      return;
+    }
+
+    // If hover just opened the menu moments before a click, pin it open instead of snapping shut.
+    if (
+      this.openedByHoverAt !== null &&
+      Date.now() - this.openedByHoverAt < MainNav.hoverClickGraceMs
+    ) {
+      this.pinnedPath = path;
+      this.openedByHoverAt = null;
+      return;
+    }
+
+    this.closeMenu();
   }
 
   protected closeMenu(): void {
     this.clearHoverTimers();
+    this.openedByHoverAt = null;
+    this.pinnedPath = null;
     this.openPath.set(null);
   }
 
@@ -69,6 +93,8 @@ export class MainNav {
     this.clearOpenTimer();
     this.openTimer = setTimeout(() => {
       this.openTimer = null;
+      this.openedByHoverAt = Date.now();
+      this.pinnedPath = null;
       this.openPath.set(path);
     }, MainNav.hoverOpenDelayMs);
   }
@@ -76,11 +102,12 @@ export class MainNav {
   protected onMouseLeave(path: string): void {
     if (this.orientation() !== 'horizontal') return;
     this.clearOpenTimer();
-    if (this.openPath() !== path) return;
+    if (this.openPath() !== path || this.pinnedPath === path) return;
     this.clearCloseTimer();
     this.closeTimer = setTimeout(() => {
       this.closeTimer = null;
-      if (this.openPath() === path) {
+      if (this.openPath() === path && this.pinnedPath !== path) {
+        this.openedByHoverAt = null;
         this.openPath.set(null);
       }
     }, MainNav.hoverCloseDelayMs);

@@ -43,11 +43,11 @@ export class AppShell {
       path: '/products',
       children: [
         { label: 'بازارکده سیگنال', path: '/analysts' },
-        { label: 'کاتالوگ MVP and Prototype', path: '/catalog' },
         { label: 'کپی تریدر', path: '/copy-trader' },
       ],
     },
     { label: 'فید و مقالات', path: '/feed' },
+    { label: 'کاتالوگ MVP and Prototype', path: '/catalog' },
     { label: 'درباره ما', path: '/about' },
     { label: 'تماس با ما', path: '/contact' },
   ];
