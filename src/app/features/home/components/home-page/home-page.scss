@@ -38,7 +38,9 @@
 }
 
 .fl-hero__bg-honeycomb {
-  background: url("/assets/images/hero/hero-fullbleed-honeycomb.svg") center / 100% 100% no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
 }
 
 // Layer 1 & 4: Translucent 50/50 Light/Dark overlays + diagonal -45deg pinstripes + FinLARES wordmark
@@ -154,7 +156,9 @@
   top: -4.1322%;
   width: 117.1429%;
   height: 114.876%;
-  background: url("/assets/images/hero/hero-hex-frosted.svg") center / 100% 100% no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
   z-index: 1;
 }
 
