@@ -1,16 +1,11 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, afterNextRender, inject } from '@angular/core';
 
-import {
-  MarketTickerItem,
-  SPARKLINE_HEIGHT,
-  SPARKLINE_WIDTH,
-} from '../../models/market-ticker.model';
+import { MarketTickerItem } from '../../models/market-ticker.model';
 import { MarketTickerStore } from '../../services/market-ticker-store';
 
 /**
- * Full-bleed light paper-textured live market prices band matching the Figma
- * design (`FinLARES · نمای زنده قیمت بازارها`).
+ * Full-bleed dark live market prices band matching the FinLARES theme.
  */
 @Component({
   selector: 'app-live-price-section',
@@ -21,10 +16,6 @@ import { MarketTickerStore } from '../../services/market-ticker-store';
 export class LivePriceSection {
   protected readonly store = inject(MarketTickerStore);
   protected readonly items = this.store.items;
-
-  protected readonly sparkWidth = SPARKLINE_WIDTH;
-  protected readonly sparkHeight = SPARKLINE_HEIGHT;
-  protected readonly sparkViewBox = `0 0 ${SPARKLINE_WIDTH} ${SPARKLINE_HEIGHT}`;
 
   private readonly faPriceFormatters = new Map<number, Intl.NumberFormat>();
   private readonly faPctFormatter = new Intl.NumberFormat('fa-IR', {

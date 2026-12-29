@@ -119,26 +119,6 @@
                     <bdi dir="ltr">{{ formatChange(item) }}</bdi>
                   </span>
                 </div>
-
-                <svg
-                  class="fl-quote__spark"
-                  [class.fl-quote__spark--up]="item.trend === 'up'"
-                  [class.fl-quote__spark--down]="item.trend === 'down'"
-                  [attr.width]="sparkWidth"
-                  [attr.height]="sparkHeight"
-                  [attr.viewBox]="sparkViewBox"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <polyline
-                    [attr.points]="item.sparklinePoints"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
               </div>
               <span class="fl-quote-divider" aria-hidden="true"></span>
             }
@@ -173,25 +153,6 @@
                     <bdi dir="ltr">{{ formatChange(item) }}</bdi>
                   </span>
                 </div>
-
-                <svg
-                  class="fl-quote__spark"
-                  [class.fl-quote__spark--up]="item.trend === 'up'"
-                  [class.fl-quote__spark--down]="item.trend === 'down'"
-                  [attr.width]="sparkWidth"
-                  [attr.height]="sparkHeight"
-                  [attr.viewBox]="sparkViewBox"
-                  fill="none"
-                >
-                  <polyline
-                    [attr.points]="item.sparklinePoints"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
               </div>
               <span class="fl-quote-divider"></span>
             }

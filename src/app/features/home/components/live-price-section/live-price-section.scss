@@ -154,8 +154,8 @@
 .fl-quote {
   display: inline-flex;
   align-items: center;
-  gap: 13px;
-  padding-inline: 15px;
+  gap: 18px;
+  padding-inline: 32px;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -226,19 +226,6 @@
   font-weight: 600;
   line-height: 17px;
   color: ds.color-token("text-secondary");
-
-  &--up {
-    color: ds.color-token("success");
-  }
-
-  &--down {
-    color: ds.color-token("danger");
-  }
-}
-
-.fl-quote__spark {
-  flex-shrink: 0;
-  color: ds.color-token("text-tertiary");
 
   &--up {
     color: ds.color-token("success");
