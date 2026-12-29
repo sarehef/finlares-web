@@ -7,9 +7,9 @@
     </p>
   </header>
 
-  <div class="row g-4">
+  <div class="row g-5 fl-section-divider pt-5 pt-lg-6">
     <div class="col-12 col-lg-8">
-      <section class="fl-glass-card fl-glass-card--elevated" aria-labelledby="contact-form-title">
+      <section aria-labelledby="contact-form-title">
         <h2 id="contact-form-title" class="ds-type-h3 mb-4">ارسال پیام</h2>
 
         @if (submittedDraft(); as submitted) {
@@ -125,24 +125,61 @@
     </div>
 
     <div class="col-12 col-lg-4">
-      <aside class="fl-brutalist-card fl-brutalist-card--gold h-100 d-flex flex-column gap-4" aria-label="اطلاعات ارتباطی">
-        <h2 class="ds-type-h4 mb-0">راه‌های ارتباطی</h2>
-        <div class="d-flex flex-column gap-1">
-          <span class="ds-type-caption text-body-secondary">پست الکترونیک پشتیبانی</span>
-          <a class="link-light text-decoration-none" href="mailto:support@finlares.ir" dir="ltr" lang="en">
-            support&#64;finlares.ir
-          </a>
-        </div>
-        <div class="d-flex flex-column gap-1">
-          <span class="ds-type-caption text-body-secondary">همکاری سازمانی</span>
-          <a class="link-light text-decoration-none" href="mailto:b2b@finlares.ir" dir="ltr" lang="en">
-            b2b&#64;finlares.ir
-          </a>
-        </div>
-        <div class="d-flex flex-column gap-1">
-          <span class="ds-type-caption text-body-secondary">ساعات پاسخ‌گویی</span>
-          <span class="ds-type-body-sm">شنبه تا چهارشنبه، ۹ تا ۱۷</span>
-        </div>
+      <aside class="fl-contact-aside d-flex flex-column gap-4 h-100" aria-label="اطلاعات ارتباطی">
+        <h2 class="ds-type-h3 mb-0">راه‌های ارتباطی</h2>
+
+        <dl class="fl-contact-list">
+          <div class="fl-contact-item">
+            <span class="fl-contact-item__icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </span>
+            <div class="fl-contact-item__body">
+              <dt class="ds-type-caption text-body-secondary fw-normal">پست الکترونیک پشتیبانی</dt>
+              <dd class="mb-0">
+                <a class="fl-contact-item__link ds-numeric" href="mailto:support@finlares.ir">
+                  <bdi dir="ltr" lang="en">support&#64;finlares.ir</bdi>
+                </a>
+              </dd>
+            </div>
+          </div>
+
+          <div class="fl-contact-item">
+            <span class="fl-contact-item__icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                <path d="M10 6h4" />
+                <path d="M10 10h4" />
+                <path d="M10 14h4" />
+              </svg>
+            </span>
+            <div class="fl-contact-item__body">
+              <dt class="ds-type-caption text-body-secondary fw-normal">همکاری سازمانی</dt>
+              <dd class="mb-0">
+                <a class="fl-contact-item__link ds-numeric" href="mailto:b2b@finlares.ir">
+                  <bdi dir="ltr" lang="en">b2b&#64;finlares.ir</bdi>
+                </a>
+              </dd>
+            </div>
+          </div>
+
+          <div class="fl-contact-item">
+            <span class="fl-contact-item__icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </span>
+            <div class="fl-contact-item__body">
+              <dt class="ds-type-caption text-body-secondary fw-normal">ساعات پاسخ‌گویی</dt>
+              <dd class="ds-type-body-sm mb-0">شنبه تا چهارشنبه، ۹ تا ۱۷</dd>
+            </div>
+          </div>
+        </dl>
       </aside>
     </div>
   </div>

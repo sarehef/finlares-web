@@ -13,6 +13,7 @@ const EMPTY_CONTACT: ContactDraft = {
 @Component({
   selector: 'app-contact-page',
   templateUrl: './contact-page.html',
+  styleUrl: './contact-page.scss',
 })
 export default class ContactPage {
   protected readonly draft = signal<ContactDraft>(EMPTY_CONTACT);
