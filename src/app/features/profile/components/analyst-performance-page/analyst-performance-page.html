@@ -1,0 +1,79 @@
+<div class="d-flex flex-column gap-4">
+  <header class="fl-glass-card d-flex flex-column gap-1">
+    <h1 class="ds-type-h3 mb-0">عملکرد و اعتبار تحلیلگر</h1>
+    <p class="ds-type-body-sm text-body-secondary mb-0">
+      خلاصه شفاف شاخص‌های ارزیابی بر اساس کل تاریخچه سیگنال‌های ثبت‌شده.
+    </p>
+  </header>
+
+  <section class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3" aria-label="شاخص‌های اعتبار">
+    <div class="col">
+      <article class="fl-glass-card h-100 d-flex flex-column gap-1">
+        <span class="ds-type-caption text-body-secondary">نرخ موفقیت</span>
+        <span class="fl-kpi-value ds-numeric">{{ store.analystMetrics().winRatePercent | faNumber }}٪</span>
+      </article>
+    </div>
+    <div class="col">
+      <article class="fl-glass-card h-100 d-flex flex-column gap-1">
+        <span class="ds-type-caption text-body-secondary">امتیاز فین‌لارس</span>
+        <span class="fl-kpi-value ds-numeric">{{ store.analystMetrics().finlaresScore | faNumber }} / ۱۰۰</span>
+      </article>
+    </div>
+    <div class="col">
+      <article class="fl-glass-card h-100 d-flex flex-column gap-1">
+        <span class="ds-type-caption text-body-secondary">حداکثر افت سرمایه</span>
+        <span class="fl-kpi-value ds-numeric" dir="ltr">−{{ store.analystMetrics().maxDrawdownPercent | faNumber }}٪</span>
+      </article>
+    </div>
+    <div class="col">
+      <article class="fl-glass-card h-100 d-flex flex-column gap-1">
+        <span class="ds-type-caption text-body-secondary">تعداد دنبال‌کنندگان</span>
+        <span class="fl-kpi-value ds-numeric">{{ store.analystMetrics().followersCount | faNumber }}</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="fl-glass-card d-flex flex-column gap-3" aria-labelledby="breakdown-title">
+    <h2 id="breakdown-title" class="ds-type-h5 mb-0">تفکیک نتایج سیگنال‌ها</h2>
+
+    <div class="d-flex flex-column gap-2">
+      <div class="d-flex justify-content-between ds-type-body-sm">
+        <span>موفق</span>
+        <span class="ds-numeric">{{ store.analystMetrics().successfulCount | faNumber }} ({{ ratioPct(store.analystMetrics().successfulCount) | faNumber }}٪)</span>
+      </div>
+      <div class="progress" style="height: 0.5rem;">
+        <div class="progress-bar bg-success" [style.width.%]="ratioPct(store.analystMetrics().successfulCount)"></div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-column gap-2">
+      <div class="d-flex justify-content-between ds-type-body-sm">
+        <span>ناموفق</span>
+        <span class="ds-numeric">{{ store.analystMetrics().failedCount | faNumber }} ({{ ratioPct(store.analystMetrics().failedCount) | faNumber }}٪)</span>
+      </div>
+      <div class="progress" style="height: 0.5rem;">
+        <div class="progress-bar bg-danger" [style.width.%]="ratioPct(store.analystMetrics().failedCount)"></div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-column gap-2">
+      <div class="d-flex justify-content-between ds-type-body-sm">
+        <span>اصلاح‌شده</span>
+        <span class="ds-numeric">{{ store.analystMetrics().modifiedCount | faNumber }} ({{ ratioPct(store.analystMetrics().modifiedCount) | faNumber }}٪)</span>
+      </div>
+      <div class="progress" style="height: 0.5rem;">
+        <div class="progress-bar bg-warning" [style.width.%]="ratioPct(store.analystMetrics().modifiedCount)"></div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-column gap-2">
+      <div class="d-flex justify-content-between ds-type-body-sm">
+        <span>لغوشده</span>
+        <span class="ds-numeric">{{ store.analystMetrics().canceledCount | faNumber }} ({{ ratioPct(store.analystMetrics().canceledCount) | faNumber }}٪)</span>
+      </div>
+      <div class="progress" style="height: 0.5rem;">
+        <div class="progress-bar bg-secondary" [style.width.%]="ratioPct(store.analystMetrics().canceledCount)"></div>
+      </div>
+    </div>
+  </section>
+</div>

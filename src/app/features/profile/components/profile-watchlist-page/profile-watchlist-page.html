@@ -1,0 +1,70 @@
+<div class="d-flex flex-column gap-4">
+  <header class="fl-glass-card d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+    <div class="d-flex flex-column gap-1">
+      <h1 class="ds-type-h3 mb-0">تحلیلگران دنبال‌شده</h1>
+      <p class="ds-type-body-sm text-body-secondary mb-0">
+        فهرست تحلیلگران منتخب شما و تنظیم هشدارهای انتشار سیگنال جدید.
+      </p>
+    </div>
+    <a class="btn btn-outline-primary btn-sm text-nowrap" routerLink="/analysts">مشاهده همه تحلیلگران</a>
+  </header>
+
+  @if (store.followedAnalysts().length > 0) {
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+      @for (analyst of store.followedAnalysts(); track analyst.id) {
+        <div class="col">
+          <article class="fl-glass-card h-100 d-flex flex-column gap-3">
+            <div class="d-flex align-items-center justify-content-between gap-3">
+              <div class="d-flex align-items-center gap-3">
+                <span class="fl-meta-tag fl-meta-tag--gold">{{ analyst.initials }}</span>
+                <div>
+                  <h2 class="ds-type-h6 mb-0">{{ analyst.name }}</h2>
+                  <span class="ds-type-caption text-body-secondary ds-numeric">
+                    نرخ موفقیت: {{ analyst.winRatePercent | faNumber }}٪
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-sm"
+                [class.btn-outline-primary]="analyst.alertsEnabled"
+                [class.btn-outline-secondary]="!analyst.alertsEnabled"
+                (click)="store.toggleAnalystAlert(analyst.id)"
+              >
+                {{ analyst.alertsEnabled ? 'اعلان فعال' : 'اعلان خاموش' }}
+              </button>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              @for (market of analyst.markets; track market) {
+                <span class="fl-meta-tag">{{ market }}</span>
+              }
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-auto pt-2">
+              <a class="btn btn-primary btn-sm" [routerLink]="['/analysts', analyst.id]">
+                مشاهده پروفایل
+              </a>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm"
+                (click)="store.unfollowAnalyst(analyst.id)"
+              >
+                لغو دنبال‌کردن
+              </button>
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  } @else {
+    <app-empty-state
+      title="هیچ تحلیلگری در فهرست دنبال‌شده‌ها نیست"
+      description="برای پیگیری عملکرد و دریافت اعلان، تحلیلگران مورد علاقه خود را از بازارکده دنبال کنید."
+    >
+      <a emptyStateActions class="btn btn-primary btn-sm" routerLink="/analysts">
+        کاوش در تحلیلگران
+      </a>
+    </app-empty-state>
+  }
+</div>

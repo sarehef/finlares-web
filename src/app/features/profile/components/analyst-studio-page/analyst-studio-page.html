@@ -1,0 +1,121 @@
+<div class="d-flex flex-column gap-4">
+  <header class="fl-glass-card d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+    <div class="d-flex flex-column gap-1">
+      <h1 class="ds-type-h3 mb-0">میز کار و انتشار سیگنال</h1>
+      <p class="ds-type-body-sm text-body-secondary mb-0">
+        ثبت سناریوی جدید با محاسبه خودکار نسبت ریسک به ریوارد و ذخیره در تاریخچه محلی.
+      </p>
+    </div>
+    <a class="btn btn-outline-primary btn-sm text-nowrap" routerLink="/profile/my-signals">
+      مشاهده تاریخچه سیگنال‌ها
+    </a>
+  </header>
+
+  <app-disclaimer-banner
+    badge="حالت پیش‌نمایش محلی"
+    message="در نسخه نهایی، سیگنال‌های ثبت‌شده تغییرناپذیر و دارای مهر زمانی هستند و امکان حذف آن‌ها وجود ندارد."
+    tone="warning"
+  />
+
+  <div class="row g-4">
+    <div class="col-12 col-xl-8">
+      <form class="fl-glass-card d-flex flex-column gap-3" [formGroup]="form" (ngSubmit)="publish()" novalidate>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6">
+            <label class="form-label ds-type-label" for="studio-symbol">نماد</label>
+            <input id="studio-symbol" type="text" class="form-control" dir="ltr" formControlName="symbol" />
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label ds-type-label" for="studio-symbol-name">نام نماد</label>
+            <input id="studio-symbol-name" type="text" class="form-control" formControlName="symbolName" />
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label ds-type-label" for="studio-market">بازار</label>
+            <select id="studio-market" class="form-select" formControlName="market">
+              <option value="فلزات جهانی">فلزات جهانی</option>
+              <option value="فارکس">فارکس</option>
+              <option value="بورس">بورس</option>
+              <option value="طلای آنلاین">طلای آنلاین</option>
+              <option value="رمزارز">رمزارز</option>
+            </select>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label ds-type-label" for="studio-direction">جهت</label>
+            <select id="studio-direction" class="form-select" formControlName="direction">
+              <option value="buy">خرید</option>
+              <option value="sell">فروش</option>
+              <option value="neutral">خنثی</option>
+            </select>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label ds-type-label" for="studio-target-price">حد سود (سطح قیمت)</label>
+            <input id="studio-target-price" type="text" class="form-control" formControlName="targetPrice" />
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label ds-type-label" for="studio-stop-price">حد ضرر (سطح قیمت)</label>
+            <input id="studio-stop-price" type="text" class="form-control" formControlName="stopPrice" />
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label ds-type-label" for="studio-tp-pct">درصد هدف سود (%)</label>
+            <input id="studio-tp-pct" type="number" step="0.1" class="form-control" dir="ltr" formControlName="takeProfitPct" />
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label ds-type-label" for="studio-sl-pct">درصد حد ضرر (%)</label>
+            <input id="studio-sl-pct" type="number" step="0.1" class="form-control" dir="ltr" formControlName="stopLossPct" />
+          </div>
+          <div class="col-12">
+            <label class="form-label ds-type-label" for="studio-note">یادداشت تحلیلی اولیه</label>
+            <textarea
+              id="studio-note"
+              rows="3"
+              class="form-control"
+              placeholder="شرح منطق ورود، محدوده مرجع و شرایط ابطال سناریو..."
+              formControlName="originalNote"
+              [class.is-invalid]="form.controls.originalNote.touched && form.controls.originalNote.invalid"
+            ></textarea>
+            @if (form.controls.originalNote.touched && form.controls.originalNote.invalid) {
+              <div class="invalid-feedback">یادداشت تحلیلی باید حداقل ۸ نویسه باشد.</div>
+            }
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end pt-2">
+          <button type="submit" class="btn btn-primary px-4">ثبت سیگنال جدید</button>
+        </div>
+
+        @if (publishedId(); as id) {
+          <div class="fl-audit-rule fl-audit-rule--success ds-type-body-sm text-body-secondary" role="status">
+            سیگنال با شناسه <span lang="en" dir="ltr">{{ id }}</span> ثبت شد و در تاریخچه قابل مشاهده است.
+          </div>
+        }
+      </form>
+    </div>
+
+    <div class="col-12 col-xl-4">
+      <aside class="fl-glass-card d-flex flex-column gap-3" aria-label="پیش‌نمایش کارت سیگنال">
+        <div class="d-flex align-items-center justify-content-between">
+          <span class="ds-type-label text-body-secondary">پیش‌نمایش زنده</span>
+          <span class="fl-meta-tag fl-meta-tag--gold">
+            {{ directionLabels[form.controls.direction.value] }}
+          </span>
+        </div>
+
+        <div>
+          <p class="ds-type-h4 mb-1" dir="ltr">{{ form.controls.symbol.value || '—' }}</p>
+          <span class="ds-type-caption text-body-secondary">{{ form.controls.market.value }}</span>
+        </div>
+
+        <div class="d-flex flex-column gap-2 pt-2 border-top border-secondary-subtle ds-type-body-sm">
+          <div class="d-flex justify-content-between">
+            <span class="text-body-secondary">حد سود / حد ضرر</span>
+            <span class="ds-numeric">{{ form.controls.targetPrice.value }} / {{ form.controls.stopPrice.value }}</span>
+          </div>
+          <div class="d-flex justify-content-between">
+            <span class="text-body-secondary">نسبت سود به زیان</span>
+            <span class="ds-numeric fw-bold">{{ riskReward() | faNumber }}</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>

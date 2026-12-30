@@ -1,0 +1,51 @@
+<div class="d-flex flex-column gap-4">
+  <header class="fl-glass-card d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+    <div class="d-flex flex-column gap-1">
+      <h1 class="ds-type-h3 mb-0">اشتراک و فاکتورها</h1>
+      <p class="ds-type-body-sm text-body-secondary mb-0">
+        وضعیت طرح فعلی حساب و تاریخچه صورت‌حساب‌های نمایشی.
+      </p>
+    </div>
+    <span class="fl-meta-tag fl-meta-tag--gold">طرح فعلی: اشتراک استاندارد</span>
+  </header>
+
+  <section class="fl-glass-card d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+    <div class="d-flex flex-column gap-1">
+      <h2 class="ds-type-h5 mb-0">نیاز به دسترسی سازمانی یا API اختصاصی دارید؟</h2>
+      <p class="ds-type-body-sm text-body-secondary mb-0">
+        برای نهادهای مالی، صندوق‌ها و تیم‌های سرمایه‌گذاری، راهکارهای سفارشی <span lang="en" dir="ltr">B2B API</span> ارائه می‌شود.
+      </p>
+    </div>
+    <a class="btn btn-outline-primary btn-sm text-nowrap" routerLink="/b2b">مشاهده خدمات سازمانی</a>
+  </section>
+
+  <section class="d-flex flex-column gap-3" aria-labelledby="invoices-title">
+    <h2 id="invoices-title" class="ds-type-h5 mb-0">تاریخچه فاکتورها (نمایشی)</h2>
+    <div class="table-responsive" tabindex="0">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col">شماره فاکتور</th>
+            <th scope="col">تاریخ</th>
+            <th scope="col">شرح</th>
+            <th scope="col">مبلغ (تومان)</th>
+            <th scope="col">وضعیت</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (inv of store.invoices; track inv.id) {
+            <tr>
+              <td><span lang="en" dir="ltr">{{ inv.id }}</span></td>
+              <td>{{ inv.dateLabel }}</td>
+              <td>{{ inv.planName }}</td>
+              <td class="ds-numeric">{{ formatAmount(inv.amountToman) }}</td>
+              <td>
+                <span class="fl-meta-tag">پرداخت‌شده</span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

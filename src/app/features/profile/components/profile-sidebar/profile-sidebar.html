@@ -1,0 +1,136 @@
+<div class="fl-profile-sidebar" [attr.data-role]="store.role()">
+  <div class="fl-profile-sidebar__top">
+    <!-- Identity Header -->
+    <div class="fl-profile-sidebar__identity">
+      <div class="fl-profile-sidebar__avatar" [class.fl-profile-sidebar__avatar--gold]="store.role() === 'analyst'">
+        @if (store.role() === 'analyst') {
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 20a7 7 0 0 1 14 0"/>
+            <path d="m16 11 1.5 1.5L21 9"/>
+          </svg>
+        } @else {
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>
+          </svg>
+        }
+        <span
+          class="fl-profile-sidebar__status-dot"
+          [class.fl-profile-sidebar__status-dot--gold]="store.role() === 'analyst'"
+          aria-hidden="true"
+        ></span>
+      </div>
+      <div class="fl-profile-sidebar__identity-meta">
+        <span class="fl-profile-sidebar__name">{{ store.activeAccount().displayName }}</span>
+        <span
+          class="fl-profile-sidebar__badge"
+          [class.fl-profile-sidebar__badge--gold]="store.role() === 'analyst'"
+        >
+          {{ store.activeAccount().roleBadge }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Role Switcher -->
+    <div
+      class="fl-role-switcher"
+      role="group"
+      aria-label="تغییر حالت نمایش نقش"
+    >
+      <button
+        type="button"
+        class="fl-role-switcher__btn"
+        [class.is-active]="store.role() === 'user'"
+        [attr.aria-pressed]="store.role() === 'user'"
+        (click)="switchRole('user')"
+      >
+        @if (store.role() === 'user') {
+          <span class="fl-role-switcher__dot" aria-hidden="true"></span>
+        }
+        <span>کاربر</span>
+      </button>
+      <button
+        type="button"
+        class="fl-role-switcher__btn fl-role-switcher__btn--analyst"
+        [class.is-active]="store.role() === 'analyst'"
+        [attr.aria-pressed]="store.role() === 'analyst'"
+        (click)="switchRole('analyst')"
+      >
+        @if (store.role() === 'analyst') {
+          <span class="fl-role-switcher__dot fl-role-switcher__dot--gold" aria-hidden="true"></span>
+        }
+        <span>تحلیلگر</span>
+      </button>
+    </div>
+
+    <div class="fl-profile-sidebar__divider" aria-hidden="true"></div>
+
+    <!-- Role-aware Navigation Sections -->
+    <nav class="fl-profile-sidebar__nav" aria-label="منوی پنل حساب کاربری">
+      @for (section of store.navSections(); track section.id) {
+        <div class="fl-profile-sidebar__section">
+          <span class="fl-profile-sidebar__section-title">{{ section.title }}</span>
+          <ul class="list-unstyled d-flex flex-column gap-1 mb-0">
+            @for (item of section.items; track item.route) {
+              <li>
+                <a
+                  class="fl-profile-sidebar__link"
+                  [routerLink]="item.route"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: !!item.exact }"
+                  ariaCurrentWhenActive="page"
+                  (click)="navigated.emit()"
+                >
+                  <span class="fl-profile-sidebar__link-start">
+                    @switch (item.icon) {
+                      @case ('grid') {
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                      }
+                      @case ('user') {
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      }
+                      @case ('bell') {
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                      }
+                      @case ('shield') {
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+                      }
+                      @case ('cart') {
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                      }
+                      @case ('star') {
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      }
+                      @case ('card') {
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                      }
+                      @case ('studio') {
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                      }
+                      @case ('history') {
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+                      }
+                      @case ('chart') {
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                      }
+                      @case ('wallet') {
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+                      }
+                    }
+                    <span>{{ item.label }}</span>
+                  </span>
+                  @if (item.badgeKey === 'cartCount' && cart.count() > 0) {
+                    <span class="fl-profile-sidebar__count ds-numeric">
+                      {{ cart.count() | faNumber }}
+                    </span>
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </nav>
+  </div>
+</div>

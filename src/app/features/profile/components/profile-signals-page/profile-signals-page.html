@@ -1,0 +1,50 @@
+<div class="d-flex flex-column gap-4">
+  <header class="fl-glass-card d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+    <div class="d-flex flex-column gap-1">
+      <h1 class="ds-type-h3 mb-0">سیگنال‌ها و سبد خرید</h1>
+      <p class="ds-type-body-sm text-body-secondary mb-0">
+        موارد انتخاب‌شده از بازارکده سیگنال و آماده بررسی نهایی ({{ cart.count() | faNumber }} مورد).
+      </p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-outline-primary btn-sm" routerLink="/analysts">بازارکده سیگنال</a>
+      <a class="btn btn-primary btn-sm" routerLink="/cart">مشاهده سبد خرید</a>
+    </div>
+  </header>
+
+  @if (cart.items().length > 0) {
+    <div class="fl-glass-card d-flex flex-column gap-3">
+      @for (item of cart.items(); track item.id) {
+        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3 pb-3 border-bottom border-secondary-subtle">
+          <div class="d-flex flex-column gap-1">
+            <span class="fw-semibold">{{ item.title }}</span>
+            <div class="d-flex flex-wrap gap-2 ds-type-caption text-body-secondary">
+              @if (item.subtitle) {
+                <span>{{ item.subtitle }}</span>
+              }
+              @if (item.meta) {
+                <span lang="en" dir="ltr">{{ item.meta }}</span>
+              }
+            </div>
+          </div>
+          <button
+            type="button"
+            class="btn btn-outline-secondary btn-sm"
+            (click)="cart.remove(item.id)"
+          >
+            حذف از سبد
+          </button>
+        </div>
+      }
+    </div>
+  } @else {
+    <app-empty-state
+      title="سبد سیگنال‌های شما خالی است"
+      description="برای انتخاب و بررسی سیگنال‌های تاییدشده، به بازارکده سیگنال مراجعه کنید."
+    >
+      <a emptyStateActions class="btn btn-primary btn-sm" routerLink="/analysts">
+        ورود به بازارکده سیگنال
+      </a>
+    </app-empty-state>
+  }
+</div>

@@ -1,0 +1,96 @@
+<div class="d-flex flex-column gap-4">
+  <header class="fl-glass-card d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+    <div class="d-flex flex-column gap-1">
+      <h1 class="ds-type-h3 mb-0">اطلاعات حساب و هویت</h1>
+      <p class="ds-type-body-sm text-body-secondary mb-0">
+        مشخصات فردی، اطلاعات تماس و وضعیت تایید حساب شما در فین‌لارس.
+      </p>
+    </div>
+    <span class="fl-meta-tag" [class.fl-meta-tag--gold]="store.role() === 'analyst'">
+      <span class="fl-status-dot" [class.fl-status-dot--gold]="store.role() === 'analyst'" aria-hidden="true"></span>
+      <span>وضعیت تایید: {{ store.activeAccount().verified ? 'تاییدشده (نمایشی)' : 'در انتظار' }}</span>
+    </span>
+  </header>
+
+  <section class="fl-glass-card" aria-label="فرم ویرایش اطلاعات حساب">
+    <form class="d-flex flex-column gap-4" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <label class="form-label ds-type-label" for="account-display-name">نام نمایشی</label>
+          <input
+            id="account-display-name"
+            type="text"
+            class="form-control"
+            formControlName="displayName"
+            [class.is-invalid]="form.controls.displayName.touched && form.controls.displayName.invalid"
+          />
+          @if (form.controls.displayName.touched && form.controls.displayName.invalid) {
+            <div class="invalid-feedback">لطفاً نام نمایشی معتبر وارد کنید.</div>
+          }
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label ds-type-label" for="account-specialty">عنوان / نقش</label>
+          <input
+            id="account-specialty"
+            type="text"
+            class="form-control"
+            formControlName="specialtyTitle"
+          />
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label ds-type-label" for="account-email">ایمیل</label>
+          <input
+            id="account-email"
+            type="email"
+            class="form-control"
+            dir="ltr"
+            formControlName="email"
+            [class.is-invalid]="form.controls.email.touched && form.controls.email.invalid"
+          />
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <div class="invalid-feedback">نشانی ایمیل معتبر نیست.</div>
+          }
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label ds-type-label" for="account-phone">شماره تماس</label>
+          <input
+            id="account-phone"
+            type="tel"
+            class="form-control"
+            dir="ltr"
+            formControlName="phone"
+          />
+        </div>
+
+        <div class="col-12">
+          <label class="form-label ds-type-label" for="account-bio">معرفی کوتاه</label>
+          <textarea
+            id="account-bio"
+            rows="3"
+            class="form-control"
+            formControlName="bio"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="ds-type-caption text-body-secondary">بازارهای فعال:</span>
+          @for (market of store.activeAccount().markets; track market) {
+            <span class="fl-meta-tag">{{ market }}</span>
+          }
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm px-4">ذخیره تغییرات</button>
+      </div>
+
+      @if (savedMessage(); as msg) {
+        <div class="fl-audit-rule fl-audit-rule--success ds-type-body-sm text-body-secondary" role="status">
+          {{ msg }}
+        </div>
+      }
+    </form>
+  </section>
+</div>

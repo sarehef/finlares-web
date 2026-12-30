@@ -1,0 +1,60 @@
+<div class="d-flex flex-column gap-4">
+  <header class="fl-glass-card d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+    <div class="d-flex flex-column gap-1">
+      <h1 class="ds-type-h3 mb-0">درآمد و تسویه‌حساب</h1>
+      <p class="ds-type-body-sm text-body-secondary mb-0">
+        برآورد نمایشی درآمد حاصل از بازارکده سیگنال و تاریخچه تسویه‌ها (بدون پرداخت واقعی).
+      </p>
+    </div>
+    <span class="fl-meta-tag fl-meta-tag--gold">مبالغ نمایشی</span>
+  </header>
+
+  <section class="row row-cols-1 row-cols-md-2 g-3" aria-label="خلاصه درآمد">
+    <div class="col">
+      <article class="fl-glass-card h-100 d-flex flex-column gap-1">
+        <span class="ds-type-caption text-body-secondary">درآمد تخمینی کل</span>
+        <span class="fl-kpi-value ds-numeric">
+          {{ formatAmount(store.analystMetrics().estimatedEarningsToman) }} تومان
+        </span>
+      </article>
+    </div>
+    <div class="col">
+      <article class="fl-glass-card h-100 d-flex flex-column gap-1">
+        <span class="ds-type-caption text-body-secondary">در انتظار تسویه (نمایشی)</span>
+        <span class="fl-kpi-value ds-numeric">{{ formatAmount(7200000) }} تومان</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="d-flex flex-column gap-3" aria-labelledby="settlements-title">
+    <h2 id="settlements-title" class="ds-type-h5 mb-0">تاریخچه تسویه‌حساب</h2>
+    <div class="table-responsive" tabindex="0">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col">شناسه</th>
+            <th scope="col">تاریخ</th>
+            <th scope="col">شرح</th>
+            <th scope="col">مبلغ (تومان)</th>
+            <th scope="col">وضعیت</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of store.earningsHistory; track item.id) {
+            <tr>
+              <td><span lang="en" dir="ltr">{{ item.id }}</span></td>
+              <td>{{ item.dateLabel }}</td>
+              <td>{{ item.description }}</td>
+              <td class="ds-numeric">{{ formatAmount(item.amountToman) }}</td>
+              <td>
+                <span class="fl-meta-tag" [class.fl-meta-tag--gold]="item.status === 'pending'">
+                  {{ item.status === 'settled' ? 'تسویه‌شده' : 'در انتظار' }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

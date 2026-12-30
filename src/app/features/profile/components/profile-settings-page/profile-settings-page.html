@@ -1,0 +1,51 @@
+<div class="d-flex flex-column gap-4">
+  <header class="fl-glass-card d-flex flex-column gap-1">
+    <h1 class="ds-type-h3 mb-0">تنظیمات و اعلان‌ها</h1>
+    <p class="ds-type-body-sm text-body-secondary mb-0">
+      مدیریت روش‌های دریافت هشدار، تنظیمات امنیتی و بازنشانی داده‌های نمایشی.
+    </p>
+  </header>
+
+  <section class="fl-glass-card d-flex flex-column" aria-labelledby="notif-title">
+    <h2 id="notif-title" class="ds-type-h5 mb-3">ترجیحات اعلان</h2>
+
+    @for (item of preferenceItems; track item.id; let last = $last) {
+      <div class="fl-pref-row" [class.fl-pref-row--bordered]="!last">
+        <div class="fl-pref-row__meta">
+          <span class="fl-pref-row__title" [id]="item.id">{{ item.title }}</span>
+          <span class="ds-type-caption text-body-secondary">{{ item.description }}</span>
+        </div>
+
+        <button
+          type="button"
+          class="fl-switch"
+          role="switch"
+          [attr.aria-checked]="isEnabled(item.key)"
+          [attr.aria-labelledby]="item.id"
+          [class.is-on]="isEnabled(item.key)"
+          (click)="togglePreference(item.key)"
+        >
+          <span class="fl-switch__thumb" aria-hidden="true"></span>
+        </button>
+      </div>
+    }
+
+    @if (feedback(); as msg) {
+      <div class="fl-audit-rule fl-audit-rule--success ds-type-body-sm text-body-secondary mt-3" role="status">
+        {{ msg }}
+      </div>
+    }
+  </section>
+
+  <section class="fl-glass-card d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+    <div class="d-flex flex-column gap-1">
+      <h2 class="ds-type-h5 mb-0">بازنشانی داده‌های محلی</h2>
+      <p class="ds-type-body-sm text-body-secondary mb-0">
+        بازگردانی پروفایل ریسک، سبد خرید و سیگنال‌های نمایشی ذخیره‌شده در مرورگر به وضعیت اولیه.
+      </p>
+    </div>
+    <button type="button" class="btn btn-outline-secondary btn-sm text-nowrap" (click)="resetLocalData()">
+      بازنشانی به پیش‌فرض
+    </button>
+  </section>
+</div>

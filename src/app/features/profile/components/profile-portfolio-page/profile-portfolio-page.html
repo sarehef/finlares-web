@@ -1,0 +1,52 @@
+<div class="d-flex flex-column gap-4">
+  <header class="fl-glass-card d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+    <div class="d-flex flex-column gap-1">
+      <h1 class="ds-type-h3 mb-0">پروفایل ریسک و سبد سرمایه‌گذاری</h1>
+      <p class="ds-type-body-sm text-body-secondary mb-0">
+        نتیجه آخرین ارزیابی ریسک شما و دسترسی مستقیم به داشبورد ترکیب دارایی‌ها.
+      </p>
+    </div>
+    <a class="btn btn-primary btn-sm text-nowrap" routerLink="/portfolio">ورود به سبد سرمایه‌گذاری</a>
+  </header>
+
+  @if (savedProfile(); as profile) {
+    <section class="row row-cols-1 row-cols-md-3 g-3" aria-label="خلاصه پروفایل ریسک">
+      <div class="col">
+        <article class="fl-glass-card h-100 d-flex flex-column gap-2">
+          <span class="ds-type-caption text-body-secondary">سطح ریسک فعلی</span>
+          <span class="fl-kpi-value">{{ profileLabel() }}</span>
+        </article>
+      </div>
+      <div class="col">
+        <article class="fl-glass-card h-100 d-flex flex-column gap-2">
+          <span class="ds-type-caption text-body-secondary">امتیاز ثبت‌شده</span>
+          <span class="fl-kpi-value ds-numeric">
+            {{ profile.score | faNumber }} / {{ profile.maxScore | faNumber }}
+          </span>
+        </article>
+      </div>
+      <div class="col">
+        <article class="fl-glass-card h-100 d-flex flex-column gap-2">
+          <span class="ds-type-caption text-body-secondary">آخرین به‌روزرسانی</span>
+          <span class="ds-type-body fw-medium">{{ completedAtLabel() }}</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="fl-glass-card fl-audit-rule d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+      <p class="ds-type-body-sm text-body-secondary mb-0">
+        در صورت تغییر افق زمانی یا میزان تحمل نوسان، می‌توانید پرسشنامه ریسک‌سنجی را مجدداً تکمیل کنید.
+      </p>
+      <a class="btn btn-outline-primary btn-sm text-nowrap" routerLink="/risk-assessment">بازآزمایی ریسک</a>
+    </section>
+  } @else {
+    <app-empty-state
+      title="هنوز پروفایل ریسکی ثبت نشده است"
+      description="برای دریافت پیشنهاد ترکیب دارایی‌های متناسب با تحمل ریسک خود، پرسشنامه کوتاه ریسک‌سنجی را تکمیل کنید."
+    >
+      <a emptyStateActions class="btn btn-primary btn-sm" routerLink="/risk-assessment">
+        شروع ارزیابی ریسک
+      </a>
+    </app-empty-state>
+  }
+</div>

@@ -1,0 +1,44 @@
+<div class="fl-profile-shell">
+  <!-- Mobile Drawer Trigger -->
+  <div class="fl-profile-shell__mobile-bar d-lg-none">
+    <button
+      type="button"
+      class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-2"
+      [attr.aria-expanded]="drawerOpen()"
+      aria-controls="profile-sidebar-panel"
+      (click)="toggleDrawer()"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" x2="20" y1="6" y2="6"/>
+        <line x1="4" x2="20" y1="12" y2="12"/>
+        <line x1="4" x2="20" y1="18" y2="18"/>
+      </svg>
+      <span>منوی حساب</span>
+    </button>
+    <span class="fl-profile-shell__route-pill" lang="en" dir="ltr">{{ currentPath() }}</span>
+  </div>
+
+  <!-- Sidebar (Desktop sticky inline-start, Mobile collapsible/off-canvas) -->
+  <aside
+    id="profile-sidebar-panel"
+    class="fl-profile-shell__sidebar"
+    [class.is-open]="drawerOpen()"
+    aria-label="ناوبری پنل پروفایل"
+  >
+    <app-profile-sidebar (navigated)="closeDrawer()" />
+  </aside>
+
+  @if (drawerOpen()) {
+    <button
+      type="button"
+      class="fl-profile-shell__backdrop d-lg-none"
+      aria-label="بستن منوی حساب"
+      (click)="closeDrawer()"
+    ></button>
+  }
+
+  <!-- Main Workspace Area -->
+  <div class="fl-profile-shell__content">
+    <router-outlet />
+  </div>
+</div>
