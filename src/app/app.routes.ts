@@ -1,10 +1,17 @@
 import { Routes } from '@angular/router';
 
+import { authGuard, guestGuard } from './core/auth/auth.guard';
+
 export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
     loadChildren: () => import('./features/home/home.routes'),
+  },
+  {
+    path: 'auth',
+    canActivate: [guestGuard],
+    loadChildren: () => import('./features/auth/auth.routes'),
   },
   {
     path: 'analysts',
@@ -36,6 +43,7 @@ export const routes: Routes = [
   },
   {
     path: 'profile',
+    canActivate: [authGuard],
     loadChildren: () => import('./features/profile/profile.routes'),
   },
   {

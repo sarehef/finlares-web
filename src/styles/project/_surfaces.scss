@@ -286,9 +286,10 @@ a.fl-glass-card:hover,
     padding-block: ds.space(10) ds.space(20);
   }
 
-  // Remove top vertical padding only when a full-bleed hero banner is present
-  // so the banner sits flush against the sticky header without affecting other pages.
-  &:has(.fl-hero--fullbleed) {
+  // Remove top vertical padding only when a full-bleed hero banner or auth stage is present
+  // so it sits flush against the sticky header without affecting other pages.
+  &:has(.fl-hero--fullbleed),
+  &:has(.fl-auth-stage) {
     padding-block-start: 0;
   }
 }

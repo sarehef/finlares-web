@@ -1,5 +1,6 @@
 import { DOCUMENT, Service, computed, inject, signal } from '@angular/core';
 
+import { AuthStore } from '../../../core/auth/auth-store';
 import {
   ANALYST_NAV_SECTION,
   AccountInfo,
@@ -36,6 +37,7 @@ function isProfileRole(value: unknown): value is ProfileRole {
 export class ProfileStore {
   private readonly window = inject(DOCUMENT).defaultView;
   private readonly mockData = inject(ProfileMockData);
+  private readonly auth = inject(AuthStore);
 
   readonly role = signal<ProfileRole>(this.readRole());
 
@@ -43,7 +45,24 @@ export class ProfileStore {
     this.mockData.defaultAccounts,
   );
 
-  readonly activeAccount = computed<AccountInfo>(() => this.accounts()[this.role()]);
+  readonly activeAccount = computed<AccountInfo>(() => {
+    const base = this.accounts()[this.role()];
+    const session = this.auth.currentUser();
+    if (!session) return base;
+    const isEmail = session.identifier.includes('@');
+    const words = session.displayName.split(/\s+/).filter(Boolean);
+    const initials =
+      words.length >= 2
+        ? `${words[0][0]}\u200C${words[1][0]}`
+        : session.displayName.slice(0, 2);
+    return {
+      ...base,
+      displayName: session.displayName,
+      initials,
+      email: isEmail ? session.identifier : base.email,
+      phone: isEmail ? base.phone : session.identifier,
+    };
+  });
 
   readonly navSections = computed<readonly ProfileNavSection[]>(() => [
     COMMON_NAV_SECTION,
