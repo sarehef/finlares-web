@@ -97,14 +97,14 @@
 }
 
 .fl-hero__word--left {
-  padding-right: clamp(0.45rem, 1.18vw, 1.0625rem);
+  padding-right: 0;
 }
 
 .fl-hero__word--right {
-  padding-left: clamp(0.45rem, 1.18vw, 1.0625rem);
+  padding-left: 0;
 }
 
-// Layer 2 & 3: Gold seam spine + 4 crisp featured hexagons above the overlays
+// Layer 2 & 3: 4 crisp featured hexagons above the overlays
 .fl-hero__stage {
   position: absolute;
   inset: 0;
@@ -116,23 +116,6 @@
 .fl-hero__item {
   position: absolute;
   margin: 0;
-}
-
-.fl-hero__item--spine {
-  inset-block: 0;
-  left: 50%;
-  width: 1.5px;
-  transform: translateX(-50%);
-  background-image: linear-gradient(180deg,
-      rgba(180, 154, 90, 0) 0%,
-      rgba(180, 154, 90, 0.26) 6%,
-      rgba(180, 154, 90, 0.86) 19%,
-      #b49a5a 31%,
-      #b49a5a 69%,
-      rgba(180, 154, 90, 0.86) 81%,
-      rgba(180, 154, 90, 0.26) 94%,
-      rgba(180, 154, 90, 0) 100%);
-  z-index: 3;
 }
 
 .fl-hero__featured-layer {

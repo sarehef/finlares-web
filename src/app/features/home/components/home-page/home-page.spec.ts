@@ -35,7 +35,7 @@ describe('HomePage', () => {
     expect(bgImg?.getAttribute('src')).toBe('assets/images/hero/h6-slide2-background-100x50.jpg');
     expect(bgImg?.getAttribute('fetchpriority')).toBe('high');
 
-    expect(hero?.querySelectorAll('.fl-hero__stage .fl-hero__item').length).toBe(5);
+    expect(hero?.querySelectorAll('.fl-hero__stage .fl-hero__item').length).toBe(4);
     expect(hero?.querySelectorAll('.fl-hero__stage img').length).toBe(4);
     expect(hero?.innerHTML).not.toContain('hero-crypto-laptop');
     expect(hero?.innerHTML).not.toContain('Crypto-Coin-and-Wallet');
