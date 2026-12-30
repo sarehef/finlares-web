@@ -51,6 +51,14 @@ export class AppShell {
     { label: 'تعرفه‌ها', path: '/pricing' },
     { label: 'درباره ما', path: '/about' },
     { label: 'تماس با ما', path: '/contact' },
+    {
+      label: 'سایر',
+      path: '/more',
+      children: [
+        { label: 'قوانین و مقررات', path: '/terms' },
+        { label: 'پشتیبانی', path: '/support' },
+      ],
+    },
   ];
 
   private readonly document = inject(DOCUMENT);

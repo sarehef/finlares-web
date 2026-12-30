@@ -65,6 +65,7 @@ describe('App', () => {
       { href: '/pricing', text: 'تعرفه‌ها', isDropdown: false },
       { href: '/about', text: 'درباره ما', isDropdown: false },
       { href: '/contact', text: 'تماس با ما', isDropdown: false },
+      { href: null, text: 'سایر', isDropdown: true },
     ]);
 
     const productsItem = compiled.querySelector<HTMLLIElement>(
@@ -134,6 +135,22 @@ describe('App', () => {
     } finally {
       vi.useRealTimers();
     }
+
+    const dropdowns = compiled.querySelectorAll<HTMLLIElement>(
+      'header .fl-top-nav > li.fl-nav-dropdown',
+    );
+    expect(dropdowns.length).toBe(2);
+
+    const moreLinks = Array.from(dropdowns[1].querySelectorAll('.fl-nav-dropdown__menu a.nav-link')).map(
+      (a) => ({
+        href: a.getAttribute('href'),
+        text: a.textContent?.trim(),
+      }),
+    );
+    expect(moreLinks).toEqual([
+      { href: '/terms', text: 'قوانین و مقررات' },
+      { href: '/support', text: 'پشتیبانی' },
+    ]);
 
     const cartBtn = compiled.querySelector<HTMLAnchorElement>(
       'header .app-header__end a.app-header__cart',

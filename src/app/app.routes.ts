@@ -55,6 +55,14 @@ export const routes: Routes = [
     loadChildren: () => import('./features/b2b/b2b.routes'),
   },
   {
+    path: 'terms',
+    loadChildren: () => import('./features/terms/terms.routes'),
+  },
+  {
+    path: 'support',
+    loadChildren: () => import('./features/support/support.routes'),
+  },
+  {
     path: '**',
     title: 'صفحه یافت نشد',
     loadComponent: () => import('./layout/not-found/not-found'),
