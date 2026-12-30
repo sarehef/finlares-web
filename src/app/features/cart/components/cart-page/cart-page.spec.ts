@@ -47,9 +47,19 @@ describe('CartPage', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
+    expect(el.querySelector('header')?.classList.contains('fl-brutalist-card')).toBe(false);
     expect(el.querySelectorAll('.fl-cart-row').length).toBe(2);
     expect(el.textContent).toContain('سیگنال آرش رادمنش');
     expect(el.textContent).toContain('سیگنال نیلوفر کریمی');
+
+    const paymentBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
+      b.textContent?.includes('انتقال به صفحه پرداخت'),
+    );
+    expect(paymentBtn).toBeTruthy();
+    paymentBtn!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(el.querySelector('[role="status"]')?.textContent).toContain('درگاه پرداخت');
 
     const removeButtons = el.querySelectorAll<HTMLButtonElement>('.fl-cart-remove-btn');
     removeButtons[0].click();

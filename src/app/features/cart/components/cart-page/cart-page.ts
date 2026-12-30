@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { CartItemKind, CartStore } from '../../../../core/services/cart-store';
@@ -25,8 +25,13 @@ export default class CartPage {
   protected readonly productCount = computed(
     () => this.cart.items().filter((item) => item.kind === 'product').length,
   );
+  protected readonly paymentNoticeVisible = signal(false);
 
   protected kindLabel(kind: CartItemKind): string {
     return KIND_LABELS[kind];
+  }
+
+  protected proceedToPayment(): void {
+    this.paymentNoticeVisible.set(true);
   }
 }
