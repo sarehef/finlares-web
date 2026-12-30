@@ -42,6 +42,7 @@ export default class PricingPage {
       title: `اشتراک ${plan.name} هوش سرمایه‌گذاری`,
       subtitle: `${plan.durationLabel} · ${FA_NUMBER.format(plan.totalPriceToman)} تومان`,
       meta: `SUB-${plan.id.toUpperCase()}`,
+      priceToman: plan.totalPriceToman,
     });
   }
 }

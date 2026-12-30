@@ -28,6 +28,7 @@ export interface AnalystSignalDto {
   readonly status: SignalStatus;
   readonly reference_level: string;
   readonly outcome_summary: string;
+  readonly price_toman: number;
   readonly original_note?: string;
   readonly modification_note?: string;
   readonly modified_at_iso?: string;
@@ -74,6 +75,7 @@ export interface AnalystSignal {
   readonly statusLabel: string;
   readonly referenceLevel: string;
   readonly outcomeSummary: string;
+  readonly priceToman: number;
   readonly originalNote: string | null;
   readonly modificationNote: string | null;
   readonly modifiedAtLabel: string | null;
@@ -163,6 +165,7 @@ export function toAnalystSignal(
     statusLabel: SIGNAL_STATUS_LABELS[dto.status],
     referenceLevel: dto.reference_level,
     outcomeSummary: dto.outcome_summary,
+    priceToman: dto.price_toman,
     originalNote: dto.original_note ?? null,
     modificationNote: dto.modification_note ?? null,
     modifiedAtLabel: dto.modified_at_iso ? formatPersianDateTime(dto.modified_at_iso) : null,

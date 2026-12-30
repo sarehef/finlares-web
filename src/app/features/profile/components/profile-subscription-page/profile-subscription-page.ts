@@ -41,6 +41,7 @@ export default class ProfileSubscriptionPage {
       title: `اشتراک ${plan.name} هوش سرمایه‌گذاری`,
       subtitle: `${plan.durationLabel} · ${formatToman(plan.totalPriceToman)} تومان`,
       meta: `SUB-${plan.id.toUpperCase()}`,
+      priceToman: plan.totalPriceToman,
     });
   }
 }

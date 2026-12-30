@@ -73,6 +73,7 @@ describe('AnalystsPage (Signal Marketplace)', () => {
     expect(firstCard.querySelector('.fl-metric-box__value--tp')).not.toBeNull();
     expect(firstCard.querySelector('.fl-metric-box__value--sl')).not.toBeNull();
     expect(firstCard.querySelector('.fl-market-pill')).not.toBeNull();
+    expect(firstCard.querySelector('.fl-signal-price')?.textContent).toContain('تومان');
   });
 
   it('should toggle signals in the shared CartStore via the plus button without leaking symbols', async () => {
@@ -94,6 +95,8 @@ describe('AnalystsPage (Signal Marketplace)', () => {
     expect(cartStore.count()).toBe(1);
     const addedItem = cartStore.items()[0];
     expect(addedItem.kind).toBe('signal');
+    expect(addedItem.priceToman).toBeGreaterThan(0);
+    expect(addedItem.subtitle).toContain('تومان');
     expect(addedItem.title).not.toContain('فولاد');
     expect(addedItem.title).not.toContain('BTC');
   });

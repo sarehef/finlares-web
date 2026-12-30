@@ -25,6 +25,9 @@ export default class CartPage {
   protected readonly productCount = computed(
     () => this.cart.items().filter((item) => item.kind === 'product').length,
   );
+  protected readonly totalPriceToman = computed(() =>
+    this.cart.items().reduce((sum, item) => sum + (item.priceToman ?? 0), 0),
+  );
   protected readonly paymentNoticeVisible = signal(false);
 
   protected kindLabel(kind: CartItemKind): string {

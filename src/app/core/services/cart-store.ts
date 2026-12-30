@@ -8,6 +8,7 @@ export interface CartItem {
   readonly title: string;
   readonly subtitle?: string;
   readonly meta?: string;
+  readonly priceToman?: number;
 }
 
 const STORAGE_KEY = 'finlares-cart-items';
@@ -24,7 +25,9 @@ function isCartItem(value: unknown): value is CartItem {
     isCartItemKind(candidate['kind']) &&
     typeof candidate['title'] === 'string' &&
     (candidate['subtitle'] === undefined || typeof candidate['subtitle'] === 'string') &&
-    (candidate['meta'] === undefined || typeof candidate['meta'] === 'string')
+    (candidate['meta'] === undefined || typeof candidate['meta'] === 'string') &&
+    (candidate['priceToman'] === undefined ||
+      (typeof candidate['priceToman'] === 'number' && Number.isFinite(candidate['priceToman'])))
   );
 }
 

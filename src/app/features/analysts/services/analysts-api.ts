@@ -160,6 +160,7 @@ export class AnalystsApi {
       status: 'successful',
       reference_level: 'محدوده مرجع شکست روند',
       outcome_summary: 'تحقق سناریو با تغییر ۴٫۲٪+ در بازه ارزیابی',
+      price_toman: 185_000,
     },
     {
       id: 'SIG-2499',
@@ -177,6 +178,7 @@ export class AnalystsApi {
       status: 'failed',
       reference_level: 'محدوده مقاومت میانی',
       outcome_summary: 'عدم تحقق سناریو و افت ۲٫۸٪- تا حد ابطال',
+      price_toman: 120_000,
     },
     {
       id: 'SIG-2498',
@@ -194,6 +196,7 @@ export class AnalystsApi {
       status: 'modified',
       reference_level: 'محدوده تراکم میانگین متحرک',
       outcome_summary: 'بازه ارزیابی به دلیل افزایش نوسان کلان به‌روزرسانی شد',
+      price_toman: 145_000,
       original_note: 'نسخه اولیه: افق ارزیابی ۷ روزه با شرط تثبیت بالای محدوده میانگین',
       modification_note: 'رکورد اصلی حفظ شد؛ پس از بررسی JEV Verifier افق ارزیابی به ۱۴ روز تعدیل شد.',
       modified_at_iso: '2026-12-24T14:20:00+03:30',
@@ -214,6 +217,7 @@ export class AnalystsApi {
       status: 'successful',
       reference_level: 'واکنش به ناحیه عرضه',
       outcome_summary: 'تحقق اصلاح قیمتی ۳٫۶٪- مطابق فرضیه',
+      price_toman: 160_000,
     },
     {
       id: 'SIG-2496',
@@ -231,6 +235,7 @@ export class AnalystsApi {
       status: 'canceled',
       reference_level: 'ناحیه نقدینگی کف کانال',
       outcome_summary: 'پیش از فعال شدن شرط ورود به دلیل تغییر نقدشوندگی لغو شد',
+      price_toman: 135_000,
     },
     {
       id: 'SIG-2495',
@@ -248,6 +253,7 @@ export class AnalystsApi {
       status: 'successful',
       reference_level: 'واکنش به داده‌های تورمی کلان',
       outcome_summary: 'تحقق سناریو با تغییر ۱٫۸٪+ در افق هفتگی',
+      price_toman: 220_000,
     },
     {
       id: 'SIG-2494',
@@ -265,6 +271,7 @@ export class AnalystsApi {
       status: 'successful',
       reference_level: 'تعادل بین حباب صندوق و نرخ مرجع',
       outcome_summary: 'تثبیت در بازه هدف بدون انحراف قابل توجه',
+      price_toman: 175_000,
     },
     {
       id: 'SIG-2493',
@@ -282,6 +289,7 @@ export class AnalystsApi {
       status: 'successful',
       reference_level: 'پایش رژیم ریسک شبکه',
       outcome_summary: 'تشخیص صحیح دوره نوسان بالا و فعال‌سازی فیلتر احتیاط',
+      price_toman: 240_000,
     },
     {
       id: 'SIG-2492',
@@ -299,6 +307,7 @@ export class AnalystsApi {
       status: 'canceled',
       reference_level: 'بررسی کاهش موقت نقدینگی شبکه',
       outcome_summary: 'به دلیل ناقص بودن داده منبع ثانویه لغو شد',
+      price_toman: 150_000,
     },
     {
       id: 'SIG-2491',
@@ -316,6 +325,7 @@ export class AnalystsApi {
       status: 'modified',
       reference_level: 'هشدار تمرکز جریان کوتاه‌مدت',
       outcome_summary: 'تغییر وزن هشدار پس از هم‌اندیشی چندعاملی',
+      price_toman: 165_000,
       original_note: 'نسخه اولیه: سطح هشدار بالا به مدت ۷۲ ساعت',
       modification_note: 'نسخه اولیه آرشیو شد؛ پس از داوری نهایی سطح هشدار به متوسط کاهش یافت.',
       modified_at_iso: '2026-12-18T08:15:00+03:30',
@@ -348,6 +358,10 @@ export class AnalystsApi {
       const sl = SL_VALUES[(idx * 2 + 3) % SL_VALUES.length];
       const riskReward = Math.round((tp / sl) * 100) / 100;
       const score = 58 + ((idx * 13 + analyst.name.length * 7) % 39);
+      const marketPremium =
+        template.market === 'رمزارز' ? 40_000 : template.market === 'طلای آنلاین' ? 25_000 : 0;
+      const priceToman =
+        Math.round((85_000 + score * 1_100 + marketPremium) / 5_000) * 5_000;
       const timestampIso = new Date(baseMs - (idx + 1) * 6 * 60 * 60 * 1000).toISOString();
       const idNumber = 2490 - idx;
 
@@ -367,6 +381,7 @@ export class AnalystsApi {
         status,
         reference_level: REFERENCE_LEVELS[idx % REFERENCE_LEVELS.length],
         outcome_summary: buildOutcomeSummary(status, tp, sl),
+        price_toman: priceToman,
       });
     }
 

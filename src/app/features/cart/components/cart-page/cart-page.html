@@ -81,14 +81,21 @@
                   }
                 </div>
 
-                <button
-                  type="button"
-                  class="btn btn-outline-secondary btn-sm flex-shrink-0 fl-cart-remove-btn"
-                  [attr.aria-label]="'حذف ' + item.title + ' از سبد خرید'"
-                  (click)="cart.remove(item.id)"
-                >
-                  حذف
-                </button>
+                <div class="d-flex align-items-center gap-3 flex-shrink-0">
+                  @if (item.priceToman; as price) {
+                    <span class="ds-type-body-sm fw-semibold ds-numeric text-nowrap">
+                      {{ price | faNumber }} تومان
+                    </span>
+                  }
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm flex-shrink-0 fl-cart-remove-btn"
+                    [attr.aria-label]="'حذف ' + item.title + ' از سبد خرید'"
+                    (click)="cart.remove(item.id)"
+                  >
+                    حذف
+                  </button>
+                </div>
               </li>
             }
           </ul>
@@ -114,6 +121,14 @@
               <div class="fl-cart-summary-row">
                 <dt class="ds-type-body-sm text-body-secondary">محصولات</dt>
                 <dd class="ds-type-body-sm ds-numeric mb-0">{{ productCount() | faNumber }}</dd>
+              </div>
+            }
+            @if (totalPriceToman() > 0) {
+              <div class="fl-cart-summary-row">
+                <dt class="ds-type-body-sm text-body-secondary">جمع کل</dt>
+                <dd class="ds-type-body-sm fw-semibold ds-numeric mb-0">
+                  {{ totalPriceToman() | faNumber }} تومان
+                </dd>
               </div>
             }
           </dl>

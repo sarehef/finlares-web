@@ -12,6 +12,8 @@ import { AnalystsApi, AnalystsPayload } from './analysts-api';
 
 export type StatusFilter = SignalStatus | 'all';
 
+const FA_NUMBER = new Intl.NumberFormat('fa-IR');
+
 export interface StatusCountSummary {
   readonly all: number;
   readonly successful: number;
@@ -252,8 +254,9 @@ export class AnalystsStore {
           id: signal.id,
           kind: 'signal',
           title: `سیگنال ${signal.analystName}`,
-          subtitle: signal.market,
+          subtitle: `${signal.market} · ${FA_NUMBER.format(signal.priceToman)} تومان`,
           meta: signal.id,
+          priceToman: signal.priceToman,
         }
       : {
           id: signalId,

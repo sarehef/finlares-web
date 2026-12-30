@@ -34,6 +34,7 @@ describe('CartPage', () => {
       title: 'سیگنال آرش رادمنش',
       subtitle: 'بورس',
       meta: 'SIG-101',
+      priceToman: 150_000,
     });
     cart.add({
       id: 'SIG-102',
@@ -41,6 +42,7 @@ describe('CartPage', () => {
       title: 'سیگنال نیلوفر کریمی',
       subtitle: 'طلا',
       meta: 'SIG-102',
+      priceToman: 200_000,
     });
 
     const fixture = TestBed.createComponent(CartPage);
@@ -51,6 +53,8 @@ describe('CartPage', () => {
     expect(el.querySelectorAll('.fl-cart-row').length).toBe(2);
     expect(el.textContent).toContain('سیگنال آرش رادمنش');
     expect(el.textContent).toContain('سیگنال نیلوفر کریمی');
+    expect(el.textContent).toContain('جمع کل');
+    expect(el.textContent).toContain('۳۵۰٬۰۰۰');
 
     const paymentBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
       b.textContent?.includes('انتقال به صفحه پرداخت'),

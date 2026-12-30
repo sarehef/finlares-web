@@ -117,11 +117,15 @@
     </div>
   </dl>
 
-  <!-- Market Category Pill Footer -->
-  <div class="d-flex align-items-center justify-content-start">
+  <!-- Market Category Pill & Signal Price Footer -->
+  <div class="d-flex align-items-center justify-content-between gap-2">
     <span class="fl-market-pill">
       <span class="fl-market-pill__dot" aria-hidden="true"></span>
       <span>{{ item().signal.market }}</span>
+    </span>
+    <span class="fl-signal-price ds-numeric">
+      <span class="fl-signal-price__amount">{{ item().signal.priceToman | faNumber }}</span>
+      <span class="fl-signal-price__unit">تومان</span>
     </span>
   </div>
 </article>

@@ -266,3 +266,22 @@
   background-color: var(--fl-market-tone);
   flex-shrink: 0;
 }
+
+.fl-signal-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.fl-signal-price__amount {
+  font-size: ds.font-size("sm");
+  font-weight: ds.font-weight("bold");
+  color: ds.color-token("text-primary");
+}
+
+.fl-signal-price__unit {
+  font-size: ds.font-size("xs");
+  font-weight: ds.font-weight("medium");
+  color: ds.color-token("text-secondary");
+}
