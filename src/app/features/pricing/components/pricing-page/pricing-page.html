@@ -1,0 +1,236 @@
+<div class="fl-pricing">
+  <!-- Pricing Introduction -->
+  <header class="fl-pricing__intro">
+    <div class="fl-pricing__intro-copy">
+      <h1 class="ds-type-h1 mb-0">تعرفه و مدل‌های تجاری</h1>
+
+      <p class="fl-pricing__subtitle fl-audit-rule fl-audit-rule--gold mb-0">
+        چهار کانال تجاری فین لارس بر یک موتور مشترک هوش مالی بنا شده‌اند؛<br />
+        از اشتراک هوش سرمایه‌گذاری تا راهکارهای اختصاصی سازمانی.
+      </p>
+    </div>
+
+    <figure class="fl-pricing__diagram mb-0">
+      <div class="fl-pricing__topology-frame">
+        <img src="assets/images/pricing-engine-topology.svg" alt="چهار کانال تجاری متصل به یک موتور مشترک هوش مالی"
+          width="454" height="123" class="fl-pricing__topology-img" />
+      </div>
+      <figcaption class="fl-pricing__diagram-caption">
+        <span class="fl-pricing__caption-muted">یک موتور مشترک هوش مالی</span>
+        <span class="fl-pricing__caption-accent">۴ کانال تجاری</span>
+      </figcaption>
+    </figure>
+  </header>
+
+  <!-- Section 01: Investment Intelligence Subscriptions -->
+  <section class="fl-pricing__section" aria-labelledby="pricing-subscriptions-title">
+    <div class="fl-pricing__section-head">
+      <div class="fl-pricing__section-title-group">
+        <div class="fl-pricing__section-title-row">
+          <span class="fl-pricing__index" aria-hidden="true">۰۱</span>
+          <h2 id="pricing-subscriptions-title" class="fl-pricing__section-title mb-0">
+            سرویس اشتراکی هوش سرمایه‌گذاری
+          </h2>
+        </div>
+        <p class="fl-pricing__section-desc mb-0">
+          اشتراک دسترسی به ابزارهای ارزیابی و تحلیل سرمایه‌گذاری
+        </p>
+      </div>
+      <span class="fl-pricing__eyebrow" lang="en" dir="ltr">SUBSCRIPTION / C2B</span>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      @for (plan of subscriptionPlans; track plan.id) {
+      <div class="col">
+        <article class="fl-pricing-card fl-pricing-card--sub h-100"
+          [class.fl-pricing-card--featured]="plan.highlighted">
+          <div class="fl-pricing-card__top">
+            <div class="fl-pricing-card__term">
+              <h3 class="fl-pricing-card__name mb-0">{{ plan.name }}</h3>
+              <span class="fl-pricing-card__duration">{{ plan.durationLabel }}</span>
+            </div>
+
+            @if (plan.discountBadge) {
+            <span class="fl-pricing-badge fl-pricing-badge--gold">
+              {{ plan.discountBadge }}
+            </span>
+            }
+          </div>
+
+          <div class="fl-pricing-card__price-block">
+            <div class="fl-pricing-card__price-row">
+              <span class="fl-pricing-card__price">
+                {{ plan.totalPriceToman | faNumber }}
+              </span>
+              <span class="fl-pricing-card__unit">تومان</span>
+            </div>
+            <p class="fl-pricing-card__monthly mb-0">
+              {{ plan.monthlyEquivalentToman | faNumber }} تومان / ماه
+            </p>
+          </div>
+
+          <hr class="fl-pricing-card__divider my-0" />
+
+          <ul class="fl-pricing-card__features list-unstyled mb-0">
+            @for (feature of plan.features; track feature) {
+            <li class="fl-pricing-card__feature">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"
+                class="fl-pricing-card__check">
+                <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+              <span>{{ feature }}</span>
+            </li>
+            }
+          </ul>
+
+          <a [routerLink]="plan.ctaRoute" class="fl-pricing-cta mt-auto"
+            [class.fl-pricing-cta--primary]="plan.highlighted">
+            <span>{{ plan.ctaLabel }}</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M12.5 8H3.5M7 4.5L3.5 8L7 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </a>
+        </article>
+      </div>
+      }
+    </div>
+  </section>
+
+  <!-- Section 02: Other Commercial Channels (Full-width subtle surface band) -->
+  <section class="fl-pricing__band" aria-labelledby="pricing-channels-title">
+    <div class="fl-pricing__band-inner">
+      <div class="fl-pricing__section-head">
+        <div class="fl-pricing__section-title-group">
+          <div class="fl-pricing__section-title-row">
+            <span class="fl-pricing__index" aria-hidden="true">۰۲</span>
+            <h2 id="pricing-channels-title" class="fl-pricing__section-title mb-0">
+              سایر کانال‌های تجاری
+            </h2>
+          </div>
+          <p class="fl-pricing__section-desc mb-0">
+            مدل‌های تراکنشی، مصرفی و قراردادی
+          </p>
+        </div>
+        <span class="fl-pricing__eyebrow" lang="en" dir="ltr">COMMERCIAL CHANNELS</span>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        @for (channel of commercialChannels; track channel.id) {
+        <div class="col">
+          <article class="fl-pricing-card fl-pricing-card--channel h-100">
+            <div class="fl-pricing-card__identity">
+              <div class="fl-pricing-card__meta" dir="ltr" lang="en">
+                <span class="fl-pricing-card__audience">{{ channel.audience }}</span>
+                <span class="fl-pricing-card__dot" aria-hidden="true"></span>
+                <span class="fl-pricing-card__en-name">{{ channel.englishName }}</span>
+              </div>
+              <h3 class="fl-pricing-card__channel-title mb-0">{{ channel.title }}</h3>
+            </div>
+
+            <div class="fl-pricing-card__rate-group">
+              <div class="fl-pricing-card__rate-row">
+                <span class="fl-pricing-card__rate">{{ channel.rateDisplay }}</span>
+                <span class="fl-pricing-card__rate-caption">{{ channel.rateCaption }}</span>
+              </div>
+              <p class="fl-pricing-card__note mb-0">
+                @for (part of channel.noteParts; track $index) {
+                @if (part.ltr) {
+                <bdi lang="en" dir="ltr" class="fl-pricing-card__note-ltr">{{ part.text }}</bdi>
+                } @else {
+                <span>{{ part.text }}</span>
+                }
+                }
+              </p>
+            </div>
+
+            <div>
+              <span class="fl-pricing-badge fl-pricing-badge--neutral">
+                {{ channel.phaseLabel }}
+              </span>
+            </div>
+
+            <hr class="fl-pricing-card__divider my-0" />
+
+            <a [routerLink]="channel.ctaRoute" class="fl-pricing-card__link mt-auto">
+              <span>{{ channel.ctaLabel }}</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M12.5 8H3.5M7 4.5L3.5 8L7 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </a>
+          </article>
+        </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 03: Comparison Table & Roadmap -->
+  <section class="fl-pricing__section" aria-labelledby="pricing-comparison-title">
+    <div class="fl-pricing__section-head">
+      <div class="fl-pricing__section-title-group">
+        <div class="fl-pricing__section-title-row">
+          <span class="fl-pricing__index" aria-hidden="true">۰۳</span>
+          <h2 id="pricing-comparison-title" class="fl-pricing__section-title mb-0">
+            مقایسه مدل‌ها و نقشه راه
+          </h2>
+        </div>
+        <p class="fl-pricing__section-desc mb-0">
+          نمای یکپارچه مخاطب، نرخ مبنا و مرحله عرضه هر کانال
+        </p>
+      </div>
+      <span class="fl-pricing__eyebrow" lang="en" dir="ltr">COMPARISON / ROADMAP</span>
+    </div>
+
+    <div class="fl-pricing-table-wrap table-responsive">
+      <table class="fl-pricing-table table mb-0">
+        <thead>
+          <tr>
+            <th scope="col">کانال تجاری</th>
+            <th scope="col">مخاطب</th>
+            <th scope="col">مدل درآمدی</th>
+            <th scope="col">نرخ مبنا</th>
+            <th scope="col">وضعیت در نقشه راه</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of comparisonRows; track row.id) {
+          <tr>
+            <td class="fl-pricing-table__channel">{{ row.channel }}</td>
+            <td>
+              <span class="fl-pricing-table__audience" lang="en" dir="ltr">
+                {{ row.audience }}
+              </span>
+            </td>
+            <td class="fl-pricing-table__muted">{{ row.revenueModel }}</td>
+            <td class="fl-pricing-table__rate">{{ row.baseRate }}</td>
+            <td>
+              <span class="fl-pricing-badge" [class.fl-pricing-badge--teal]="row.phaseTone === 'teal'"
+                [class.fl-pricing-badge--neutral]="row.phaseTone === 'neutral'"
+                [class.fl-pricing-badge--gold]="row.phaseTone === 'gold'">
+                <span>{{ row.phasePrefix }}</span>
+                @if (row.phaseCode) {
+                <span aria-hidden="true">·</span>
+                <bdi lang="en" dir="ltr" class="fl-pricing-badge__code">{{ row.phaseCode }}</bdi>
+                }
+              </span>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Page Signature -->
+  <section class="fl-pricing__legal-section" aria-label="امضای صفحه">
+    <hr class="fl-pricing__footer-rule my-0" />
+
+    <div class="fl-pricing__signature">
+      <span>فین لارس · هوش مالی برای تصمیم‌گیری</span>
+      <span class="fl-pricing__signature-en" lang="en" dir="ltr">FINLARES / PRICING</span>
+    </div>
+  </section>
+</div>

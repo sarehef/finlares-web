@@ -15,6 +15,10 @@ export const routes: Routes = [
     loadChildren: () => import('./features/feed/feed.routes'),
   },
   {
+    path: 'pricing',
+    loadChildren: () => import('./features/pricing/pricing.routes'),
+  },
+  {
     path: 'catalog',
     loadChildren: () => import('./features/catalog/catalog.routes'),
   },

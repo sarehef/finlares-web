@@ -34,7 +34,7 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render the 3-column top navbar with desktop-only logo, 6 centered items including Products dropdown, and profile icon button', async () => {
+  it('should render the 3-column top navbar with desktop-only logo, 7 centered items including Products dropdown, and profile icon button', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
@@ -62,6 +62,7 @@ describe('App', () => {
       { href: null, text: 'محصولات', isDropdown: true },
       { href: '/feed', text: 'فید و مقالات', isDropdown: false },
       { href: '/catalog', text: 'کاتالوگ MVP and Prototype', isDropdown: false },
+      { href: '/pricing', text: 'تعرفه‌ها', isDropdown: false },
       { href: '/about', text: 'درباره ما', isDropdown: false },
       { href: '/contact', text: 'تماس با ما', isDropdown: false },
     ]);
@@ -201,8 +202,8 @@ describe('App', () => {
     expect(
       Boolean(
         drawerBrand &&
-          drawerNav &&
-          drawerBrand.compareDocumentPosition(drawerNav) & Node.DOCUMENT_POSITION_FOLLOWING,
+        drawerNav &&
+        drawerBrand.compareDocumentPosition(drawerNav) & Node.DOCUMENT_POSITION_FOLLOWING,
       ),
     ).toBe(true);
   });

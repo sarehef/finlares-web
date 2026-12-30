@@ -1,0 +1,62 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+
+import { PricingData } from '../../services/pricing-data';
+import PricingPage from './pricing-page';
+
+describe('PricingPage', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [PricingPage],
+      providers: [provideRouter([]), PricingData],
+    }).compileComponents();
+  });
+
+  it('should render introduction, 3 subscription plans, 3 commercial channels, and comparison table without preview badge or legal block', async () => {
+    const fixture = TestBed.createComponent(PricingPage);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelector('h1')?.textContent?.trim()).toBe('تعرفه و مدل‌های تجاری');
+
+    const topologyImg = compiled.querySelector<HTMLImageElement>('img.fl-pricing__topology-img');
+    expect(topologyImg?.getAttribute('src')).toBe('assets/images/pricing-engine-topology.svg');
+
+    const subCards = compiled.querySelectorAll('.fl-pricing-card--sub');
+    expect(subCards.length).toBe(3);
+    expect(compiled.textContent).toContain('۶۹۰٬۰۰۰');
+    expect(compiled.textContent).toContain('۱٬۸۶۰٬۰۰۰');
+    expect(compiled.textContent).toContain('۳٬۵۰۰٬۰۰۰');
+    expect(compiled.querySelector('.fl-pricing-card--featured')).toBeTruthy();
+
+    const channelCards = compiled.querySelectorAll('.fl-pricing-card--channel');
+    expect(channelCards.length).toBe(3);
+    expect(compiled.textContent).toContain('بازارگاه سیگنال‌های مالی');
+    expect(compiled.textContent).toContain('رابط برنامه‌نویسی هوش مالی');
+    expect(compiled.textContent).toContain('راهکارهای اختصاصی هوش مالی');
+
+    const rows = compiled.querySelectorAll('table.fl-pricing-table tbody tr');
+    expect(rows.length).toBe(4);
+
+    expect(compiled.textContent).not.toContain('نسخه نمایشی — بر اساس بیزینس پلن');
+    expect(compiled.textContent).not.toContain('ملاحظات حقوقی و اعتبارسنجی بازار');
+    expect(compiled.querySelector('.fl-pricing-legal')).toBeNull();
+  });
+
+  it('should link CTAs to risk-assessment, analysts, and b2b routes', async () => {
+    const fixture = TestBed.createComponent(PricingPage);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const subLinks = Array.from(
+      compiled.querySelectorAll<HTMLAnchorElement>('.fl-pricing-card--sub a'),
+    ).map((a) => a.getAttribute('href'));
+    expect(subLinks).toEqual(['/risk-assessment', '/risk-assessment', '/risk-assessment']);
+
+    const channelLinks = Array.from(
+      compiled.querySelectorAll<HTMLAnchorElement>('.fl-pricing-card--channel a'),
+    ).map((a) => a.getAttribute('href'));
+    expect(channelLinks).toEqual(['/analysts', '/b2b', '/b2b']);
+  });
+});
+
