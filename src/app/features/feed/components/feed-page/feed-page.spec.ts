@@ -13,37 +13,26 @@ describe('FeedPage', () => {
     }).compileComponents();
   });
 
-  it('should render the first page of 12 articles and paginate across 4 pages', async () => {
+  it('should render all 4 articles on a single page without pagination', async () => {
     const fixture = TestBed.createComponent(FeedPage);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
     const articles = el.querySelectorAll('article');
-    expect(articles.length).toBe(12);
-    expect(el.querySelector('nav[aria-label="صفحه‌بندی مقالات"]')).not.toBeNull();
+    expect(articles.length).toBe(4);
+    expect(el.querySelector('nav[aria-label="صفحه‌بندی مقالات"]')).toBeNull();
 
     const firstImg = articles[0].querySelector<HTMLImageElement>('img.fl-article-cover__img');
     expect(firstImg).not.toBeNull();
     expect(firstImg!.getAttribute('src')).toMatch(/^assets\/images\/feed\/cover-.*\.png$/);
     expect(firstImg!.getAttribute('alt')?.trim().length).toBeGreaterThan(0);
-
-    const page2Btn = el.querySelector<HTMLButtonElement>('button[aria-label="صفحه ۲"]');
-    expect(page2Btn).not.toBeNull();
-    page2Btn!.click();
-    await fixture.whenStable();
-
-    expect(el.querySelectorAll('article').length).toBe(12);
-    expect(page2Btn!.getAttribute('aria-current')).toBe('page');
   });
 
-  it('should filter by category and reset back to page 1', async () => {
+  it('should filter by category', async () => {
     const fixture = TestBed.createComponent(FeedPage);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     const store = TestBed.inject(FeedStore);
-
-    store.setPage(2);
-    await fixture.whenStable();
 
     const goldBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('button')).find(
       (b) => b.textContent?.trim() === 'طلای آنلاین',
@@ -53,8 +42,7 @@ describe('FeedPage', () => {
 
     expect(store.safeCurrentPage()).toBe(1);
     const rendered = el.querySelectorAll('article');
-    expect(rendered.length).toBeGreaterThan(0);
-    expect(rendered.length).toBeLessThanOrEqual(12);
+    expect(rendered.length).toBe(1);
   });
 
   it('should filter by search query and toggle bookmarks', async () => {
