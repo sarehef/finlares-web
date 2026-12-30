@@ -26,6 +26,16 @@ export default class ContactPage {
 
   protected readonly hasErrors = computed(() => Object.keys(this.errors()).length > 0);
 
+  protected readonly hasEmptyRequiredField = computed(() => {
+    const current = this.draft();
+    return (
+      !current.fullName.trim() ||
+      !current.contactInfo.trim() ||
+      !current.subject.trim() ||
+      !current.message.trim()
+    );
+  });
+
   protected updateField<K extends keyof ContactDraft>(field: K, event: Event): void {
     const value = (event.target as HTMLInputElement | HTMLTextAreaElement).value;
     this.draft.update((current) => ({ ...current, [field]: value }));

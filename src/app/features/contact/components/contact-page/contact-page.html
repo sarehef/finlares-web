@@ -114,7 +114,9 @@
             </div>
 
             <div class="d-flex flex-wrap gap-3">
-              <button type="submit" class="btn btn-primary">ارسال پیام</button>
+              <button type="submit" class="btn btn-primary" [disabled]="hasEmptyRequiredField()">
+                ارسال پیام
+              </button>
               <button type="button" class="btn btn-outline-secondary" (click)="resetForm()">
                 پاک کردن فرم
               </button>

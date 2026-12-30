@@ -14,6 +14,9 @@ describe('ContactPage', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
+    const submitBtn = el.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    expect(submitBtn.disabled).toBe(true);
+
     el.querySelector('form')!.dispatchEvent(new Event('submit'));
     await fixture.whenStable();
     expect(el.querySelectorAll('[role="alert"]').length).toBeGreaterThanOrEqual(4);
@@ -29,9 +32,13 @@ describe('ContactPage', () => {
     info.dispatchEvent(new Event('input'));
     subject.value = 'پشتیبانی';
     subject.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    expect(submitBtn.disabled).toBe(true);
+
     message.value = 'سوال درباره امکانات پروفایل کاربری و تحلیلگران.';
     message.dispatchEvent(new Event('input'));
     await fixture.whenStable();
+    expect(submitBtn.disabled).toBe(false);
 
     el.querySelector('form')!.dispatchEvent(new Event('submit'));
     await fixture.whenStable();
