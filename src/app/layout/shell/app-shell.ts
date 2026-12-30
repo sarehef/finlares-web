@@ -46,7 +46,7 @@ export class AppShell {
         { label: 'کپی تریدر', path: '/copy-trader' },
       ],
     },
-    { label: 'فید و مقالات', path: '/feed' },
+    { label: 'نیوز فید و بلاگ', path: '/feed' },
     { label: 'کاتالوگ MVP and Prototype', path: '/catalog' },
     { label: 'تعرفه‌ها', path: '/pricing' },
     { label: 'درباره ما', path: '/about' },

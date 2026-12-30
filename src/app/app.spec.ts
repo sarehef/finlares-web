@@ -60,7 +60,7 @@ describe('App', () => {
     expect(desktopItems).toEqual([
       { href: '/', text: 'فین لارس', isDropdown: false },
       { href: null, text: 'محصولات', isDropdown: true },
-      { href: '/feed', text: 'فید و مقالات', isDropdown: false },
+      { href: '/feed', text: 'نیوز فید و بلاگ', isDropdown: false },
       { href: '/catalog', text: 'کاتالوگ MVP and Prototype', isDropdown: false },
       { href: '/pricing', text: 'تعرفه‌ها', isDropdown: false },
       { href: '/about', text: 'درباره ما', isDropdown: false },
