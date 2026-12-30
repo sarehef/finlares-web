@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { DisclaimerBanner } from '../../../../shared/components/disclaimer-banner/disclaimer-banner';
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
 import { FaNumberPipe } from '../../../../shared/pipes/fa-number-pipe';
+import { HomeContent } from '../../../home/services/home-content';
 import {
   CatalogCategory,
   CatalogItem,
@@ -16,13 +17,16 @@ import { CatalogData } from '../../services/catalog-data';
 @Component({
   selector: 'app-catalog-page',
   imports: [RouterLink, DisclaimerBanner, EmptyState, FaNumberPipe],
+  providers: [HomeContent],
   templateUrl: './catalog-page.html',
 })
 export default class CatalogPage {
   private readonly data = inject(CatalogData);
+  private readonly homeContent = inject(HomeContent);
 
   protected readonly stages = this.data.stages;
   protected readonly categories = this.data.categories;
+  protected readonly upcomingChannels = this.homeContent.upcomingChannels;
   protected readonly selectedStage = signal<CatalogStage>('all');
   protected readonly selectedCategory = signal<CatalogCategory>('all');
   protected readonly expandedId = signal<string | null>(null);

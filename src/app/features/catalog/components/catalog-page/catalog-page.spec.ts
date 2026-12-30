@@ -52,4 +52,15 @@ describe('CatalogPage', () => {
 
     expect(el.querySelector('#details-jev-verifier-engine')).toBeTruthy();
   });
+
+  it('should render the enterprise solutions and roadmap section', async () => {
+    const fixture = TestBed.createComponent(CatalogPage);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(el.querySelectorAll('.fl-channel-card--upcoming').length).toBe(3);
+    expect(el.textContent).toContain('راهکارهای سازمانی و مسیر توسعه');
+    expect(el.textContent).toContain('B2B Financial Intelligence API');
+    expect(el.textContent).toContain('Customized Financial Intelligence Solutions');
+  });
 });

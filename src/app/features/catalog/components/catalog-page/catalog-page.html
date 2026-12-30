@@ -212,4 +212,39 @@
       </div>
     </section>
   }
+
+  <!-- Upcoming / Enterprise Channels (Structured Ledger List) -->
+  <section class="fl-section-divider d-flex flex-column gap-4 pt-5" aria-labelledby="catalog-upcoming-title">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <h2 id="catalog-upcoming-title" class="ds-type-h2 mb-0">راهکارهای سازمانی و مسیر توسعه</h2>
+      <span class="ds-type-caption text-body-secondary">در حال توسعه</span>
+    </div>
+
+    <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+      @for (channel of upcomingChannels; track channel.id) {
+        <li
+          class="fl-glass-card fl-channel-card--upcoming d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 p-4"
+        >
+          <div class="d-flex flex-column gap-1">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h3 class="ds-type-h5 mb-0">{{ channel.title }}</h3>
+              <span class="fl-meta-tag fl-meta-tag--gold">{{ channel.statusLabel }}</span>
+              @if (channel.technicalLabel) {
+                <code class="fl-meta-tag" lang="en" dir="ltr">{{ channel.technicalLabel }}</code>
+              }
+            </div>
+            <p class="ds-type-body-sm text-body-secondary mb-0">{{ channel.description }}</p>
+          </div>
+          @if (channel.route && channel.actionLabel) {
+            <a
+              class="btn btn-outline-secondary btn-sm text-nowrap flex-shrink-0"
+              [routerLink]="channel.route"
+            >
+              {{ channel.actionLabel }}
+            </a>
+          }
+        </li>
+      }
+    </ul>
+  </section>
 </div>

@@ -41,4 +41,19 @@ describe('AboutPage', () => {
     expect(text).toContain('ساره افتخاری');
     expect(text).toContain('دانشگاه علم و صنعت ایران');
   });
+
+  it('renders the audited signal ledger preview and three-stage engine pipeline', () => {
+    const fixture = TestBed.createComponent(AboutPage);
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    const text = el.textContent ?? '';
+
+    expect(el.querySelectorAll('.fl-ledger-preview__row').length).toBe(3);
+    expect(el.querySelectorAll('.fl-pipeline__stage').length).toBe(3);
+    expect(text).toContain('تصمیم‌گیری سرمایه‌گذاری با تاریخچه شفاف و قابل ممیزی');
+    expect(text).toContain('Financial Intelligence Engine');
+    expect(text).toContain('Step-Level Reasoning Intervention');
+    expect(text).toContain('Multi-Agent Deliberation');
+  });
 });

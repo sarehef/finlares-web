@@ -224,6 +224,50 @@
     </div>
   </section>
 
+  <!-- Section 04: Active FinLARES Services & Channels -->
+  <section class="fl-pricing__section" aria-labelledby="pricing-services-title">
+    <div class="fl-pricing__section-head">
+      <div class="fl-pricing__section-title-group">
+        <div class="fl-pricing__section-title-row">
+          <span class="fl-pricing__index" aria-hidden="true">۰۴</span>
+          <h2 id="pricing-services-title" class="fl-pricing__section-title mb-0">
+            سرویس‌ها و کانال‌های <bdi lang="en" dir="ltr">FinLARES</bdi>
+          </h2>
+        </div>
+        <p class="fl-pricing__section-desc mb-0">
+          دسترسی یکپارچه به بازارکده سیگنال، فید بازار، مدیریت سبد و خدمات فعال پلتفرم
+        </p>
+      </div>
+      <span class="fl-pricing__eyebrow" lang="en" dir="ltr">ACTIVE SERVICES</span>
+    </div>
+
+    <div class="ds-auto-grid">
+      @for (channel of activeChannels; track channel.id) {
+      <article class="fl-glass-card fl-surface-interactive d-flex flex-column gap-3 fl-channel-card--active">
+        <div class="d-flex align-items-center justify-content-between gap-2">
+          <h3 class="ds-type-h5 mb-0">{{ channel.title }}</h3>
+          <span class="fl-status-dot fl-status-dot--success" aria-hidden="true"></span>
+        </div>
+        @if (channel.technicalLabel) {
+        <code class="fl-meta-tag align-self-start" lang="en" dir="ltr">{{ channel.technicalLabel }}</code>
+        }
+        <p class="ds-type-body-sm text-body-secondary mb-0">{{ channel.description }}</p>
+        @if (channel.route && channel.actionLabel) {
+        <div class="mt-auto pt-3 border-top">
+          <a class="fl-pricing-card__link" [routerLink]="channel.route">
+            <span>{{ channel.actionLabel }}</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M12.5 8H3.5M7 4.5L3.5 8L7 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+        }
+      </article>
+      }
+    </div>
+  </section>
+
   <!-- Page Signature -->
   <section class="fl-pricing__legal-section" aria-label="امضای صفحه">
     <hr class="fl-pricing__footer-rule my-0" />

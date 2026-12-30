@@ -58,5 +58,15 @@ describe('PricingPage', () => {
     ).map((a) => a.getAttribute('href'));
     expect(channelLinks).toEqual(['/analysts', '/b2b', '/b2b']);
   });
+
+  it('should render the active FinLARES services and channels section', async () => {
+    const fixture = TestBed.createComponent(PricingPage);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelectorAll('.fl-channel-card--active').length).toBe(3);
+    expect(compiled.textContent).toContain('B2C Signal Marketplace');
+    expect(compiled.textContent).toContain('B2C Subscription-Based Investment Intelligence');
+  });
 });
 
