@@ -225,7 +225,7 @@ describe('App', () => {
     ).toBe(true);
   });
 
-  it('should render a print-hidden footer with SVG social links and no repeated nav links', async () => {
+  it('should render a print-hidden two-row footer matching the Figma layout', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
@@ -233,12 +233,37 @@ describe('App', () => {
     const footer = compiled.querySelector('footer');
     expect(footer?.classList.contains('d-print-none')).toBe(true);
     expect(footer?.textContent).toContain('FinLARES');
-    expect(footer?.textContent).toContain('شبکه‌های اجتماعی');
+    expect(footer?.textContent).toContain('دسترسی سریع');
+    expect(footer?.textContent).toContain('راهنمایی و آموزش');
+    expect(footer?.textContent).toContain('همکاران تجاری');
+    expect(footer?.textContent).toContain('ارتباط با ما');
+    expect(footer?.textContent).not.toContain('شبکه‌های اجتماعی');
     expect(footer?.textContent).toContain('تمامی حقوق محفوظ است');
 
-    for (const repeatedRoute of ['/analysts', '/feed', '/catalog', '/about', '/contact', '/profile']) {
-      expect(footer?.querySelector(`a[href="${repeatedRoute}"]`)).toBeNull();
-    }
+    const navLinks = Array.from(
+      footer?.querySelectorAll<HTMLAnchorElement>('.fl-footer__links a.fl-footer__link') ?? [],
+    ).map((a) => ({
+      href: a.getAttribute('href'),
+      text: a.textContent?.trim(),
+    }));
+    expect(navLinks).toEqual([
+      { href: '/pricing', text: 'خرید اشتراک' },
+      { href: '/about', text: 'درباره ما' },
+      { href: '/support', text: 'پشتیبانی' },
+      { href: '/terms', text: 'قوانین و مقررات' },
+      { href: '/feed', text: 'نیوز فید و بلاگ' },
+      { href: '/support', text: 'سؤالات متداول' },
+      { href: '/risk-assessment', text: 'از کجا شروع بکنم؟' },
+    ]);
+
+    const partners = Array.from(
+      footer?.querySelectorAll('.fl-partner-list .fl-partner-badge') ?? [],
+    ).map((el) => el.textContent?.trim());
+    expect(partners).toEqual(['همراه اول', 'کوئرا', 'کورسی']);
+
+    expect(footer?.querySelector('a[href="tel:+982112345678"]')).toBeTruthy();
+    expect(footer?.querySelector('a[href="mailto:support@finlares.ir"]')).toBeTruthy();
+    expect(footer?.textContent).toContain('تهران، آدرس دفتر مرکزی');
 
     const socialLinks = Array.from(
       footer?.querySelectorAll<HTMLAnchorElement>('.fl-social-list a.fl-social-link') ?? [],

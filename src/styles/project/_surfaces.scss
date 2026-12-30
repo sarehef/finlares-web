@@ -584,9 +584,15 @@ a.fl-glass-card:hover,
 }
 
 .ds-shell__footer {
-  background-color: ds.color-token("surface-sunken");
-  border-block-start: ds.border-width("thin") solid ds.color-token("border");
+  padding: 0;
+  background-color: ds.color-token("background");
+  border-block-start: ds.border-width("thin") solid
+    color-mix(in srgb, ds.color-token("primary") 10%, transparent);
   color: ds.color-token("text-secondary");
+
+  @include ds.media-up("lg") {
+    padding-inline: 0;
+  }
 }
 
 .fl-drawer-brand {

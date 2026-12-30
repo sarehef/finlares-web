@@ -1,60 +1,129 @@
-<div class="container fl-footer__inner">
-  <div class="row row-cols-1 row-cols-md-2 align-items-center g-4">
-    <!-- Column 1: brand, description, copyright (centered) -->
-    <div class="col d-flex flex-column align-items-center text-center gap-1">
-      <strong dir="ltr" lang="en" class="fl-footer__brand">FinLARES</strong>
-      <p class="ds-type-caption text-body-secondary mb-0">
-        پلتفرم پشتیبانی تصمیم‌گیری سرمایه‌گذاری، پایش سیگنال‌ها و مدیریت سبد مبتنی بر شواهد
-      </p>
-      <p class="ds-type-caption text-body-secondary mb-0">
-        © ۱۴۰۵ <bdi dir="ltr" lang="en">FinLARES</bdi>. تمامی حقوق محفوظ است.
-      </p>
+<div class="fl-footer__inner">
+  <div class="fl-footer__grid">
+    <!-- Top row: 3 columns in RTL (دسترسی سریع · راهنمایی و آموزش · همکاران تجاری) -->
+    <div class="row row-cols-1 row-cols-md-3 fl-footer__row">
+      <nav class="col fl-footer__col" aria-label="دسترسی سریع">
+        <h2 class="fl-footer__heading mb-0">دسترسی سریع</h2>
+        <ul class="fl-footer__links">
+          @for (item of quickAccessLinks; track item.label) {
+            <li>
+              <a class="fl-footer__link" [routerLink]="item.route">{{ item.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <nav class="col fl-footer__col" aria-label="راهنمایی و آموزش">
+        <h2 class="fl-footer__heading mb-0">راهنمایی و آموزش</h2>
+        <ul class="fl-footer__links">
+          @for (item of helpLearningLinks; track item.label) {
+            <li>
+              <a class="fl-footer__link" [routerLink]="item.route">{{ item.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <section class="col fl-footer__col" aria-label="همکاران تجاری">
+        <h2 class="fl-footer__heading mb-0">همکاران تجاری</h2>
+        <ul class="fl-partner-list">
+          @for (partner of partners; track partner.id) {
+            <li class="fl-partner-badge">{{ partner.name }}</li>
+          }
+        </ul>
+      </section>
     </div>
 
-    <!-- Column 2: social links (centered) -->
-    <div class="col d-flex flex-column align-items-center text-center gap-2">
-      <h2 class="fl-footer__heading mb-0">شبکه‌های اجتماعی</h2>
-      <nav aria-label="شبکه‌های اجتماعی" class="fl-social-list">
-        @for (item of socialLinks; track item.id) {
-          <a
-            class="fl-social-link"
-            [href]="item.href"
-            target="_blank"
-            rel="noopener noreferrer"
-            [attr.aria-label]="item.label"
-            [attr.title]="item.label"
-            [attr.data-social]="item.id"
-          >
-            @switch (item.id) {
-              @case ('instagram') {
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                </svg>
+    <div class="fl-footer__divider" role="separator" aria-hidden="true"></div>
+
+    <!-- Bottom row: 2 columns in RTL (FinLARES brand · ارتباط با ما) -->
+    <div class="row row-cols-1 row-cols-md-2 fl-footer__row">
+      <div class="col fl-footer__brand-col">
+        <div class="fl-footer__brand-intro">
+          <strong dir="ltr" lang="en" class="fl-footer__brand">FinLARES</strong>
+          <p class="fl-footer__description mb-0">
+            فین‌لارس، پلتفرم تحلیل بازارهای مالی و دسترسی به داده‌های بازار<br class="d-none d-md-inline" />
+            برای تصمیم‌گیری آگاهانه در سرمایه‌گذاری.
+          </p>
+        </div>
+        <p class="fl-footer__copyright mb-0">
+          © ۱۴۰۵ <bdi dir="ltr" lang="en">FinLARES.</bdi> تمامی حقوق محفوظ است.
+        </p>
+      </div>
+
+      <section class="col fl-footer__col" aria-label="ارتباط با ما">
+        <div class="fl-footer__contact-block">
+          <h2 class="fl-footer__heading mb-0">ارتباط با ما</h2>
+          <ul class="fl-footer__contact-list">
+            <li class="fl-footer__contact-item">
+              <svg class="fl-footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <a class="fl-footer__contact-link" [href]="contactInfo.phoneHref">
+                <bdi dir="ltr">{{ contactInfo.phoneDisplay }}</bdi>
+              </a>
+            </li>
+            <li class="fl-footer__contact-item">
+              <svg class="fl-footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <a class="fl-footer__contact-link" [href]="contactInfo.emailHref">
+                <bdi dir="ltr" lang="en">{{ contactInfo.email }}</bdi>
+              </a>
+            </li>
+            <li class="fl-footer__contact-item">
+              <svg class="fl-footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>{{ contactInfo.address }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <nav aria-label="شبکه‌های اجتماعی" class="fl-social-list">
+          @for (item of socialLinks; track item.id) {
+            <a
+              class="fl-social-link"
+              [href]="item.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="item.label"
+              [attr.title]="item.label"
+              [attr.data-social]="item.id"
+            >
+              @switch (item.id) {
+                @case ('instagram') {
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                }
+                @case ('twitter') {
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+                  </svg>
+                }
+                @case ('linkedin') {
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect width="4" height="12" x="2" y="9" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                }
+                @case ('telegram') {
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m22 2-7 20-4-9-9-4Z" />
+                    <path d="M22 2 11 13" />
+                  </svg>
+                }
               }
-              @case ('twitter') {
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
-                </svg>
-              }
-              @case ('linkedin') {
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                  <rect width="4" height="12" x="2" y="9" />
-                  <circle cx="4" cy="4" r="2" />
-                </svg>
-              }
-              @case ('telegram') {
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m22 2-7 20-4-9-9-4Z" />
-                  <path d="M22 2 11 13" />
-                </svg>
-              }
-            }
-          </a>
-        }
-      </nav>
+            </a>
+          }
+        </nav>
+      </section>
     </div>
   </div>
 </div>
