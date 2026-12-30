@@ -343,10 +343,12 @@ $muted: #a2adb8;
   block-size: 38px;
   border-radius: 8px;
   border: 1px solid rgba(56, 163, 165, 0.53);
+  background: transparent;
   color: $teal;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
+  cursor: pointer;
 
   &:hover {
     background: rgba(56, 163, 165, 0.14);
@@ -361,6 +363,17 @@ $muted: #a2adb8;
     &:hover {
       background: #46b5b7;
       color: #0b1519;
+    }
+  }
+
+  &--added {
+    border-color: rgba(180, 154, 90, 0.55);
+    background: rgba(180, 154, 90, 0.14);
+    color: $gold;
+
+    &:hover {
+      background: rgba(180, 154, 90, 0.22);
+      color: $gold;
     }
   }
 }

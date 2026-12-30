@@ -1,15 +1,21 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
+import { CartStore } from '../../../../core/services/cart-store';
 import { PricingData } from '../../services/pricing-data';
 import PricingPage from './pricing-page';
 
 describe('PricingPage', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [PricingPage],
-      providers: [provideRouter([]), PricingData],
+      providers: [provideRouter([]), PricingData, CartStore],
     }).compileComponents();
+  });
+
+  afterEach(() => {
+    localStorage.clear();
   });
 
   it('should render introduction, 3 subscription plans, 3 commercial channels, and comparison table without preview badge or legal block', async () => {
@@ -67,6 +73,32 @@ describe('PricingPage', () => {
     expect(compiled.querySelectorAll('.fl-channel-card--active').length).toBe(3);
     expect(compiled.textContent).toContain('B2C Signal Marketplace');
     expect(compiled.textContent).toContain('B2C Subscription-Based Investment Intelligence');
+  });
+
+  it('should add and remove a subscription plan in the cart store when clicked', async () => {
+    const cart = TestBed.inject(CartStore);
+    const fixture = TestBed.createComponent(PricingPage);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const addButtons = compiled.querySelectorAll<HTMLButtonElement>('.fl-pricing-card--sub button');
+    expect(addButtons.length).toBe(3);
+    expect(cart.count()).toBe(0);
+
+    addButtons[0].click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(cart.count()).toBe(1);
+    expect(cart.has('sub-monthly')).toBe(true);
+    expect(addButtons[0].textContent).toContain('در سبد خرید');
+
+    addButtons[0].click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(cart.count()).toBe(0);
+    expect(addButtons[0].textContent).toContain('افزودن به سبد خرید');
   });
 });
 

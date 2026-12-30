@@ -84,14 +84,22 @@
             }
           </ul>
 
-          <a [routerLink]="plan.ctaRoute" class="fl-pricing-cta mt-auto"
-            [class.fl-pricing-cta--primary]="plan.highlighted">
-            <span>{{ plan.ctaLabel }}</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M12.5 8H3.5M7 4.5L3.5 8L7 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </a>
+          <div class="d-flex flex-column gap-2 mt-auto">
+            <button type="button" class="fl-pricing-cta"
+              [class.fl-pricing-cta--primary]="plan.highlighted && !isInCart(plan)"
+              [class.fl-pricing-cta--added]="isInCart(plan)"
+              [attr.aria-pressed]="isInCart(plan)"
+              (click)="togglePlanInCart(plan)">
+              <span>{{ isInCart(plan) ? 'در سبد خرید (حذف)' : 'افزودن به سبد خرید' }}</span>
+            </button>
+            <a [routerLink]="plan.ctaRoute" class="fl-pricing-card__link justify-content-center">
+              <span>{{ plan.ctaLabel }}</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M12.5 8H3.5M7 4.5L3.5 8L7 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
         </article>
       </div>
       }
