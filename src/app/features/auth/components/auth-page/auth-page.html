@@ -3,18 +3,6 @@
   <div class="fl-auth-stage__grid" aria-hidden="true"></div>
 
   <div class="fl-auth-frame">
-    <!-- Top identifier bar -->
-    <div class="fl-auth-bar">
-      <div class="fl-auth-bar__row">
-        <span class="fl-auth-bar__title">پورتال مشتریان</span>
-        <span class="fl-auth-bar__route" lang="en" dir="ltr">
-          <span class="fl-auth-bar__marker" aria-hidden="true"></span>
-          <span>/auth</span>
-        </span>
-      </div>
-      <div class="fl-auth-bar__divider" aria-hidden="true"></div>
-    </div>
-
     <!-- Main two-column split -->
     <div class="fl-auth-split">
       <!-- Brand and trust column (RTL start / right side) -->
@@ -214,7 +202,7 @@
             <div class="fl-auth-intro">
               <h2 class="fl-auth-intro__title">حساب خود را ایجاد کنید</h2>
               <p class="fl-auth-intro__subtitle">
-                اطلاعات خود را وارد و نوع حساب را انتخاب کنید.
+                اطلاعات خود را برای ایجاد حساب کاربری وارد کنید.
               </p>
             </div>
 
@@ -253,23 +241,6 @@
                   لطفاً یک ایمیل یا شماره موبایل معتبر وارد کنید.
                 </span>
                 }
-              </div>
-
-              <div class="fl-auth-field">
-                <span class="fl-auth-field__label" id="register-role-label">نوع حساب</span>
-                <div class="fl-auth-role-selector" role="group" aria-labelledby="register-role-label">
-                  <button type="button" class="fl-auth-role-selector__btn"
-                    [class.is-active]="registerForm.controls.role.value === 'user'"
-                    [attr.aria-pressed]="registerForm.controls.role.value === 'user'" (click)="selectRole('user')">
-                    کاربر / سرمایه‌گذار
-                  </button>
-                  <button type="button" class="fl-auth-role-selector__btn"
-                    [class.is-active]="registerForm.controls.role.value === 'analyst'"
-                    [attr.aria-pressed]="registerForm.controls.role.value === 'analyst'"
-                    (click)="selectRole('analyst')">
-                    تحلیلگر
-                  </button>
-                </div>
               </div>
 
               <div class="fl-auth-password-pair">
@@ -360,23 +331,6 @@
           </div>
           }
         </div>
-      </div>
-    </div>
-
-    <!-- Bottom identifier bar -->
-    <div class="fl-auth-bar">
-      <div class="fl-auth-bar__divider" aria-hidden="true"></div>
-      <div class="fl-auth-bar__row">
-        <span class="fl-auth-bar__lang">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-            <path d="M2 12h20" />
-          </svg>
-          <span>فارسی</span>
-        </span>
-        <span class="fl-auth-bar__brand" lang="en" dir="ltr">FinLARES</span>
       </div>
     </div>
   </div>

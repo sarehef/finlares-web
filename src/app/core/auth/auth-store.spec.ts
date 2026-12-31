@@ -79,4 +79,15 @@ describe('AuthStore', () => {
     expect(store.currentUser()?.role).toBe('analyst');
     expect(localStorage.getItem('finlares-profile-role')).toBe('analyst');
   });
+
+  it('registers a user without an explicit role and keeps default profile role', () => {
+    const result = store.register({
+      displayName: 'رضا کریمی',
+      identifier: '09123334455',
+      password: 'password123',
+    });
+    expect(result.ok).toBe(true);
+    expect(store.currentUser()?.displayName).toBe('رضا کریمی');
+    expect(store.currentUser()?.role).toBe('user');
+  });
 });

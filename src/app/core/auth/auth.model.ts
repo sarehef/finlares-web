@@ -20,7 +20,7 @@ export interface LoginPayload {
 export interface RegisterPayload {
   readonly displayName: string;
   readonly identifier: string;
-  readonly role: AuthUserRole;
+  readonly role?: AuthUserRole;
   readonly password: string;
 }
 

@@ -79,16 +79,19 @@ export class AuthStore {
       return { ok: false, error: 'رمز عبور باید حداقل ۶ کاراکتر باشد.' };
     }
 
+    const role: AuthUserRole = payload.role ?? this.readProfileRole();
     const session: AuthSession = {
       id: `USR-${Date.now()}`,
       displayName,
       identifier,
-      role: payload.role,
+      role,
       rememberMe: true,
       createdAtIso: new Date().toISOString(),
     };
 
-    this.writeProfileRole(payload.role);
+    if (payload.role) {
+      this.writeProfileRole(payload.role);
+    }
     this.persistSession(session);
     return { ok: true, session };
   }

@@ -12,7 +12,6 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import {
   AuthMode,
-  AuthUserRole,
   isValidAuthIdentifier,
   sanitizeReturnUrl,
 } from '../../../../core/auth/auth.model';
@@ -74,7 +73,6 @@ export default class AuthPage {
     {
       displayName: ['', [Validators.required, Validators.minLength(3)]],
       identifier: ['', [Validators.required, identifierValidator()]],
-      role: ['user' as AuthUserRole, [Validators.required]],
       password: ['', [Validators.required, Validators.minLength(6)]],
       confirmPassword: ['', [Validators.required]],
       acceptTerms: [false, [Validators.requiredTrue]],
@@ -97,10 +95,6 @@ export default class AuthPage {
     this.activeMode.set(mode);
     this.formError.set(null);
     this.forgotHintVisible.set(false);
-  }
-
-  protected selectRole(role: AuthUserRole): void {
-    this.registerForm.controls.role.setValue(role);
   }
 
   protected toggleForgotHint(): void {
@@ -135,8 +129,8 @@ export default class AuthPage {
       return;
     }
 
-    const { displayName, identifier, role, password } = this.registerForm.getRawValue();
-    const result = this.auth.register({ displayName, identifier, role, password });
+    const { displayName, identifier, password } = this.registerForm.getRawValue();
+    const result = this.auth.register({ displayName, identifier, password });
     if (!result.ok) {
       this.formError.set(result.error ?? 'ایجاد حساب انجام نشد. دوباره تلاش کنید.');
       return;

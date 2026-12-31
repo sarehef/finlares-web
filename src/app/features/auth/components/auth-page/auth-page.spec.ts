@@ -32,6 +32,10 @@ describe('AuthPage', () => {
 
     expect(el.textContent).toContain('حساب خود را ایجاد کنید');
     expect(el.querySelector('#auth-tab-register')?.getAttribute('aria-selected')).toBe('true');
+    expect(el.textContent).not.toContain('نوع حساب');
+    expect(el.textContent).not.toContain('پورتال مشتریان');
+    expect(el.textContent).not.toContain('/auth');
+    expect(el.querySelector('.fl-auth-bar')).toBeNull();
   });
 
   it('logs in with valid credentials and navigates to /profile', async () => {
