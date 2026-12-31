@@ -6,6 +6,7 @@ export interface SubscriptionPlan {
   readonly monthlyEquivalentToman: number;
   readonly discountBadge?: string;
   readonly recommendedBadge?: string;
+  readonly highlightBadge?: string;
   readonly recommended?: boolean;
   readonly highlighted?: boolean;
   readonly features: readonly string[];

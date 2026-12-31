@@ -45,11 +45,16 @@
               <span class="fl-pricing-card__duration">{{ plan.durationLabel }}</span>
             </div>
 
-            @if (plan.recommendedBadge || plan.discountBadge) {
+            @if (plan.recommendedBadge || plan.highlightBadge || plan.discountBadge) {
             <div class="fl-pricing-card__badges">
               @if (plan.recommendedBadge) {
               <span class="fl-pricing-badge fl-pricing-badge--burgundy">
                 {{ plan.recommendedBadge }}
+              </span>
+              }
+              @if (plan.highlightBadge) {
+              <span class="fl-pricing-badge fl-pricing-badge--teal">
+                {{ plan.highlightBadge }}
               </span>
               }
               @if (plan.discountBadge) {

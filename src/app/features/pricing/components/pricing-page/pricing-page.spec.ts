@@ -40,6 +40,9 @@ describe('PricingPage', () => {
     expect(compiled.querySelector('.fl-pricing-card--recommended')).toBeTruthy();
     expect(subCards[1].textContent).toContain('۱۰٪ تخفیف');
     expect(subCards[1].textContent).toContain('پیشنهاد شده');
+    expect(subCards[2].textContent).toContain('۱۵٪ تخفیف');
+    expect(subCards[2].textContent).toContain('اقتصادی‌ترین');
+    expect(subCards[2].querySelectorAll('.fl-pricing-card__badges .fl-pricing-badge').length).toBe(2);
     expect(compiled.querySelector('.fl-pricing-cta--primary')).toBeNull();
 
     const channelCards = compiled.querySelectorAll('.fl-pricing-card--channel');
