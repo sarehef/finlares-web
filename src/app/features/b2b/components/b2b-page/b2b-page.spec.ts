@@ -11,16 +11,17 @@ describe('B2bPage', () => {
     }).compileComponents();
   });
 
-  it('should render both B2B solution cards and audience points without disclaimer banner', async () => {
+  it('should render both focused B2B solution cards (Token-Based API and Copy-Trading Plugin) and audience points without disclaimer banner', async () => {
     const fixture = TestBed.createComponent(B2bPage);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
     expect(el.querySelectorAll('.fl-solution-card').length).toBe(2);
     expect(el.querySelectorAll('.fl-audience-card').length).toBe(3);
-    expect(el.textContent).toContain('B2B Financial Intelligence API');
-    expect(el.textContent).toContain('Customized Financial Intelligence Solutions');
-    expect(el.textContent).toContain('راهکارهای اختصاصی هوش مالی');
+    expect(el.textContent).toContain('API هوش مالی سازمانی (بر پایه توکن)');
+    expect(el.textContent).toContain('پلاگین کپی‌تریدینگ سازمانی');
+    expect(el.textContent).not.toContain('JEV Verifier');
+    expect(el.textContent).not.toContain('کانال‌های ارائه خدمات');
     expect(el.querySelector('app-disclaimer-banner')).toBeNull();
   });
 

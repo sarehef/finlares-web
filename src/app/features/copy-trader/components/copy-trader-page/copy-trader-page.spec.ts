@@ -16,10 +16,11 @@ describe('CopyTraderPage', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(compiled.querySelector('h1')?.textContent?.trim()).toBe('کپی تریدر');
+    expect(compiled.querySelector('h1')?.textContent?.trim()).toBe('کپی‌تریدر');
     expect(compiled.textContent).toContain('ویژگی‌های کلیدی');
     expect(compiled.textContent).toContain('نحوه کارکرد در سه گام');
     expect(compiled.querySelector('a[href="/analysts"]')).toBeTruthy();
+    expect(compiled.querySelector('a[href="/b2b"]')).toBeTruthy();
     expect(compiled.querySelector('a[href="/contact"]')).toBeTruthy();
   });
 });

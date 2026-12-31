@@ -1,42 +1,39 @@
-export interface SubscriptionPlan {
-  readonly id: 'monthly' | 'quarterly' | 'semiannual';
-  readonly name: string;
+export type BillingCycleId = 'monthly' | 'quarterly' | 'semiannual';
+
+export interface BillingCycleOption {
+  readonly id: BillingCycleId;
+  readonly label: string;
+  readonly months: 1 | 3 | 6;
   readonly durationLabel: string;
-  readonly totalPriceToman: number;
-  readonly monthlyEquivalentToman: number;
+  readonly discountPercent: number;
   readonly discountBadge?: string;
+}
+
+export interface TierFeatureItem {
+  readonly id: string;
+  readonly label: string;
+  readonly included: boolean;
+}
+
+export interface SubscriptionTier {
+  readonly id: 'basic' | 'pro' | 'platinum';
+  readonly name: string;
+  readonly tagline: string;
+  readonly baseMonthlyToman: number;
   readonly recommendedBadge?: string;
   readonly highlightBadge?: string;
   readonly recommended?: boolean;
   readonly highlighted?: boolean;
-  readonly features: readonly string[];
-  readonly ctaLabel: string;
-  readonly ctaRoute: string;
+  readonly features: readonly TierFeatureItem[];
 }
 
-export interface CommercialChannel {
-  readonly id: 'marketplace' | 'api' | 'custom';
-  readonly audience: 'C2B' | 'B2B';
-  readonly englishName: string;
+export interface FlexibleOffering {
+  readonly id: 'marketplace' | 'api' | 'copy-plugin';
+  readonly audienceLabel: string;
   readonly title: string;
-  readonly rateDisplay: string;
-  readonly rateCaption: string;
-  readonly noteParts: readonly { readonly text: string; readonly ltr?: boolean }[];
-  readonly phaseLabel: string;
+  readonly pricingHeadline: string;
+  readonly pricingSubline: string;
+  readonly description: string;
   readonly ctaLabel: string;
   readonly ctaRoute: string;
 }
-
-export type RoadmapTone = 'teal' | 'neutral' | 'gold';
-
-export interface ComparisonRow {
-  readonly id: string;
-  readonly channel: string;
-  readonly audience: 'C2B' | 'B2B';
-  readonly revenueModel: string;
-  readonly baseRate: string;
-  readonly phasePrefix: string;
-  readonly phaseCode?: string;
-  readonly phaseTone: RoadmapTone;
-}
-

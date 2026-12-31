@@ -1,7 +1,7 @@
-export type B2bChannelChoice = 'api' | 'custom' | 'both';
+export type B2bChannelChoice = 'api' | 'plugin' | 'both';
 
 export interface B2bSolution {
-  readonly id: 'api' | 'custom';
+  readonly id: 'api' | 'plugin';
   readonly title: string;
   readonly technicalLabel?: string;
   readonly phaseLabel: string;
@@ -29,9 +29,9 @@ export type B2bInquiryField = keyof B2bInquiryDraft;
 export type B2bInquiryErrors = Partial<Record<B2bInquiryField, string>>;
 
 export const B2B_CHANNEL_LABELS: Readonly<Record<B2bChannelChoice, string>> = {
-  api: 'API هوش مالی',
-  custom: 'راهکارهای اختصاصی هوش مالی',
-  both: 'هر دو مورد',
+  api: 'API هوش مالی سازمانی (بر پایه توکن)',
+  plugin: 'پلاگین کپی‌تریدینگ سازمانی',
+  both: 'هر دو سرویس سازمانی',
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

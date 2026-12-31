@@ -2,25 +2,28 @@
   <!-- Header -->
   <header class="d-flex flex-column gap-3 ds-measure">
     <div class="d-flex flex-wrap align-items-center gap-2">
-      <h1 class="ds-type-h1 mb-0">راهکارهای سازمانی (<bdi lang="en" dir="ltr">B2B</bdi>)</h1>
-      <span class="fl-meta-tag fl-meta-tag--gold">خدمات نهادهای مالی</span>
+      <h1 class="ds-type-h1 mb-0">راهکارهای سازمانی</h1>
+      <span class="fl-meta-tag fl-meta-tag--gold">
+        خدمات نهادهای مالی · <bdi lang="en" dir="ltr">Agentic AI</bdi>
+      </span>
     </div>
     <p class="ds-type-body text-body-secondary mb-0">
-      خدمات سازمانی <span lang="en" dir="ltr">FinLARES</span> با هدف اتصال زیرساخت‌های مالی به
-      موتور هوش مالی مبتنی بر شواهد و راستی‌آزمایی استدلال ارائه می‌شود.
+      هسته هوشمند <span lang="en" dir="ltr">FinLARES</span> به‌صورت <bdi lang="en" dir="ltr">API</bdi>
+      مصرفی بر پایه توکن و پلاگین کپی‌تریدینگ سازمانی در اختیار کارگزاری‌ها، صرافی‌ها، صندوق‌ها و
+      پلتفرم‌های مالی قرار می‌گیرد.
     </p>
   </header>
 
   <!-- Main Offerings Grid -->
   <section class="d-flex flex-column gap-4" aria-labelledby="b2b-solutions-title">
-    <h2 id="b2b-solutions-title" class="ds-type-h2 mb-0">کانال‌های ارائه خدمات سازمانی</h2>
+    <h2 id="b2b-solutions-title" class="ds-type-h2 mb-0">سرویس‌های سازمانی فین‌لارس</h2>
 
     <div class="row row-cols-1 row-cols-lg-2 g-4">
       @for (solution of solutions; track solution.id) {
         <div class="col">
           <article
             class="fl-brutalist-card h-100 d-flex flex-column gap-3 fl-solution-card"
-            [class.fl-brutalist-card--gold]="solution.id === 'custom'"
+            [class.fl-brutalist-card--gold]="solution.id === 'plugin'"
           >
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
               <span class="fl-meta-tag">{{ solution.phaseLabel }}</span>
@@ -54,7 +57,7 @@
   <!-- Target Audience Highlights (Textured Primary Band) -->
   <section class="fl-band fl-band--primary" aria-labelledby="b2b-audience-title">
     <div class="fl-band__inner d-flex flex-column gap-4">
-      <h2 id="b2b-audience-title" class="ds-type-h2 mb-0">مخاطبان سازمانی</h2>
+      <h2 id="b2b-audience-title" class="ds-type-h2 mb-0">مناسب چه سازمان‌هایی است؟</h2>
 
       <div class="row row-cols-1 row-cols-md-3 g-4">
         @for (point of audiencePoints; track point.id) {
@@ -74,10 +77,10 @@
     <div class="d-flex flex-column gap-4">
       <div class="d-flex flex-column gap-1">
         <div class="d-flex flex-wrap align-items-center gap-2">
-          <h2 id="b2b-inquiry-title" class="ds-type-h3 mb-0">درخواست جلسه معرفی و همکاری</h2>
+          <h2 id="b2b-inquiry-title" class="ds-type-h3 mb-0">درخواست دمو و جلسه همکاری</h2>
         </div>
         <p class="ds-type-body-sm text-body-secondary mb-0">
-          برای دریافت جزئیات فنی و برنامه‌ریزی جلسه مشاوره سازمانی، مشخصات خود را ثبت کنید.
+          برای دریافت مستندات فنی، بررسی تعرفه توکنی یا هماهنگی دمو پلاگین کپی‌تریدینگ، مشخصات خود را ثبت کنید.
         </p>
       </div>
 
@@ -89,7 +92,7 @@
             <strong>{{ submitted.organizationName }}</strong>. تیم سازمانی در کوتاه‌ترین زمان با شما تماس خواهد گرفت.
           </p>
           <ul class="list-unstyled ds-type-caption mb-0 d-flex flex-column gap-1">
-            <li>کانال انتخاب‌شده: {{ channelLabel(submitted.channel) }}</li>
+            <li>سرویس انتخاب‌شده: {{ channelLabel(submitted.channel) }}</li>
             <li>
               راه تماس:
               <span dir="ltr" lang="en">{{ submitted.contactInfo }}</span>
@@ -116,7 +119,9 @@
               </label>
               <input
                 id="b2b-org"
+                name="organizationName"
                 type="text"
+                autocomplete="organization"
                 class="form-control"
                 [class.is-invalid]="errors().organizationName"
                 [value]="draft().organizationName"
@@ -138,7 +143,9 @@
               </label>
               <input
                 id="b2b-name"
+                name="contactName"
                 type="text"
+                autocomplete="name"
                 class="form-control"
                 [class.is-invalid]="errors().contactName"
                 [value]="draft().contactName"
@@ -160,8 +167,13 @@
               </label>
               <input
                 id="b2b-contact"
+                name="contactInfo"
                 type="text"
                 dir="ltr"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
                 class="form-control"
                 placeholder="name@company.ir"
                 [class.is-invalid]="errors().contactInfo"
@@ -180,17 +192,18 @@
 
             <div class="col">
               <label for="b2b-channel" class="form-label ds-type-label">
-                کانال مورد نظر
+                سرویس مورد نظر
               </label>
               <select
                 id="b2b-channel"
+                name="channel"
                 class="form-select"
                 [value]="draft().channel"
                 (change)="updateField('channel', $event)"
               >
-                <option value="api">API هوش مالی</option>
-                <option value="custom">راهکارهای اختصاصی هوش مالی</option>
-                <option value="both">هر دو مورد</option>
+                <option value="api">API هوش مالی سازمانی (بر پایه توکن)</option>
+                <option value="plugin">پلاگین کپی‌تریدینگ سازمانی</option>
+                <option value="both">هر دو سرویس سازمانی</option>
               </select>
             </div>
           </div>
@@ -201,6 +214,7 @@
             </label>
             <textarea
               id="b2b-message"
+              name="message"
               rows="4"
               class="form-control"
               [class.is-invalid]="errors().message"

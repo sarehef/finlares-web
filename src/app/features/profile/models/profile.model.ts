@@ -1,8 +1,10 @@
 export type ProfileRole = 'user' | 'analyst';
 
-export type SignalOutcomeStatus = 'successful' | 'failed' | 'modified' | 'canceled';
+export type SignalOutcomeStatus = 'active' | 'successful' | 'failed' | 'modified' | 'canceled';
 
 export type SignalDirection = 'buy' | 'sell' | 'neutral';
+
+export type RiskLevelKey = 'low' | 'medium' | 'high';
 
 export interface ProfileNavItem {
   readonly label: string;
@@ -87,6 +89,8 @@ export interface AnalystOwnedSignal {
   readonly takeProfitPct: number;
   readonly stopLossPct: number;
   readonly riskReward: number;
+  readonly priceToman: number;
+  readonly horizonLabel: string;
   readonly status: SignalOutcomeStatus;
   readonly originalNote: string;
   readonly modificationNote: string | null;
@@ -97,6 +101,7 @@ export interface AnalystOwnedSignal {
 
 export interface AnalystMetricsSummary {
   readonly totalSignals: number;
+  readonly activeCount: number;
   readonly successfulCount: number;
   readonly failedCount: number;
   readonly modifiedCount: number;
@@ -106,6 +111,21 @@ export interface AnalystMetricsSummary {
   readonly estimatedEarningsToman: number;
   readonly finlaresScore: number;
   readonly followersCount: number;
+}
+
+export interface AnalystQualificationGate {
+  readonly id: string;
+  readonly label: string;
+  readonly currentDisplay: string;
+  readonly targetDisplay: string;
+  readonly met: boolean;
+}
+
+export interface AnalystQualificationSummary {
+  readonly qualified: boolean;
+  readonly metCount: number;
+  readonly totalGates: number;
+  readonly gates: readonly AnalystQualificationGate[];
 }
 
 export interface AnalystEarningRecord {
@@ -126,10 +146,42 @@ export interface CreateSignalInput {
   readonly stopPrice: string;
   readonly takeProfitPct: number;
   readonly stopLossPct: number;
+  readonly priceToman: number;
+  readonly horizonLabel: string;
   readonly originalNote: string;
 }
 
+export interface PortfolioPreviewSlice {
+  readonly id: string;
+  readonly label: string;
+  readonly weightPercent: number;
+  readonly tone: 'equities' | 'fixed-income' | 'gold' | 'digital-assets' | 'cash';
+}
+
+export const PORTFOLIO_PREVIEW_BY_RISK: Readonly<Record<RiskLevelKey, readonly PortfolioPreviewSlice[]>> = {
+  low: [
+    { id: 'fi', label: 'درآمد ثابت', weightPercent: 55, tone: 'fixed-income' },
+    { id: 'gold', label: 'طلا', weightPercent: 20, tone: 'gold' },
+    { id: 'cash', label: 'نقدینگی', weightPercent: 15, tone: 'cash' },
+    { id: 'eq', label: 'سهام بزرگ', weightPercent: 10, tone: 'equities' },
+  ],
+  medium: [
+    { id: 'eq', label: 'سهام بزرگ', weightPercent: 35, tone: 'equities' },
+    { id: 'fi', label: 'درآمد ثابت', weightPercent: 30, tone: 'fixed-income' },
+    { id: 'gold', label: 'طلا', weightPercent: 25, tone: 'gold' },
+    { id: 'cash', label: 'نقدینگی', weightPercent: 10, tone: 'cash' },
+  ],
+  high: [
+    { id: 'eq', label: 'سهام بزرگ', weightPercent: 50, tone: 'equities' },
+    { id: 'gold', label: 'طلا', weightPercent: 20, tone: 'gold' },
+    { id: 'fi', label: 'درآمد ثابت', weightPercent: 15, tone: 'fixed-income' },
+    { id: 'digital', label: 'دارایی دیجیتال', weightPercent: 10, tone: 'digital-assets' },
+    { id: 'cash', label: 'نقدینگی', weightPercent: 5, tone: 'cash' },
+  ],
+};
+
 export const SIGNAL_OUTCOME_LABELS: Readonly<Record<SignalOutcomeStatus, string>> = {
+  active: 'فعال',
   successful: 'موفق',
   failed: 'ناموفق',
   modified: 'اصلاح‌شده',
@@ -142,7 +194,7 @@ export const SIGNAL_DIRECTION_LABELS: Readonly<Record<SignalDirection, string>> 
   neutral: 'خنثی',
 };
 
-export const RISK_PROFILE_LABELS: Readonly<Record<'low' | 'medium' | 'high', string>> = {
+export const RISK_PROFILE_LABELS: Readonly<Record<RiskLevelKey, string>> = {
   low: 'محافظه‌کارانه',
   medium: 'متعادل',
   high: 'جسورانه',
@@ -150,7 +202,7 @@ export const RISK_PROFILE_LABELS: Readonly<Record<'low' | 'medium' | 'high', str
 
 export const COMMON_NAV_SECTION: ProfileNavSection = {
   id: 'common',
-  title: 'مشترک',
+  title: 'عمومی',
   items: [
     { label: 'نمای کلی', route: '/profile', exact: true, icon: 'grid' },
     { label: 'اطلاعات حساب', route: '/profile/account', icon: 'user' },
@@ -160,7 +212,7 @@ export const COMMON_NAV_SECTION: ProfileNavSection = {
 
 export const USER_NAV_SECTION: ProfileNavSection = {
   id: 'user',
-  title: 'ویژه کاربر',
+  title: 'فضای سرمایه‌گذار',
   items: [
     { label: 'پروفایل ریسک و سبد', route: '/profile/portfolio', icon: 'shield' },
     {
@@ -170,17 +222,17 @@ export const USER_NAV_SECTION: ProfileNavSection = {
       badgeKey: 'cartCount',
     },
     { label: 'تحلیلگران دنبال‌شده', route: '/profile/watchlist', icon: 'star' },
-    { label: 'اشتراک و فاکتورها', route: '/profile/subscription', icon: 'card' },
+    { label: 'اشتراک و مشاوره', route: '/profile/subscription', icon: 'card' },
   ],
 };
 
 export const ANALYST_NAV_SECTION: ProfileNavSection = {
   id: 'analyst',
-  title: 'ویژه تحلیلگر',
+  title: 'فضای تحلیلگر',
   items: [
     { label: 'میز کار و انتشار سیگنال', route: '/profile/analyst-studio', icon: 'studio' },
     { label: 'تاریخچه و اصلاح سیگنال', route: '/profile/my-signals', icon: 'history' },
-    { label: 'عملکرد و اعتبار', route: '/profile/performance', icon: 'chart' },
+    { label: 'عملکرد و احراز اعتبار', route: '/profile/performance', icon: 'chart' },
     { label: 'درآمد و تسویه‌حساب', route: '/profile/earnings', icon: 'wallet' },
   ],
 };
@@ -218,6 +270,7 @@ export function computeAnalystMetrics(
   finlaresScore: number,
   followersCount: number,
 ): AnalystMetricsSummary {
+  const activeCount = signals.filter((s) => s.status === 'active').length;
   const successfulCount = signals.filter((s) => s.status === 'successful').length;
   const failedCount = signals.filter((s) => s.status === 'failed').length;
   const modifiedCount = signals.filter((s) => s.status === 'modified').length;
@@ -227,6 +280,7 @@ export function computeAnalystMetrics(
 
   return {
     totalSignals: signals.length,
+    activeCount,
     successfulCount,
     failedCount,
     modifiedCount,
@@ -236,5 +290,44 @@ export function computeAnalystMetrics(
     estimatedEarningsToman,
     finlaresScore,
     followersCount,
+  };
+}
+
+export function computeAnalystQualification(
+  metrics: AnalystMetricsSummary,
+): AnalystQualificationSummary {
+  const resolvedCount = metrics.successfulCount + metrics.failedCount;
+  const fmt = new Intl.NumberFormat('fa-IR');
+
+  const gates: readonly AnalystQualificationGate[] = [
+    {
+      id: 'min-resolved',
+      label: 'حداقل سیگنال تعیین‌تکلیف‌شده',
+      currentDisplay: `${fmt.format(resolvedCount)} سیگنال`,
+      targetDisplay: 'حداقل ۲۰ سیگنال',
+      met: resolvedCount >= 20,
+    },
+    {
+      id: 'min-win-rate',
+      label: 'نرخ موفقیت تاییدشده',
+      currentDisplay: `${fmt.format(metrics.winRatePercent)}٪`,
+      targetDisplay: 'حداقل ۶۰٪',
+      met: metrics.winRatePercent >= 60,
+    },
+    {
+      id: 'max-drawdown',
+      label: 'کنترل حداکثر افت سرمایه',
+      currentDisplay: `${fmt.format(metrics.maxDrawdownPercent)}٪`,
+      targetDisplay: 'حداکثر ۱۵٪',
+      met: metrics.maxDrawdownPercent <= 15,
+    },
+  ];
+
+  const metCount = gates.filter((g) => g.met).length;
+  return {
+    qualified: metCount === gates.length,
+    metCount,
+    totalGates: gates.length,
+    gates,
   };
 }

@@ -19,27 +19,36 @@ describe('ProfilePage', () => {
     localStorage.clear();
   });
 
-  it('should render investor overview links to portfolio, risk-assessment, and b2b', async () => {
+  it('should render investor overview with active plan, portfolio preview, and investor-only shortcuts (no B2B link)', async () => {
     const fixture = TestBed.createComponent(ProfilePage);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
+    const text = el.textContent ?? '';
 
-    expect(el.textContent).toContain('نمای کلی حساب');
+    expect(text).toContain('نمای کلی سرمایه‌گذاری');
+    expect(text).toContain('اشتراک پایه');
+    expect(text).toContain('پیش‌نمایش ترکیب سبد هوشمند');
     expect(el.querySelector('a[href="/portfolio"]')).toBeTruthy();
     expect(el.querySelector('a[href="/risk-assessment"]')).toBeTruthy();
-    expect(el.querySelector('a[href="/b2b"]')).toBeTruthy();
+    expect(el.querySelector('a[href="/analysts"]')).toBeTruthy();
+    expect(el.querySelector('a[href="/profile/subscription"]')).toBeTruthy();
+    expect(el.querySelector('a[href="/b2b"]')).toBeNull();
   });
 
-  it('should switch to analyst overview dashboard when role is analyst', async () => {
+  it('should switch to analyst overview with qualification gates, copy-trader readiness, and studio CTA', async () => {
     const store = TestBed.inject(ProfileStore);
     store.setRole('analyst');
 
     const fixture = TestBed.createComponent(ProfilePage);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
+    const text = el.textContent ?? '';
 
-    expect(el.textContent).toContain('نمای کلی تحلیلگر');
+    expect(text).toContain('نمای کلی تحلیلگر');
+    expect(text).toContain('وضعیت احراز حدنصاب فروش سیگنال');
+    expect(text).toContain('تاییدشده برای فروش در بازارکده');
+    expect(text).toContain('توزیع وضعیت سیگنال‌ها');
     expect(el.querySelector('a[href="/profile/analyst-studio"]')).toBeTruthy();
-    expect(el.textContent).toContain('توزیع وضعیت سیگنال‌ها');
+    expect(el.querySelector('a[href="/copy-trader"]')).toBeTruthy();
   });
 });

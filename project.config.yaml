@@ -1,24 +1,24 @@
-# yaml-language-server: $schema=./web-design-blueprint-system/schemas/project-config.schema.json
+# yaml-language-server: $schema=./docs/web-design-blueprint-system/schemas/project-config.schema.json
 # =============================================================================
 # Project configuration — decision record for ONE project
 # -----------------------------------------------------------------------------
-# Validate:  npm --prefix ./web-design-blueprint-system run validate:config -- ./project.config.yaml
-# Schema:    ./web-design-blueprint-system/schemas/project-config.schema.json
-# Guide:     ./web-design-blueprint-system/docs/configuration/configuration.md
+# Validate:  npm --prefix ./docs/web-design-blueprint-system run validate:config -- ../../project.config.yaml
+# Schema:    ./docs/web-design-blueprint-system/schemas/project-config.schema.json
+# Guide:     ./docs/web-design-blueprint-system/docs/configuration/configuration.md
 # =============================================================================
 
 schema_version: 1
 
 blueprint:
   version: "2.0.0"
-  source: "./web-design-blueprint-system"
+  source: "./docs/web-design-blueprint-system"
 
 project:
   name: finlares-web
   display_name: FinLARES
-  description: AI-powered investment decision-support and portfolio management platform combining a public business website with an experimental web-application dashboard.
+  description: Pure-AI financial intelligence platform powered by a single shared Financial Intelligence Engine, delivering personalized investment decision-support, transparent signal marketplace, dual-role investor/analyst workspace, market insights, and enterprise API & Copy-Trading plugin solutions.
   type: web-application
-  audience: Retail investors in Iran (stock market, online gold, crypto; mobile-first) and institutional/B2B financial firms (desktop-friendly).
+  audience: Retail investors in Iran (stock market, online gold, crypto; mobile-first), independent analysts, institutional/B2B financial firms (desktop-friendly), and accelerator judges/evaluators via the Product Lab demo hub.
   locales: [fa]
   default_locale: fa
 
@@ -42,12 +42,13 @@ design:
     extra:
       accent: "#38A3A5"
       gold: "#B49A5A"
+      portal-user: "#4CC38A"
+      portal-analyst: "#8B7CF6"
   typography:
     font_family_base: '"Vazirmatn Variable", "Vazirmatn", Tahoma, system-ui, sans-serif'
     font_family_heading: '"Vazirmatn Variable", "Vazirmatn", Tahoma, system-ui, sans-serif'
     fonts_by_locale:
       fa: '"Vazirmatn Variable", "Vazirmatn", Tahoma, system-ui, sans-serif'
-      en: '"Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif'
     font_loading: self-hosted
   shape: default
   density: comfortable
@@ -87,47 +88,78 @@ quality:
 requirements:
   features:
     - id: home
-      name: Home & Intelligence Engine Overview
-      description: Public landing page presenting the FinLARES Financial Intelligence Engine, JEV Verifier & multi-agent deliberation overview, Signal Marketplace & B2B roadmap teaser, Telegram bot CTA, and general regulatory disclaimer.
+      name: Home Visual Landing & Live Prices
+      description: Minimal visual landing page featuring the full-bleed 50/50 Hero (Fin | LARES) and the Live Market Prices ticker band; detailed product information lives on dedicated inner routes.
       priority: must
     - id: analysts
-      name: Virtual Analysts
-      description: Directory and profiles of AI-powered Virtual Analysts showing the complete, immutable, timestamped signal history (successful, failed, modified, canceled) with performance metrics, AI-generated labels, and risk warnings.
+      name: Signal Marketplace & Analyst Profiles
+      description: Transparent marketplace with masked placeholder names (**), FinLARES score & R/R filters, single-signal cart toggles, immutable timestamped histories, and pinned signal-card continuity (?signal=<id>) at the top of /analysts/:id.
       priority: must
     - id: risk-assessment
       name: Risk Assessment Questionnaire
-      description: Interactive questionnaire mapping the user to Low, Medium, or High risk profiles and storing the selection client-side for the experimental portfolio preview.
+      description: Interactive 5-question questionnaire mapping the user to Low, Medium, or High risk profiles and storing the selection client-side for personalized portfolio and profile previews.
       priority: must
     - id: portfolio
       name: Experimental Portfolio Dashboard
-      description: B2C subscription dashboard preview displaying recommended portfolio allocation (assets & weights) tailored to the selected risk profile with explicit risk warnings.
+      description: Personal investment dashboard displaying risk-tailored asset allocation (stacked bar, weights, table) and automatic constraint checks linked to the selected risk profile.
+      priority: must
+    - id: pricing
+      name: Plans & Pricing
+      description: Unified 3-tier subscription cards (Basic/Pro/Platinum) combining a single-column check/cross feature comparison checklist with 3 inline 1/3/6-month cart buttons per card, plus 3 clean cards for single-signal purchases, token-based B2B API, and enterprise Copy-Trading plugin.
       priority: must
     - id: b2b
-      name: B2B Financial Intelligence Solutions
-      description: Enterprise page covering the B2B Financial Intelligence API, Customized Financial Intelligence Solutions, and a mock lead-generation/contact form.
+      name: Enterprise & Institutional AI Solutions
+      description: Enterprise page focused strictly on two core B2B products — the token-based Financial Intelligence API and the organizational Copy-Trading plugin (e.g., Korsi / کرسی) — plus a validated demo/inquiry form.
       priority: must
+    - id: copy-trader
+      name: Smart Copy Trading Preview
+      description: Product preview introducing risk-controlled Copy Trading for retail early-access and linking organizations to the Enterprise Copy-Trading Plugin on /b2b.
+      priority: should
+    - id: catalog
+      name: Product Lab (Interactive Demo Hub)
+      description: Header-accessible interactive demo hub («آزمایشگاه محصول») allowing accelerator judges, technical evaluators, and visitors to explore and test working FinLARES Agentic AI modules, JEV prototypes, and PoCs from one structured page.
+      priority: should
     - id: feed
-      name: Feed & Articles
-      description: Analytical articles and market insight feed curated for retail and institutional readers.
+      name: Market Feed & Analytical Articles
+      description: Curated market news, sentiment digests, and analytical articles filterable by Bourse, Online Gold, Crypto, and Macro with masked mock author names (**).
+      priority: should
+    - id: profile
+      name: Dual-Role Investor & Analyst Workspace
+      description: Guarded dual-role workspace with distinct role-scoped color themes (Emerald #4CC38A for Investor vs. Indigo #8B7CF6 for Analyst), auto-redirect on role switch, inline AI portfolio preview & active plan for investors, and 3-gate marketplace qualification tracker + priced active-signal Studio for analysts.
+      priority: should
+    - id: auth
+      name: Mock Authentication Flow
+      description: Client-side mock sign-in and registration flow enabling visitors and evaluators to access the guarded user profile workspace.
+      priority: should
+    - id: cart
+      name: Selection Cart Preview
+      description: Client-side cart for previewing tiered subscription plans and single-signal selections without live payment processing in Release 1.
       priority: should
     - id: about
       name: About FinLARES
-      description: Mission, core principles, and platform transparency overview.
+      description: Brand mission, transparency principles, audited signal ledger preview, plain-Persian 3-stage Agentic AI engine explanation (no internal research names), and only the 3 real IUST founders.
       priority: should
     - id: contact
-      name: Contact
-      description: Public inquiry form and official communication channels.
+      name: Contact & Partnerships
+      description: Public inquiry form and official communication channels for retail users, B2B organizations, and accelerator/partner inquiries.
       priority: should
-    - id: profile
-      name: User Profile
-      description: Client-side profile summary linking the saved risk profile and experimental portfolio preview.
-      priority: should
+    - id: terms
+      name: Terms & Regulatory Disclosures
+      description: Platform terms of use, AI-generated content policy, risk disclosures, and non-advisory legal notices.
+      priority: could
+    - id: support
+      name: Help & Support
+      description: Frequently asked questions and user/enterprise support pathways.
+      priority: could
   integrations: []
   constraints:
-    - "Release 1 uses mock/in-memory data adapters with typed DTO/Model boundaries (no live backend or auth)."
+    - "Release 1 uses mock/in-memory data adapters with typed DTO/Model boundaries (no live backend, real auth, or payment gateway)."
+    - "All end-user website copy must be clear, user-facing Persian with standardized spelling (فین‌لارس, کرسی, کپی‌تریدر), masked placeholder names (**), no decorative English eyebrow spans, and zero leaked business-plan jargon or internal research names outside /catalog."
+    - "Keep /catalog accessible in the primary header as «آزمایشگاه محصول» for accelerator judges and technical evaluators."
+    - "Maintain distinct role-scoped portal theming inside /profile (Emerald #4CC38A for Investor, Indigo #8B7CF6 for Analyst) via design tokens in src/styles/config/_project.scss and src/styles/project/_surfaces.scss."
     - "Must support GitHub Pages deployment via --base-href and runtime public/config.json."
     - "Use Persian digits (Intl.NumberFormat('fa-IR')) for Persian UI text and wrap Latin/LTR runs with lang='en' dir='ltr'."
-    - "Include explicit AI-generated labels, risk warnings, and non-advisory disclaimers on /analysts, /risk-assessment, and /portfolio."
+    - "Consolidate non-advisory and AI-generated legal disclosures on /terms (plus preview notices on /copy-trader, /catalog, and /profile/analyst-studio) without adding intrusive top banners on /analysts, /risk-assessment, or /portfolio."
     - "Do not promote direct crypto buy/sell on public pages."
     - "Defer @ng-bootstrap/ng-bootstrap and charting libraries; use native HTML + Bootstrap CSS + design tokens for MVP."
 
@@ -145,9 +177,10 @@ customizations:
       date: "2026-12-23"
 
 extensions:
-  website_type_note: "Hybrid business-website + experimental web-application dashboard."
+  website_type_note: "Hybrid business-website + dual-role interactive web-application dashboard + accelerator demo hub."
   hosting: "GitHub Pages (https://<username>.github.io/<repo>/)"
   number_format_locale: "fa-IR"
+  latin_inline_font_stack: '"Times New Roman", "Segoe UI", Arial, Helvetica, sans-serif'
   rtlcss_mode: "combined (safeBothPrefix: true)"
   brand_assets: "Typographic wordmark 'FinLARES' with minimal placeholder mark (no final SVG logo yet)."
   approved_extra_dependencies:

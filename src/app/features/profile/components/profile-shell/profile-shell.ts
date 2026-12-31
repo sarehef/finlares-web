@@ -1,13 +1,14 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 
+import { ProfileStore } from '../../services/profile-store';
 import { ProfileSidebar } from '../profile-sidebar/profile-sidebar';
 
 /**
  * Two-column workspace shell for `/profile` and its child routes.
- * Renders a sticky RTL sidebar on desktop (`>= lg`) and a collapsible drawer below `lg`.
+ * Exposes `data-portal-role` for subtle emerald (investor) vs. indigo (analyst) theming.
  */
 @Component({
   selector: 'app-profile-shell',
@@ -21,9 +22,12 @@ import { ProfileSidebar } from '../profile-sidebar/profile-sidebar';
 export default class ProfileShell {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  protected readonly store = inject(ProfileStore);
 
   protected readonly drawerOpen = signal(false);
-  protected readonly currentPath = signal(this.normalizePath(this.router.url));
+  protected readonly roleTitle = computed(() =>
+    this.store.role() === 'analyst' ? 'پنل تحلیلگر' : 'پنل سرمایه‌گذار',
+  );
 
   constructor() {
     this.router.events
@@ -31,8 +35,7 @@ export default class ProfileShell {
         filter((event): event is NavigationEnd => event instanceof NavigationEnd),
         takeUntilDestroyed(this.destroyRef),
       )
-      .subscribe((event) => {
-        this.currentPath.set(this.normalizePath(event.urlAfterRedirects));
+      .subscribe(() => {
         this.drawerOpen.set(false);
       });
   }
@@ -43,9 +46,5 @@ export default class ProfileShell {
 
   protected closeDrawer(): void {
     this.drawerOpen.set(false);
-  }
-
-  private normalizePath(url: string): string {
-    return url.split('?')[0]?.split('#')[0] || '/profile';
   }
 }

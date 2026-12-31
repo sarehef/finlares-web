@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 
 import { ContactDraft, ContactErrors, validateContactDraft } from '../../models/contact.model';
 
@@ -16,6 +16,8 @@ const EMPTY_CONTACT: ContactDraft = {
   styleUrl: './contact-page.scss',
 })
 export default class ContactPage {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
   protected readonly draft = signal<ContactDraft>(EMPTY_CONTACT);
   protected readonly submitAttempted = signal(false);
   protected readonly submittedDraft = signal<ContactDraft | null>(null);
@@ -26,16 +28,6 @@ export default class ContactPage {
 
   protected readonly hasErrors = computed(() => Object.keys(this.errors()).length > 0);
 
-  protected readonly hasEmptyRequiredField = computed(() => {
-    const current = this.draft();
-    return (
-      !current.fullName.trim() ||
-      !current.contactInfo.trim() ||
-      !current.subject.trim() ||
-      !current.message.trim()
-    );
-  });
-
   protected updateField<K extends keyof ContactDraft>(field: K, event: Event): void {
     const value = (event.target as HTMLInputElement | HTMLTextAreaElement).value;
     this.draft.update((current) => ({ ...current, [field]: value }));
@@ -44,7 +36,16 @@ export default class ContactPage {
   protected onSubmit(event: Event): void {
     event.preventDefault();
     this.submitAttempted.set(true);
-    if (Object.keys(validateContactDraft(this.draft())).length > 0) {
+    const validationErrors = validateContactDraft(this.draft());
+    if (Object.keys(validationErrors).length > 0) {
+      const firstInvalidId = validationErrors.fullName
+        ? '#contact-name'
+        : validationErrors.contactInfo
+          ? '#contact-info'
+          : validationErrors.subject
+            ? '#contact-subject'
+            : '#contact-message';
+      this.host.nativeElement.querySelector<HTMLElement>(firstInvalidId)?.focus();
       return;
     }
     this.submittedDraft.set({ ...this.draft() });

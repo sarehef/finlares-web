@@ -5,7 +5,7 @@ import { PricingData } from './services/pricing-data';
 const routes: Routes = [
   {
     path: '',
-    title: 'تعرفه و مدل‌های تجاری',
+    title: 'تعرفه‌ها و پلن‌های دسترسی',
     providers: [PricingData],
     loadComponent: () => import('./components/pricing-page/pricing-page'),
   },

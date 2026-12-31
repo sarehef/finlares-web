@@ -1,92 +1,146 @@
 <div class="fl-overview">
   @if (store.role() === 'user') {
-    <!-- Investor Hero -->
-    <header class="fl-overview-hero fl-overview-hero--investor">
-      <svg class="fl-overview-hero__art" viewBox="0 0 510 134" fill="none" aria-hidden="true">
-        <path d="M0 100 H510 M0 66 H510 M0 32 H510 M80 0 V134 M160 0 V134 M240 0 V134 M320 0 V134 M400 0 V134" stroke="currentColor" stroke-opacity="0.06"/>
-        <path d="M0 112 L64 96 L128 104 L196 74 L268 82 L340 48 L412 58 L480 28" stroke="currentColor" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <div class="fl-overview-hero__content">
-        <span class="fl-overview-hero__crumb">
-          <span class="fl-overview-hero__dot" aria-hidden="true"></span>
-          <span>پنل سرمایه‌گذار</span>
-        </span>
-        <h1 class="fl-overview-hero__title">نمای کلی حساب</h1>
-        <p class="fl-overview-hero__subtitle mb-0">
-          مرور وضعیت ریسک، سیگنال‌ها و فعالیت‌های اخیر حساب
-        </p>
-      </div>
+    <!-- Investor Header (Unboxed, Emerald Role Accent) -->
+    <header class="fl-overview-hero">
+      <span class="fl-overview-hero__crumb">
+        <span class="fl-overview-hero__dot" aria-hidden="true"></span>
+        <span>پنل سرمایه‌گذار</span>
+      </span>
+      <h1 class="fl-overview-hero__title">نمای کلی سرمایه‌گذاری</h1>
+      <p class="fl-overview-hero__subtitle mb-0">
+        وضعیت ریسک، ترکیب سبد هوشمند، اشتراک فعال و سیگنال‌های انتخاب‌شده در یک نگاه
+      </p>
     </header>
 
     <!-- Investor KPIs -->
     <section class="fl-overview-section" aria-labelledby="investor-kpis-title">
       <div class="fl-overview-section__header">
-        <h2 id="investor-kpis-title" class="fl-overview-section__title">شاخص‌های کلیدی</h2>
-        <span class="fl-overview-section__meta">نمای وضعیت حساب</span>
+        <h2 id="investor-kpis-title" class="fl-overview-section__title">وضعیت حساب شما</h2>
+        <span class="fl-overview-section__meta">به‌روزرسانی لحظه‌ای</span>
       </div>
 
       <div class="fl-kpi-grid">
         <article class="fl-metric-card">
           <div class="fl-metric-card__top">
             <span class="fl-metric-card__label">پروفایل ریسک</span>
-            <span class="fl-icon-tile fl-icon-tile--teal" aria-hidden="true">
+            <span class="fl-icon-tile" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
             </span>
           </div>
-          <p class="fl-metric-card__value fl-metric-card__value--teal">{{ riskLabel() }}</p>
-          <span class="fl-metric-card__hint">سطح ریسک سرمایه‌گذار</span>
+          <p class="fl-metric-card__value fl-metric-card__value--compact">{{ riskLabel() }}</p>
+          <span class="fl-metric-card__hint ds-numeric">{{ riskScoreText() }}</span>
         </article>
 
         <article class="fl-metric-card">
           <div class="fl-metric-card__top">
-            <span class="fl-metric-card__label">امتیاز ریسک‌سنجی</span>
+            <span class="fl-metric-card__label">طرح اشتراک فعلی</span>
             <span class="fl-icon-tile" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
             </span>
           </div>
-          <p class="fl-metric-card__value ds-numeric">{{ riskScoreText() }}</p>
-          <span class="fl-metric-card__hint">از آخرین ارزیابی</span>
+          <p class="fl-metric-card__value fl-metric-card__value--compact">اشتراک {{ store.activePlanLabel() }}</p>
+          <a class="fl-metric-card__link" routerLink="/profile/subscription">ارتقا به حرفه‌ای / پلاتینیوم</a>
         </article>
 
         <article class="fl-metric-card">
           <div class="fl-metric-card__top">
-            <span class="fl-metric-card__label">سیگنال‌های در سبد</span>
+            <span class="fl-metric-card__label">سیگنال‌های انتخاب‌شده</span>
             <span class="fl-icon-tile" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
             </span>
           </div>
           <p class="fl-metric-card__value ds-numeric">{{ cart.count() | faNumber }} مورد</p>
-          <span class="fl-metric-card__hint">آماده بررسی در سبد خرید</span>
+          <span class="fl-metric-card__hint">آماده بررسی با امتیاز تناسب</span>
         </article>
 
         <article class="fl-metric-card">
           <div class="fl-metric-card__top">
-            <span class="fl-metric-card__label">تحلیلگران دنبال‌شده</span>
+            <span class="fl-metric-card__label">ربات تلگرام و مشاوره</span>
             <span class="fl-icon-tile" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
             </span>
           </div>
-          <p class="fl-metric-card__value ds-numeric">{{ store.followedAnalysts().length | faNumber }} تحلیلگر</p>
-          <span class="fl-metric-card__hint">در فهرست دنبال‌شده‌ها</span>
+          <p class="fl-metric-card__value fl-metric-card__value--compact">
+            {{ telegramConnected() ? 'تلگرام متصل' : 'تلگرام غیرفعال' }}
+          </p>
+          <a class="fl-metric-card__link" routerLink="/profile/settings">مدیریت اتصال و اعلان‌ها</a>
         </article>
       </div>
     </section>
 
-    <!-- Investor Quick Access -->
+    <!-- Live AI Portfolio Preview Band -->
+    <section class="fl-overview-section" aria-labelledby="investor-portfolio-preview-title">
+      <div class="fl-overview-section__header">
+        <h2 id="investor-portfolio-preview-title" class="fl-overview-section__title">
+          پیش‌نمایش ترکیب سبد هوشمند
+        </h2>
+        <span class="fl-overview-section__meta">
+          {{ hasSavedRiskProfile() ? 'بر اساس پروفایل ریسک شما' : 'الگوی متعادل پیش‌فرض' }}
+        </span>
+      </div>
+
+      <div class="fl-distribution-card">
+        <div class="fl-status-bar" role="img" aria-label="نمودار نواری ترکیب پیشنهادی سبد سرمایه‌گذاری">
+          @for (slice of portfolioPreview(); track slice.id) {
+            <span
+              class="fl-status-bar__seg"
+              [attr.data-tone]="slice.tone"
+              [style.flexGrow]="slice.weightPercent"
+            ></span>
+          }
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-1">
+          <div class="fl-status-legend">
+            @for (slice of portfolioPreview(); track slice.id) {
+              <span class="fl-status-legend__item">
+                <span class="fl-status-legend__dot" [attr.data-tone]="slice.tone" aria-hidden="true"></span>
+                <span>{{ slice.label }}</span>
+                <strong class="ds-numeric">{{ slice.weightPercent | faNumber }}٪</strong>
+              </span>
+            }
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary btn-sm" routerLink="/portfolio">جزئیات سبد هوشمند</a>
+            <a class="btn btn-outline-secondary btn-sm" routerLink="/risk-assessment">
+              {{ hasSavedRiskProfile() ? 'بازبینی ریسک' : 'انجام ریسک‌سنجی' }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Investor Quick Access (Tailored to Retail Investor — no B2B shortcut) -->
     <section class="fl-overview-section" aria-labelledby="investor-quick-title">
       <div class="fl-overview-section__header">
-        <h2 id="investor-quick-title" class="fl-overview-section__title">دسترسی سریع</h2>
+        <h2 id="investor-quick-title" class="fl-overview-section__title">مسیرهای پرکاربرد</h2>
       </div>
 
       <div class="fl-shortcuts-grid">
-        <a class="fl-shortcut-card" routerLink="/portfolio">
+        <a class="fl-shortcut-card" routerLink="/analysts">
           <div class="fl-shortcut-card__start">
-            <span class="fl-icon-tile fl-icon-tile--lg fl-icon-tile--teal" aria-hidden="true">
+            <span class="fl-icon-tile fl-icon-tile--lg" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </span>
+            <div class="fl-shortcut-card__text">
+              <span class="fl-shortcut-card__title">بازارکده سیگنال</span>
+              <span class="fl-shortcut-card__desc">انتخاب سیگنال با کارنامه شفاف و امتیاز تناسب</span>
+            </div>
+          </div>
+          <span class="fl-shortcut-card__arrow" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </span>
+        </a>
+
+        <a class="fl-shortcut-card" routerLink="/profile/portfolio">
+          <div class="fl-shortcut-card__start">
+            <span class="fl-icon-tile fl-icon-tile--lg" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
             </span>
             <div class="fl-shortcut-card__text">
-              <span class="fl-shortcut-card__title">سبد سرمایه‌گذاری</span>
-              <span class="fl-shortcut-card__desc">مشاهده و مدیریت ترکیب دارایی‌ها</span>
+              <span class="fl-shortcut-card__title">پروفایل ریسک و سبد</span>
+              <span class="fl-shortcut-card__desc">بررسی وزن دارایی‌ها و بازآزمایی ریسک</span>
             </div>
           </div>
           <span class="fl-shortcut-card__arrow" aria-hidden="true">
@@ -94,29 +148,14 @@
           </span>
         </a>
 
-        <a class="fl-shortcut-card" routerLink="/risk-assessment">
+        <a class="fl-shortcut-card" routerLink="/profile/subscription">
           <div class="fl-shortcut-card__start">
-            <span class="fl-icon-tile fl-icon-tile--lg fl-icon-tile--teal" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+            <span class="fl-icon-tile fl-icon-tile--lg" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
             </span>
             <div class="fl-shortcut-card__text">
-              <span class="fl-shortcut-card__title">ارزیابی ریسک</span>
-              <span class="fl-shortcut-card__desc">بازبینی سطح تحمل ریسک</span>
-            </div>
-          </div>
-          <span class="fl-shortcut-card__arrow" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-          </span>
-        </a>
-
-        <a class="fl-shortcut-card" routerLink="/b2b">
-          <div class="fl-shortcut-card__start">
-            <span class="fl-icon-tile fl-icon-tile--lg fl-icon-tile--teal" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
-            </span>
-            <div class="fl-shortcut-card__text">
-              <span class="fl-shortcut-card__title">راهکارهای سازمانی</span>
-              <span class="fl-shortcut-card__desc">آشنایی با خدمات سازمانی فین‌لارس</span>
+              <span class="fl-shortcut-card__title">اشتراک و مشاوره اختصاصی</span>
+              <span class="fl-shortcut-card__desc">مقایسه پلن‌های پایه، حرفه‌ای و پلاتینیوم</span>
             </div>
           </div>
           <span class="fl-shortcut-card__arrow" aria-hidden="true">
@@ -130,17 +169,14 @@
     <section class="fl-overview-section" aria-labelledby="investor-activity-title">
       <div class="fl-overview-section__header">
         <h2 id="investor-activity-title" class="fl-overview-section__title">فعالیت‌های اخیر</h2>
-        <span class="fl-overview-section__meta">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <span>آخرین ۳ رویداد</span>
-        </span>
+        <span class="fl-overview-section__meta">آخرین رویدادهای حساب</span>
       </div>
 
       <div class="fl-activity-list">
         @for (item of store.activities(); track item.id) {
           <div class="fl-activity-row">
             <div class="fl-activity-row__start">
-              <span class="fl-icon-tile fl-icon-tile--teal" aria-hidden="true">
+              <span class="fl-icon-tile" aria-hidden="true">
                 @switch (item.icon) {
                   @case ('bookmark') {
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
@@ -163,52 +199,43 @@
                 </div>
               </div>
             </div>
-            <span class="fl-activity-row__time">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span>{{ item.timestampLabel }}</span>
-            </span>
+            <span class="fl-activity-row__time">{{ item.timestampLabel }}</span>
           </div>
         }
       </div>
     </section>
   } @else {
-    <!-- Verified Analyst Hero -->
-    <header class="fl-overview-hero fl-overview-hero--analyst">
-      <svg class="fl-overview-hero__art" viewBox="0 0 510 134" fill="none" aria-hidden="true">
-        <path d="M0 100 H510 M0 66 H510 M0 32 H510 M80 0 V134 M160 0 V134 M240 0 V134 M320 0 V134 M400 0 V134" stroke="currentColor" stroke-opacity="0.06"/>
-        <path d="M0 108 L70 90 L140 98 L210 64 L290 72 L365 40 L440 50 L500 22" stroke="currentColor" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <div class="fl-overview-hero__content">
-        <span class="fl-overview-hero__crumb fl-overview-hero__crumb--gold">
-          <span class="fl-overview-hero__dot fl-overview-hero__dot--gold" aria-hidden="true"></span>
-          <span>پنل تحلیلگر</span>
-        </span>
-        <h1 class="fl-overview-hero__title">نمای کلی تحلیلگر</h1>
-        <p class="fl-overview-hero__subtitle mb-0">
-          مرور عملکرد، وضعیت سیگنال‌ها و درآمد تخمینی
-        </p>
-      </div>
+    <!-- Verified Analyst Header (Unboxed, Indigo Role Accent) -->
+    <header class="fl-overview-hero">
+      <span class="fl-overview-hero__crumb">
+        <span class="fl-overview-hero__dot" aria-hidden="true"></span>
+        <span>پنل تحلیلگر</span>
+      </span>
+      <h1 class="fl-overview-hero__title">نمای کلی تحلیلگر</h1>
+      <p class="fl-overview-hero__subtitle mb-0">
+        پایش عملکرد تاییدشده، وضعیت احراز فروش در بازارکده، انتشار سیگنال و درآمد تخمینی
+      </p>
     </header>
 
     <!-- Analyst KPIs -->
     <section class="fl-overview-section" aria-labelledby="analyst-kpis-title">
       <div class="fl-overview-section__header">
-        <h2 id="analyst-kpis-title" class="fl-overview-section__title">شاخص‌های کلیدی</h2>
-        <span class="fl-overview-section__meta">نمای عملکرد · همه دوره‌ها</span>
+        <h2 id="analyst-kpis-title" class="fl-overview-section__title">شاخص‌های کلیدی عملکرد</h2>
+        <span class="fl-overview-section__meta">ثبت تغییرناپذیر · همه دوره‌ها</span>
       </div>
 
       <div class="fl-kpi-grid">
         <article class="fl-metric-card">
           <div class="fl-metric-card__top">
             <span class="fl-metric-card__label">نرخ موفقیت</span>
-            <span class="fl-icon-tile fl-icon-tile--teal" aria-hidden="true">
+            <span class="fl-icon-tile" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
             </span>
           </div>
-          <p class="fl-metric-card__value fl-metric-card__value--teal ds-numeric">
+          <p class="fl-metric-card__value ds-numeric">
             {{ store.analystMetrics().winRatePercent | faNumber }}٪
           </p>
-          <span class="fl-metric-card__hint">از سیگنال‌های دارای نتیجه</span>
+          <span class="fl-metric-card__hint">از سیگنال‌های تعیین‌تکلیف‌شده</span>
         </article>
 
         <article class="fl-metric-card">
@@ -221,7 +248,7 @@
           <p class="fl-metric-card__value ds-numeric">
             {{ store.analystMetrics().totalSignals | faNumber }} سیگنال
           </p>
-          <span class="fl-metric-card__hint">در تمام وضعیت‌ها</span>
+          <span class="fl-metric-card__hint">شامل فعال، موفق، ناموفق و لغوشده</span>
         </article>
 
         <article class="fl-metric-card">
@@ -234,28 +261,57 @@
           <p class="fl-metric-card__value fl-metric-card__value--danger ds-numeric" dir="ltr">
             −{{ store.analystMetrics().maxDrawdownPercent | faNumber }}٪
           </p>
-          <span class="fl-metric-card__hint">بیشترین افت از اوج</span>
+          <span class="fl-metric-card__hint">بیشترین افت از اوج عملکرد</span>
         </article>
 
         <article class="fl-metric-card">
           <div class="fl-metric-card__top">
             <span class="fl-metric-card__label">درآمد تخمینی نمایشی</span>
-            <span class="fl-icon-tile fl-icon-tile--gold" aria-hidden="true">
+            <span class="fl-icon-tile" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
             </span>
           </div>
-          <p class="fl-metric-card__value fl-metric-card__value--gold fl-metric-card__value--compact ds-numeric">
+          <p class="fl-metric-card__value fl-metric-card__value--compact ds-numeric">
             {{ formattedEarnings() }} <span class="fl-metric-card__unit">تومان</span>
           </p>
-          <span class="fl-metric-card__hint">برآورد، بدون تسویه واقعی</span>
+          <span class="fl-metric-card__hint">برآورد بازارکده، بدون تسویه واقعی</span>
         </article>
       </div>
     </section>
 
-    <!-- Analyst Signal Operations -->
+    <!-- FinLARES Marketplace Qualification Threshold Card -->
+    <section class="fl-overview-section" aria-labelledby="analyst-qualification-title">
+      <div class="fl-overview-section__header">
+        <h2 id="analyst-qualification-title" class="fl-overview-section__title">
+          وضعیت احراز حدنصاب فروش سیگنال
+        </h2>
+        <span class="fl-meta-tag" [class.fl-meta-tag--gold]="!store.analystQualification().qualified">
+          {{ store.analystQualification().qualified ? 'تاییدشده برای فروش در بازارکده' : 'در حال تکمیل حدنصاب' }}
+        </span>
+      </div>
+
+      <div class="fl-qualification-grid">
+        @for (gate of store.analystQualification().gates; track gate.id) {
+          <article class="fl-metric-card">
+            <div class="fl-metric-card__top">
+              <span class="fl-metric-card__label">{{ gate.label }}</span>
+              <span class="fl-gate-status" [class.is-met]="gate.met">
+                {{ gate.met ? '✓ احراز شده' : 'در انتظار' }}
+              </span>
+            </div>
+            <p class="fl-metric-card__value fl-metric-card__value--compact ds-numeric">
+              {{ gate.currentDisplay }}
+            </p>
+            <span class="fl-metric-card__hint">معیار بازارکده: {{ gate.targetDisplay }}</span>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- Analyst Signal Operations + Copy-Trader Readiness -->
     <section class="fl-overview-section" aria-labelledby="analyst-ops-title">
       <div class="fl-overview-section__header">
-        <h2 id="analyst-ops-title" class="fl-overview-section__title">عملیات سیگنال</h2>
+        <h2 id="analyst-ops-title" class="fl-overview-section__title">عملیات سیگنال و انتشار</h2>
         <span class="fl-overview-section__meta ds-numeric">
           {{ store.analystMetrics().totalSignals | faNumber }} سیگنال ثبت‌شده
         </span>
@@ -265,10 +321,16 @@
         <div class="fl-distribution-card">
           <div class="d-flex align-items-center justify-content-between gap-2">
             <span class="fl-distribution-card__title">توزیع وضعیت سیگنال‌ها</span>
-            <span class="fl-metric-card__hint">همه وضعیت‌ها</span>
+            <span class="fl-metric-card__hint">تاریخچه کامل و غیرقابل‌حذف</span>
           </div>
 
           <div class="fl-status-bar" role="img" aria-label="نمودار توزیع وضعیت سیگنال‌ها">
+            @if (store.analystMetrics().activeCount > 0) {
+              <span
+                class="fl-status-bar__seg fl-status-bar__seg--active"
+                [style.flexGrow]="segmentWidthPct(store.analystMetrics().activeCount)"
+              ></span>
+            }
             <span
               class="fl-status-bar__seg fl-status-bar__seg--success"
               [style.flexGrow]="segmentWidthPct(store.analystMetrics().successfulCount)"
@@ -288,34 +350,46 @@
           </div>
 
           <div class="fl-status-legend">
+            @if (store.analystMetrics().activeCount > 0) {
+              <span class="fl-status-legend__item">
+                <span class="fl-status-legend__dot fl-status-legend__dot--active" aria-hidden="true"></span>
+                <span>فعال</span>
+                <strong class="ds-numeric">{{ store.analystMetrics().activeCount | faNumber }}</strong>
+              </span>
+            }
             <span class="fl-status-legend__item">
               <span class="fl-status-legend__dot fl-status-legend__dot--success" aria-hidden="true"></span>
               <span>موفق</span>
-              <strong class="fl-status-legend__count fl-status-legend__count--success ds-numeric">
+              <strong class="fl-status-legend__count--success ds-numeric">
                 {{ store.analystMetrics().successfulCount | faNumber }}
               </strong>
             </span>
             <span class="fl-status-legend__item">
               <span class="fl-status-legend__dot fl-status-legend__dot--failed" aria-hidden="true"></span>
               <span>ناموفق</span>
-              <strong class="fl-status-legend__count fl-status-legend__count--failed ds-numeric">
+              <strong class="fl-status-legend__count--failed ds-numeric">
                 {{ store.analystMetrics().failedCount | faNumber }}
               </strong>
             </span>
             <span class="fl-status-legend__item">
               <span class="fl-status-legend__dot fl-status-legend__dot--modified" aria-hidden="true"></span>
               <span>اصلاح‌شده</span>
-              <strong class="fl-status-legend__count fl-status-legend__count--modified ds-numeric">
+              <strong class="fl-status-legend__count--modified ds-numeric">
                 {{ store.analystMetrics().modifiedCount | faNumber }}
               </strong>
             </span>
             <span class="fl-status-legend__item">
               <span class="fl-status-legend__dot fl-status-legend__dot--canceled" aria-hidden="true"></span>
               <span>لغوشده</span>
-              <strong class="fl-status-legend__count fl-status-legend__count--canceled ds-numeric">
-                {{ store.analystMetrics().canceledCount | faNumber }}
-              </strong>
+              <strong class="ds-numeric">{{ store.analystMetrics().canceledCount | faNumber }}</strong>
             </span>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top border-secondary-subtle">
+            <span class="ds-type-caption text-body-secondary">
+              اتصال استراتژی به سامانه کپی‌تریدر فین‌لارس (به‌زودی پس از ارزیابی ریسک)
+            </span>
+            <a class="fl-metric-card__link" routerLink="/copy-trader">آشنایی با کپی‌تریدر</a>
           </div>
         </div>
 
@@ -324,9 +398,11 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
             <span>میز کار تحلیلگر</span>
           </div>
-          <a class="fl-studio-action-card__btn" routerLink="/profile/analyst-studio">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-            <span>ثبت سیگنال جدید</span>
+          <p class="ds-type-caption text-body-secondary mb-0">
+            سیگنال جدید خود را با قیمت، افق زمانی و نسبت ریسک به ریوارد در بازارکده ثبت کنید.
+          </p>
+          <a class="btn btn-primary btn-sm w-100" routerLink="/profile/analyst-studio">
+            ثبت سیگنال جدید
           </a>
         </div>
       </div>
@@ -335,22 +411,20 @@
     <!-- Analyst Recent Signals Table -->
     <section class="fl-overview-section" aria-labelledby="analyst-recent-title">
       <div class="fl-overview-section__header">
-        <h2 id="analyst-recent-title" class="fl-overview-section__title">آخرین سیگنال‌ها</h2>
-        <span class="fl-overview-section__meta">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span>تاریخچه فقط خواندنی</span>
-        </span>
+        <h2 id="analyst-recent-title" class="fl-overview-section__title">آخرین سیگنال‌های ثبت‌شده</h2>
+        <a class="fl-metric-card__link" routerLink="/profile/my-signals">مشاهده همه و اصلاح</a>
       </div>
 
       <div class="table-responsive" tabindex="0">
         <table class="table align-middle mb-0">
+          <caption class="visually-hidden">آخرین سیگنال‌های ثبت‌شده توسط تحلیلگر</caption>
           <thead>
             <tr>
               <th scope="col">نماد</th>
               <th scope="col">بازار</th>
               <th scope="col">جهت</th>
-              <th scope="col">حد سود / حد ضرر</th>
-              <th scope="col">نسبت سود به زیان</th>
+              <th scope="col">حد سود / ضرر</th>
+              <th scope="col">قیمت (تومان)</th>
               <th scope="col">وضعیت</th>
             </tr>
           </thead>
@@ -370,7 +444,7 @@
                   </span>
                 </td>
                 <td class="ds-numeric">{{ sig.targetPrice }} / {{ sig.stopPrice }}</td>
-                <td class="ds-numeric fw-semibold">{{ sig.riskReward | faNumber }}</td>
+                <td class="ds-numeric">{{ formatAmount(sig.priceToman) }}</td>
                 <td>
                   <span class="fl-outcome-pill" [attr.data-status]="sig.status">
                     <span class="fl-outcome-pill__dot" aria-hidden="true"></span>

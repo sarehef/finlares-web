@@ -5,7 +5,7 @@ import { CatalogData } from './services/catalog-data';
 const routes: Routes = [
   {
     path: '',
-    title: 'کاتالوگ MVP و Prototype',
+    title: 'آزمایشگاه محصول',
     providers: [CatalogData],
     loadComponent: () => import('./components/catalog-page/catalog-page'),
   },

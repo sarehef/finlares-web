@@ -18,97 +18,104 @@ describe('PricingPage', () => {
     localStorage.clear();
   });
 
-  it('should render introduction, 3 subscription plans, 3 commercial channels, and comparison table without preview badge or legal block', async () => {
+  it('should render 3 unified tier comparison cards with inline 1/3/6-month buttons and 3 clean offering cards without active services or English eyebrow spans', async () => {
     const fixture = TestBed.createComponent(PricingPage);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
+    const text = compiled.textContent ?? '';
 
-    expect(compiled.querySelector('h1')?.textContent?.trim()).toBe('تعرفه و مدل‌های تجاری');
+    expect(compiled.querySelector('h1')?.textContent?.trim()).toBe('تعرفه‌ها و پلن‌های دسترسی');
 
     const topologyImg = compiled.querySelector<HTMLImageElement>('img.fl-pricing__topology-img');
     expect(topologyImg?.getAttribute('src')).toBe('assets/images/pricing-engine-topology.svg');
-    expect(compiled.querySelector('.fl-pricing__topology-frame')).toBeNull();
-    expect(compiled.querySelector('.fl-pricing__diagram-caption')).toBeNull();
-    expect(compiled.textContent).not.toContain('۴ کانال تجاری');
 
+    // No internal business-plan jargon, English eyebrows, or removed sections
+    expect(text).not.toContain('C2B');
+    expect(text).not.toContain('کانال تجاری');
+    expect(text).not.toContain('EXPLORE PLATFORM');
+    expect(text).not.toContain('MARKETPLACE & ENTERPRISE');
+    expect(text).not.toContain('PLAN COMPARISON');
+    expect(text).not.toContain('FINLARES / PRICING');
+    expect(text).not.toContain('سرویس‌های فعال در');
+    expect(compiled.querySelectorAll('.fl-channel-card--active').length).toBe(0);
+    expect(compiled.querySelector('table.fl-pricing-table')).toBeNull();
+
+    // 3 unified tier cards each showing 7 check/cross comparison items and 3 duration buttons
     const subCards = compiled.querySelectorAll('.fl-pricing-card--sub');
     expect(subCards.length).toBe(3);
-    expect(compiled.textContent).toContain('۶۹۰٬۰۰۰');
-    expect(compiled.textContent).toContain('۱٬۸۶۰٬۰۰۰');
-    expect(compiled.textContent).toContain('۳٬۵۰۰٬۰۰۰');
-    expect(compiled.querySelector('.fl-pricing-card--featured')).toBeTruthy();
+    expect(text).toContain('پایه');
+    expect(text).toContain('حرفه‌ای');
+    expect(text).toContain('پلاتینیوم');
+    expect(subCards[0].querySelectorAll('.fl-tier-checklist__item').length).toBe(7);
+    expect(subCards[0].querySelectorAll('.fl-tier-checklist__item.is-included').length).toBe(2);
+    expect(subCards[0].querySelectorAll('.fl-tier-checklist__item.is-excluded').length).toBe(5);
+    expect(subCards[1].querySelectorAll('.fl-tier-checklist__item.is-included').length).toBe(4);
+    expect(subCards[2].querySelectorAll('.fl-tier-checklist__item.is-included').length).toBe(7);
+    expect(subCards[0].querySelectorAll('.fl-cycle-btn').length).toBe(3);
+    expect(subCards[0].textContent).toContain('۶۹۰٬۰۰۰');
+    expect(subCards[0].textContent).toContain('۱٬۸۶۰٬۰۰۰');
+    expect(subCards[0].textContent).toContain('۳٬۵۲۰٬۰۰۰');
     expect(compiled.querySelector('.fl-pricing-card--recommended')).toBeTruthy();
-    expect(subCards[1].textContent).toContain('۱۰٪ تخفیف');
-    expect(subCards[1].textContent).toContain('پیشنهاد شده');
-    expect(subCards[2].textContent).toContain('۱۵٪ تخفیف');
-    expect(subCards[2].textContent).toContain('اقتصادی‌ترین');
-    expect(subCards[2].querySelectorAll('.fl-pricing-card__badges .fl-pricing-badge').length).toBe(2);
-    expect(compiled.querySelector('.fl-pricing-cta--primary')).toBeNull();
+    expect(compiled.querySelector('.fl-pricing-card--featured')).toBeTruthy();
 
-    const channelCards = compiled.querySelectorAll('.fl-pricing-card--channel');
-    expect(channelCards.length).toBe(3);
-    expect(compiled.textContent).toContain('بازارگاه سیگنال‌های مالی');
-    expect(compiled.textContent).toContain('رابط برنامه‌نویسی هوش مالی');
-    expect(compiled.textContent).toContain('راهکارهای اختصاصی هوش مالی');
-
-    const rows = compiled.querySelectorAll('table.fl-pricing-table tbody tr');
-    expect(rows.length).toBe(4);
-
-    expect(compiled.textContent).not.toContain('نسخه نمایشی — بر اساس بیزینس پلن');
-    expect(compiled.textContent).not.toContain('ملاحظات حقوقی و اعتبارسنجی بازار');
-    expect(compiled.querySelector('.fl-pricing-legal')).toBeNull();
+    // 3 flexible/enterprise offering cards without cluttered status tags and with updated API CTA & کرسی spelling
+    const offeringCards = compiled.querySelectorAll('.fl-pricing-card--channel');
+    expect(offeringCards.length).toBe(3);
+    expect(text).toContain('خرید تکی سیگنال');
+    expect(text).toContain('API هوش مالی بر پایه توکن');
+    expect(text).toContain('پلاگین کپی‌تریدینگ سازمانی');
+    expect(text).toContain('درخواست دمو و استعلام');
+    expect(text).toContain('کرسی');
+    expect(text).not.toContain('کورسی');
+    expect(offeringCards[0].querySelector('.fl-pricing-badge--neutral')).toBeNull();
   });
 
-  it('should link CTAs to risk-assessment, analysts, and b2b routes', async () => {
+  it('should link offering CTAs to analysts and b2b routes', async () => {
     const fixture = TestBed.createComponent(PricingPage);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    const subLinks = Array.from(
-      compiled.querySelectorAll<HTMLAnchorElement>('.fl-pricing-card--sub a'),
-    ).map((a) => a.getAttribute('href'));
-    expect(subLinks).toEqual(['/risk-assessment', '/risk-assessment', '/risk-assessment']);
-
-    const channelLinks = Array.from(
+    const offeringLinks = Array.from(
       compiled.querySelectorAll<HTMLAnchorElement>('.fl-pricing-card--channel a'),
-    ).map((a) => a.getAttribute('href'));
-    expect(channelLinks).toEqual(['/analysts', '/b2b', '/b2b']);
+    ).map((a) => ({ href: a.getAttribute('href'), text: a.textContent?.trim() }));
+    expect(offeringLinks).toEqual([
+      { href: '/analysts', text: 'ورود به بازارکده سیگنال' },
+      { href: '/b2b', text: 'درخواست دمو و استعلام' },
+      { href: '/b2b', text: 'درخواست دمو و همکاری' },
+    ]);
   });
 
-  it('should render the active FinLARES services and channels section', async () => {
-    const fixture = TestBed.createComponent(PricingPage);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-
-    expect(compiled.querySelectorAll('.fl-channel-card--active').length).toBe(3);
-    expect(compiled.textContent).toContain('B2C Signal Marketplace');
-    expect(compiled.textContent).toContain('B2C Subscription-Based Investment Intelligence');
-  });
-
-  it('should add and remove a subscription plan in the cart store when clicked', async () => {
+  it('should add and remove any tier+duration directly in the cart store when clicking its duration button', async () => {
     const cart = TestBed.inject(CartStore);
     const fixture = TestBed.createComponent(PricingPage);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    const addButtons = compiled.querySelectorAll<HTMLButtonElement>('.fl-pricing-card--sub button');
-    expect(addButtons.length).toBe(3);
+    const basicMonthlyBtn = compiled.querySelector<HTMLButtonElement>(
+      '.fl-cycle-btn[data-tier="basic"][data-cycle="monthly"]',
+    )!;
+    const proQuarterlyBtn = compiled.querySelector<HTMLButtonElement>(
+      '.fl-cycle-btn[data-tier="pro"][data-cycle="quarterly"]',
+    )!;
+
     expect(cart.count()).toBe(0);
 
-    addButtons[0].click();
+    basicMonthlyBtn.click();
+    proQuarterlyBtn.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(cart.count()).toBe(2);
+    expect(cart.has('sub-basic-monthly')).toBe(true);
+    expect(cart.has('sub-pro-quarterly')).toBe(true);
+    expect(basicMonthlyBtn.textContent).toContain('در سبد خرید');
+    expect(proQuarterlyBtn.textContent).toContain('در سبد خرید');
+
+    basicMonthlyBtn.click();
     fixture.detectChanges();
     await fixture.whenStable();
 
     expect(cart.count()).toBe(1);
-    expect(cart.has('sub-monthly')).toBe(true);
-    expect(addButtons[0].textContent).toContain('در سبد خرید');
-
-    addButtons[0].click();
-    fixture.detectChanges();
-    await fixture.whenStable();
-
-    expect(cart.count()).toBe(0);
-    expect(addButtons[0].textContent).toContain('افزودن به سبد خرید');
+    expect(cart.has('sub-basic-monthly')).toBe(false);
   });
 });
-

@@ -3,12 +3,16 @@ import { RouterLink } from '@angular/router';
 
 import { CartStore } from '../../../../core/services/cart-store';
 import { FaNumberPipe } from '../../../../shared/pipes/fa-number-pipe';
-import { SubscriptionPlan } from '../../../pricing/models/pricing.model';
+import {
+  BillingCycleId,
+  BillingCycleOption,
+  SubscriptionTier,
+} from '../../../pricing/models/pricing.model';
 import { PricingData } from '../../../pricing/services/pricing-data';
 import { formatToman } from '../../models/profile.model';
 import { ProfileStore } from '../../services/profile-store';
 
-/** Subscription plan summary, purchase actions, and mock billing history for investors. */
+/** Subscription plan summary, tiered duration purchase actions, and mock billing history. */
 @Component({
   selector: 'app-profile-subscription-page',
   imports: [RouterLink, FaNumberPipe],
@@ -20,28 +24,34 @@ export default class ProfileSubscriptionPage {
 
   protected readonly store = inject(ProfileStore);
   protected readonly cart = inject(CartStore);
-  protected readonly subscriptionPlans = this.pricingData.subscriptionPlans;
+  protected readonly billingCycles = this.pricingData.billingCycles;
+  protected readonly subscriptionTiers = this.pricingData.subscriptionTiers;
+
+  protected totalPriceFor(tier: SubscriptionTier, cycle: BillingCycleOption): number {
+    return this.pricingData.computeTotalPriceToman(tier, cycle);
+  }
 
   protected formatAmount(amount: number): string {
     return formatToman(amount);
   }
 
-  protected cartItemId(plan: SubscriptionPlan): string {
-    return `sub-${plan.id}`;
+  protected cartItemId(tier: SubscriptionTier, cycleId: BillingCycleId): string {
+    return `sub-${tier.id}-${cycleId}`;
   }
 
-  protected isInCart(plan: SubscriptionPlan): boolean {
-    return this.cart.has(this.cartItemId(plan));
+  protected isInCart(tier: SubscriptionTier, cycleId: BillingCycleId): boolean {
+    return this.cart.has(this.cartItemId(tier, cycleId));
   }
 
-  protected togglePlanInCart(plan: SubscriptionPlan): void {
+  protected togglePlanInCart(tier: SubscriptionTier, cycle: BillingCycleOption): void {
+    const totalPrice = this.totalPriceFor(tier, cycle);
     this.cart.toggle({
-      id: this.cartItemId(plan),
+      id: this.cartItemId(tier, cycle.id),
       kind: 'product',
-      title: `اشتراک ${plan.name} هوش سرمایه‌گذاری`,
-      subtitle: `${plan.durationLabel} · ${formatToman(plan.totalPriceToman)} تومان`,
-      meta: `SUB-${plan.id.toUpperCase()}`,
-      priceToman: plan.totalPriceToman,
+      title: `اشتراک ${tier.name} فین‌لارس (${cycle.label})`,
+      subtitle: `${cycle.durationLabel} · ${formatToman(totalPrice)} تومان`,
+      meta: `SUB-${tier.id.toUpperCase()}-${cycle.months}M`,
+      priceToman: totalPrice,
     });
   }
 }

@@ -1,9 +1,9 @@
-<div class="fl-profile-shell">
+<div class="fl-profile-shell" [attr.data-portal-role]="store.role()">
   <!-- Mobile Drawer Trigger -->
   <div class="fl-profile-shell__mobile-bar d-lg-none">
     <button
       type="button"
-      class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-2"
+      class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2"
       [attr.aria-expanded]="drawerOpen()"
       aria-controls="profile-sidebar-panel"
       (click)="toggleDrawer()"
@@ -15,7 +15,10 @@
       </svg>
       <span>منوی حساب</span>
     </button>
-    <span class="fl-profile-shell__route-pill" lang="en" dir="ltr">{{ currentPath() }}</span>
+    <span class="fl-profile-shell__role-pill">
+      <span class="fl-profile-shell__role-dot" aria-hidden="true"></span>
+      <span>{{ roleTitle() }}</span>
+    </span>
   </div>
 
   <!-- Sidebar (Desktop sticky inline-start, Mobile collapsible/off-canvas) -->

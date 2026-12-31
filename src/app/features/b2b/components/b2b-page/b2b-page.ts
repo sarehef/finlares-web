@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 
 import {
   B2B_CHANNEL_LABELS,
@@ -25,6 +25,7 @@ const EMPTY_DRAFT: B2bInquiryDraft = {
 })
 export default class B2bPage {
   private readonly content = inject(B2bContent);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected readonly solutions = this.content.solutions;
   protected readonly audiencePoints = this.content.audiencePoints;
@@ -57,6 +58,14 @@ export default class B2bPage {
 
     const validationErrors = validateB2bInquiry(this.draft());
     if (Object.keys(validationErrors).length > 0) {
+      const firstInvalidId = validationErrors.organizationName
+        ? '#b2b-org'
+        : validationErrors.contactName
+          ? '#b2b-name'
+          : validationErrors.contactInfo
+            ? '#b2b-contact'
+            : '#b2b-message';
+      this.host.nativeElement.querySelector<HTMLElement>(firstInvalidId)?.focus();
       return;
     }
 

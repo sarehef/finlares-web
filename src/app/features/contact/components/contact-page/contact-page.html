@@ -40,16 +40,19 @@
                 </label>
                 <input
                   id="contact-name"
+                  name="fullName"
                   type="text"
+                  autocomplete="name"
                   class="form-control"
                   [class.is-invalid]="errors().fullName"
                   [value]="draft().fullName"
                   [attr.aria-invalid]="errors().fullName ? 'true' : null"
+                  [attr.aria-describedby]="errors().fullName ? 'contact-name-error' : null"
                   (input)="updateField('fullName', $event)"
                   required
                 />
                 @if (errors().fullName; as error) {
-                  <div class="invalid-feedback d-block" role="alert">{{ error }}</div>
+                  <div id="contact-name-error" class="invalid-feedback d-block" role="alert">{{ error }}</div>
                 }
               </div>
 
@@ -59,18 +62,24 @@
                 </label>
                 <input
                   id="contact-info"
+                  name="contactInfo"
                   type="text"
                   dir="ltr"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
                   class="form-control"
                   placeholder="name@example.com"
                   [class.is-invalid]="errors().contactInfo"
                   [value]="draft().contactInfo"
                   [attr.aria-invalid]="errors().contactInfo ? 'true' : null"
+                  [attr.aria-describedby]="errors().contactInfo ? 'contact-info-error' : null"
                   (input)="updateField('contactInfo', $event)"
                   required
                 />
                 @if (errors().contactInfo; as error) {
-                  <div class="invalid-feedback d-block" role="alert">{{ error }}</div>
+                  <div id="contact-info-error" class="invalid-feedback d-block" role="alert">{{ error }}</div>
                 }
               </div>
             </div>
@@ -81,16 +90,18 @@
               </label>
               <input
                 id="contact-subject"
+                name="subject"
                 type="text"
                 class="form-control"
                 [class.is-invalid]="errors().subject"
                 [value]="draft().subject"
                 [attr.aria-invalid]="errors().subject ? 'true' : null"
+                [attr.aria-describedby]="errors().subject ? 'contact-subject-error' : null"
                 (input)="updateField('subject', $event)"
                 required
               />
               @if (errors().subject; as error) {
-                <div class="invalid-feedback d-block" role="alert">{{ error }}</div>
+                <div id="contact-subject-error" class="invalid-feedback d-block" role="alert">{{ error }}</div>
               }
             </div>
 
@@ -100,21 +111,23 @@
               </label>
               <textarea
                 id="contact-message"
+                name="message"
                 rows="4"
                 class="form-control"
                 [class.is-invalid]="errors().message"
                 [value]="draft().message"
                 [attr.aria-invalid]="errors().message ? 'true' : null"
+                [attr.aria-describedby]="errors().message ? 'contact-message-error' : null"
                 (input)="updateField('message', $event)"
                 required
               ></textarea>
               @if (errors().message; as error) {
-                <div class="invalid-feedback d-block" role="alert">{{ error }}</div>
+                <div id="contact-message-error" class="invalid-feedback d-block" role="alert">{{ error }}</div>
               }
             </div>
 
             <div class="d-flex flex-wrap gap-3">
-              <button type="submit" class="btn btn-primary" [disabled]="hasEmptyRequiredField()">
+              <button type="submit" class="btn btn-primary">
                 ارسال پیام
               </button>
               <button type="button" class="btn btn-outline-secondary" (click)="resetForm()">

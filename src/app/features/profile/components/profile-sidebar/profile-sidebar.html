@@ -2,7 +2,7 @@
   <div class="fl-profile-sidebar__top">
     <!-- Identity Header -->
     <div class="fl-profile-sidebar__identity">
-      <div class="fl-profile-sidebar__avatar" [class.fl-profile-sidebar__avatar--gold]="store.role() === 'analyst'">
+      <div class="fl-profile-sidebar__avatar">
         @if (store.role() === 'analyst') {
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="8" r="4"/>
@@ -15,18 +15,11 @@
             <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>
           </svg>
         }
-        <span
-          class="fl-profile-sidebar__status-dot"
-          [class.fl-profile-sidebar__status-dot--gold]="store.role() === 'analyst'"
-          aria-hidden="true"
-        ></span>
+        <span class="fl-profile-sidebar__status-dot" aria-hidden="true"></span>
       </div>
       <div class="fl-profile-sidebar__identity-meta">
         <span class="fl-profile-sidebar__name">{{ store.activeAccount().displayName }}</span>
-        <span
-          class="fl-profile-sidebar__badge"
-          [class.fl-profile-sidebar__badge--gold]="store.role() === 'analyst'"
-        >
+        <span class="fl-profile-sidebar__badge">
           {{ store.activeAccount().roleBadge }}
         </span>
       </div>
@@ -40,7 +33,7 @@
     >
       <button
         type="button"
-        class="fl-role-switcher__btn"
+        class="fl-role-switcher__btn fl-role-switcher__btn--user"
         [class.is-active]="store.role() === 'user'"
         [attr.aria-pressed]="store.role() === 'user'"
         (click)="switchRole('user')"
@@ -58,7 +51,7 @@
         (click)="switchRole('analyst')"
       >
         @if (store.role() === 'analyst') {
-          <span class="fl-role-switcher__dot fl-role-switcher__dot--gold" aria-hidden="true"></span>
+          <span class="fl-role-switcher__dot" aria-hidden="true"></span>
         }
         <span>تحلیلگر</span>
       </button>

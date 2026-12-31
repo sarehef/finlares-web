@@ -139,7 +139,7 @@ describe('AnalystsPage (Signal Marketplace)', () => {
     expect(store.totalFilteredCount()).toBe(0);
     expect(fixture.nativeElement.querySelector('app-empty-state')).not.toBeNull();
 
-    store.setSearchQuery('آرش رادمنش');
+    store.setSearchQuery('SIG-2500');
     fixture.detectChanges();
     await fixture.whenStable();
     expect(store.totalFilteredCount()).toBeGreaterThan(0);

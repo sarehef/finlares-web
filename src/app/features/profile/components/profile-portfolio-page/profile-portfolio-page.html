@@ -1,9 +1,9 @@
 <div class="d-flex flex-column gap-4">
-  <header class="fl-glass-card d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+  <header class="fl-portal-header d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
     <div class="d-flex flex-column gap-1">
-      <h1 class="ds-type-h3 mb-0">پروفایل ریسک و سبد سرمایه‌گذاری</h1>
+      <h1 class="ds-type-h2 mb-0">پروفایل ریسک و سبد سرمایه‌گذاری</h1>
       <p class="ds-type-body-sm text-body-secondary mb-0">
-        نتیجه آخرین ارزیابی ریسک شما و دسترسی مستقیم به داشبورد ترکیب دارایی‌ها.
+        نتیجه آخرین ارزیابی ریسک شما و پیش‌نمایش وزن دارایی‌های پیشنهادی فین‌لارس.
       </p>
     </div>
     <a class="btn btn-primary btn-sm text-nowrap" routerLink="/portfolio">ورود به سبد سرمایه‌گذاری</a>
@@ -30,6 +30,24 @@
           <span class="ds-type-caption text-body-secondary">آخرین به‌روزرسانی</span>
           <span class="ds-type-body fw-medium">{{ completedAtLabel() }}</span>
         </article>
+      </div>
+    </section>
+
+    <section class="fl-glass-card d-flex flex-column gap-3" aria-labelledby="profile-alloc-title">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h2 id="profile-alloc-title" class="ds-type-h5 mb-0">ترکیب پیشنهادی دارایی‌ها</h2>
+        <span class="ds-type-caption text-body-secondary">بر اساس ریسک {{ profileLabel() }}</span>
+      </div>
+
+      <div class="row row-cols-2 row-cols-md-4 g-3">
+        @for (slice of allocationSlices(); track slice.id) {
+          <div class="col">
+            <div class="p-3 border rounded h-100 d-flex flex-column gap-1">
+              <span class="ds-type-caption text-body-secondary">{{ slice.label }}</span>
+              <span class="ds-type-h4 mb-0 ds-numeric">{{ slice.weightPercent | faNumber }}٪</span>
+            </div>
+          </div>
+        }
       </div>
     </section>
 

@@ -19,10 +19,12 @@
 $brand-primary: #E6F1F5;
 $brand-secondary: #B47A83;
 
-// Functional and premium accent palettes.
+// Functional, premium, and dual-portal role accent palettes.
 $brand-extra: (
   "accent": #38A3A5,
   "gold": #B49A5A,
+  "portal-user": #4CC38A,
+  "portal-analyst": #8B7CF6,
 );
 
 // Neutral (ink-slate) seed.

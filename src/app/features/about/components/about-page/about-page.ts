@@ -33,12 +33,6 @@ interface TeamMember {
   readonly socials: readonly TeamSocialLink[];
 }
 
-const DEFAULT_SOCIALS: readonly TeamSocialLink[] = [
-  { platform: 'linkedin', label: 'لینکدین' },
-  { platform: 'github', label: 'گیت‌هاب' },
-  { platform: 'instagram', label: 'اینستاگرام' },
-];
-
 const TEAM_MEMBERS: readonly TeamMember[] = [
   {
     id: 'behnam-taki',
@@ -48,7 +42,7 @@ const TEAM_MEMBERS: readonly TeamMember[] = [
     bio: [
       'دکتری هوش مصنوعی',
       'دانشگاه علم و صنعت ایران',
-      'هماهنگی راهبردی - نظارت فنی - زیرساخت - DevOps',
+      'هماهنگی راهبردی · نظارت فنی · زیرساخت و DevOps',
     ],
     photoPath: 'assets/images/team/behnam-taki.jpg',
     photoAlt: 'تصویر بهنام تاکی، مدیرعامل',
@@ -66,7 +60,7 @@ const TEAM_MEMBERS: readonly TeamMember[] = [
     bio: [
       'کارشناسی ارشد هوش مصنوعی',
       'دانشگاه علم و صنعت ایران',
-      'راهبری محصول - طراحی معماری فنی',
+      'راهبری محصول · طراحی معماری هسته هوش مالی',
     ],
     photoPath: 'assets/images/team/mohammad-khaki.jpg',
     photoAlt: 'تصویر محمد خاکی، مدیر محصول هوش مصنوعی و فناوری',
@@ -80,59 +74,19 @@ const TEAM_MEMBERS: readonly TeamMember[] = [
     id: 'sareh-eftekhari',
     roleCode: 'CDO',
     name: 'ساره افتخاری',
-    roleLabel: 'مدیر ارشد داده',
+    roleLabel: 'مدیر طراحی محصول و پژوهش داده',
     bio: [
       'کارشناسی ارشد هوش مصنوعی',
       'دانشگاه علم و صنعت ایران',
-      'پژوهش و داده - ارزیابی روش‌های هوش مصنوعی',
-      'توسعه رابط کاربری',
+      'پژوهش و ارزیابی هوش مصنوعی · تجربه کاربری و رابط وب',
     ],
     photoPath: 'assets/images/team/sareh-eftekhari.jpg',
-    photoAlt: 'تصویر ساره افتخاری، مدیر ارشد داده',
+    photoAlt: 'تصویر ساره افتخاری، مدیر طراحی محصول و پژوهش داده',
     socials: [
       { platform: 'linkedin', label: 'لینکدین', href: 'https://linkedin.com/in/sareh-eftekhari' },
       { platform: 'github', label: 'گیت‌هاب', href: 'https://github.com/sarehef' },
       { platform: 'instagram', label: 'اینستاگرام', href: 'https://www.instagram.com/sarehef' },
     ],
-  },
-  {
-    id: 'parsa-moradi',
-    roleCode: 'SECURITY',
-    name: 'پارسا مرادی',
-    roleLabel: 'سرپرست امنیت و انطباق',
-    bio: [
-      'حفاظت از داده‌ها - ثبت تغییرناپذیر سوابق تحلیلی',
-      'هم‌راستایی با استانداردهای حریم خصوصی',
-    ],
-    photoPath: 'assets/images/team/fake-parsa.svg',
-    photoAlt: 'تصویر جایگزین پارسا مرادی، سرپرست امنیت و انطباق',
-    socials: DEFAULT_SOCIALS,
-  },
-  {
-    id: 'niloofar-karimi',
-    roleCode: 'DESIGN',
-    name: 'نیلوفر کریمی',
-    roleLabel: 'سرپرست طراحی محصول',
-    bio: [
-      'طراحی سیستم‌های تعاملی - تجربه کاربری مبتنی بر داده',
-      'خوانایی گزارش‌ها و داشبوردهای مالی',
-    ],
-    photoPath: 'assets/images/team/fake-niloofar.svg',
-    photoAlt: 'تصویر جایگزین نیلوفر کریمی، سرپرست طراحی محصول',
-    socials: DEFAULT_SOCIALS,
-  },
-  {
-    id: 'arash-rezaei',
-    roleCode: 'QUANT',
-    name: 'آرش رضایی',
-    roleLabel: 'تحلیلگر ارشد کمی',
-    bio: [
-      'مدل‌سازی آماری بازار - طراحی معیارهای ریسک و بازده',
-      'اجرای آزمون‌های تاریخی بر روی سیگنال‌ها',
-    ],
-    photoPath: 'assets/images/team/fake-arash.svg',
-    photoAlt: 'تصویر جایگزین آرش رضایی، تحلیلگر ارشد کمی',
-    socials: DEFAULT_SOCIALS,
   },
 ];
 

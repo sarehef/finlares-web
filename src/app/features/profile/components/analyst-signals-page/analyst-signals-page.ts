@@ -29,6 +29,7 @@ export default class AnalystSignalsPage {
 
   protected readonly filters: readonly { readonly value: SignalFilter; readonly label: string }[] = [
     { value: 'all', label: 'همه' },
+    { value: 'active', label: 'فعال' },
     { value: 'successful', label: 'موفق' },
     { value: 'failed', label: 'ناموفق' },
     { value: 'modified', label: 'اصلاح‌شده' },
@@ -46,6 +47,8 @@ export default class AnalystSignalsPage {
     switch (filter) {
       case 'all':
         return metrics.totalSignals;
+      case 'active':
+        return metrics.activeCount;
       case 'successful':
         return metrics.successfulCount;
       case 'failed':

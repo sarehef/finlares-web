@@ -8,10 +8,11 @@ import {
   SIGNAL_DIRECTION_LABELS,
   SignalDirection,
   computeRiskReward,
+  formatToman,
 } from '../../models/profile.model';
 import { ProfileStore } from '../../services/profile-store';
 
-/** Analyst workspace form to publish a new local preview signal with live R/R calculation. */
+/** Analyst workspace form to publish a new active signal with pricing, horizon, and live R/R preview. */
 @Component({
   selector: 'app-analyst-studio-page',
   imports: [ReactiveFormsModule, RouterLink, DisclaimerBanner, FaNumberPipe],
@@ -33,6 +34,8 @@ export default class AnalystStudioPage {
     stopPrice: ['۳٬۳۵۰', [Validators.required]],
     takeProfitPct: [4.5, [Validators.required, Validators.min(0.1)]],
     stopLossPct: [2.0, [Validators.required, Validators.min(0.1)]],
+    priceToman: [95_000, [Validators.required, Validators.min(10_000)]],
+    horizonLabel: ['کوتاه‌مدت (۱ تا ۲ هفته)', [Validators.required]],
     originalNote: ['', [Validators.required, Validators.minLength(8)]],
   });
 
@@ -41,6 +44,10 @@ export default class AnalystStudioPage {
     const sl = Number(this.form.controls.stopLossPct.value) || 0;
     return computeRiskReward(tp, sl);
   });
+
+  protected formatAmount(amount: number): string {
+    return formatToman(Number(amount) || 0);
+  }
 
   protected publish(): void {
     if (this.form.invalid) {
@@ -54,6 +61,7 @@ export default class AnalystStudioPage {
       isLatinSymbol: isLatin,
       takeProfitPct: Number(raw.takeProfitPct),
       stopLossPct: Number(raw.stopLossPct),
+      priceToman: Number(raw.priceToman),
     });
     this.publishedId.set(created.id);
     this.form.controls.originalNote.reset('');

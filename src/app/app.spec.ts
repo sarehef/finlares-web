@@ -58,10 +58,10 @@ describe('App', () => {
       };
     });
     expect(desktopItems).toEqual([
-      { href: '/', text: 'فین لارس', isDropdown: false },
+      { href: '/', text: 'فین‌لارس', isDropdown: false },
       { href: null, text: 'محصولات', isDropdown: true },
       { href: '/feed', text: 'نیوز فید و بلاگ', isDropdown: false },
-      { href: '/catalog', text: 'کاتالوگ MVP and Prototype', isDropdown: false },
+      { href: '/catalog', text: 'آزمایشگاه محصول', isDropdown: false },
       { href: '/pricing', text: 'تعرفه‌ها', isDropdown: false },
       { href: '/about', text: 'درباره ما', isDropdown: false },
       { href: '/contact', text: 'تماس با ما', isDropdown: false },
@@ -120,7 +120,9 @@ describe('App', () => {
       }));
       expect(productLinks).toEqual([
         { href: '/analysts', text: 'بازارکده سیگنال' },
-        { href: '/copy-trader', text: 'کپی تریدر' },
+        { href: '/portfolio', text: 'سبد هوشمند و ریسک‌سنجی' },
+        { href: '/copy-trader', text: 'کپی‌تریدر' },
+        { href: '/b2b', text: 'راهکارهای سازمانی' },
       ]);
 
       productsItem.dispatchEvent(new MouseEvent('mouseleave'));
@@ -235,8 +237,9 @@ describe('App', () => {
     expect(footer?.textContent).toContain('FinLARES');
     expect(footer?.textContent).toContain('دسترسی سریع');
     expect(footer?.textContent).toContain('راهنمایی و آموزش');
-    expect(footer?.textContent).toContain('همکاران تجاری');
+    expect(footer?.textContent).toContain('اکوسیستم و همراهان');
     expect(footer?.textContent).toContain('ارتباط با ما');
+    expect(footer?.textContent).not.toContain('همکاران تجاری');
     expect(footer?.textContent).not.toContain('شبکه‌های اجتماعی');
     expect(footer?.textContent).toContain('تمامی حقوق محفوظ است');
 
@@ -259,11 +262,12 @@ describe('App', () => {
     const partners = Array.from(
       footer?.querySelectorAll('.fl-partner-list .fl-partner-badge') ?? [],
     ).map((el) => el.textContent?.trim());
-    expect(partners).toEqual(['همراه اول', 'کوئرا', 'کورسی']);
+    expect(partners).toEqual(['همراه اول', 'کوئرا', 'کرسی']);
 
-    expect(footer?.querySelector('a[href="tel:+982112345678"]')).toBeTruthy();
     expect(footer?.querySelector('a[href="mailto:support@finlares.ir"]')).toBeTruthy();
-    expect(footer?.textContent).toContain('تهران، آدرس دفتر مرکزی');
+    expect(footer?.querySelector('a[href="mailto:b2b@finlares.ir"]')).toBeTruthy();
+    expect(footer?.textContent).toContain('تهران، ایران');
+    expect(footer?.querySelector('a[href="tel:+982112345678"]')).toBeNull();
 
     const socialLinks = Array.from(
       footer?.querySelectorAll<HTMLAnchorElement>('.fl-social-list a.fl-social-link') ?? [],

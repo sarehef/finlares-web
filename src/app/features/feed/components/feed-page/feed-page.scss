@@ -31,12 +31,13 @@
   block-size: 3.375rem;
   border-radius: ds.radius("md");
   background-color: color-mix(in srgb, ds.color-token("surface-sunken") 72%, transparent);
-  border: ds.border-width("thin") solid color-mix(in srgb, ds.color-token("text-primary") 13%, transparent);
+  border: ds.border-width("thin") solid ds.color-token("border-strong");
   padding-inline: ds.space(3);
   transition: border-color ds.duration("fast") var(--fl-ease);
 
-  &:focus-within {
-    border-color: color-mix(in srgb, var(--fl-color-accent) 85%, transparent);
+  &:has(:focus-visible) {
+    @include ds.focus-ring;
+    border-color: var(--fl-color-accent);
   }
 }
 

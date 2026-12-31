@@ -3,47 +3,47 @@ import { RouterLink } from '@angular/router';
 
 import { CartStore } from '../../../../core/services/cart-store';
 import { FaNumberPipe } from '../../../../shared/pipes/fa-number-pipe';
-import { HomeContent } from '../../../home/services/home-content';
-import { SubscriptionPlan } from '../../models/pricing.model';
+import { BillingCycleId, BillingCycleOption, SubscriptionTier } from '../../models/pricing.model';
 import { PricingData } from '../../services/pricing-data';
 
 const FA_NUMBER = new Intl.NumberFormat('fa-IR');
 
-/** Pricing & commercial models page presenting all four FinLARES revenue channels. */
+/** User-facing pricing page with unified tier comparison cards and inline duration buttons. */
 @Component({
   selector: 'app-pricing-page',
   imports: [RouterLink, FaNumberPipe],
-  providers: [HomeContent],
   templateUrl: './pricing-page.html',
   styleUrl: './pricing-page.scss',
 })
 export default class PricingPage {
   private readonly pricingData = inject(PricingData);
-  private readonly homeContent = inject(HomeContent);
   protected readonly cart = inject(CartStore);
 
-  protected readonly subscriptionPlans = this.pricingData.subscriptionPlans;
-  protected readonly commercialChannels = this.pricingData.commercialChannels;
-  protected readonly comparisonRows = this.pricingData.comparisonRows;
-  protected readonly activeChannels = this.homeContent.activeChannels;
+  protected readonly billingCycles = this.pricingData.billingCycles;
+  protected readonly subscriptionTiers = this.pricingData.subscriptionTiers;
+  protected readonly flexibleOfferings = this.pricingData.flexibleOfferings;
 
-  protected cartItemId(plan: SubscriptionPlan): string {
-    return `sub-${plan.id}`;
+  protected totalPriceFor(tier: SubscriptionTier, cycle: BillingCycleOption): number {
+    return this.pricingData.computeTotalPriceToman(tier, cycle);
   }
 
-  protected isInCart(plan: SubscriptionPlan): boolean {
-    return this.cart.has(this.cartItemId(plan));
+  protected cartItemId(tier: SubscriptionTier, cycleId: BillingCycleId): string {
+    return `sub-${tier.id}-${cycleId}`;
   }
 
-  protected togglePlanInCart(plan: SubscriptionPlan): void {
+  protected isInCart(tier: SubscriptionTier, cycleId: BillingCycleId): boolean {
+    return this.cart.has(this.cartItemId(tier, cycleId));
+  }
+
+  protected togglePlanInCart(tier: SubscriptionTier, cycle: BillingCycleOption): void {
+    const totalPrice = this.totalPriceFor(tier, cycle);
     this.cart.toggle({
-      id: this.cartItemId(plan),
+      id: this.cartItemId(tier, cycle.id),
       kind: 'product',
-      title: `اشتراک ${plan.name} هوش سرمایه‌گذاری`,
-      subtitle: `${plan.durationLabel} · ${FA_NUMBER.format(plan.totalPriceToman)} تومان`,
-      meta: `SUB-${plan.id.toUpperCase()}`,
-      priceToman: plan.totalPriceToman,
+      title: `اشتراک ${tier.name} فین‌لارس (${cycle.label})`,
+      subtitle: `${cycle.durationLabel} · ${FA_NUMBER.format(totalPrice)} تومان`,
+      meta: `SUB-${tier.id.toUpperCase()}-${cycle.months}M`,
+      priceToman: totalPrice,
     });
   }
 }
-

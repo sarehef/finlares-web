@@ -43,15 +43,15 @@ export class AppFooter {
   protected readonly partners: readonly PartnerItem[] = [
     { id: 'mci', name: 'همراه اول' },
     { id: 'quera', name: 'کوئرا' },
-    { id: 'korsi', name: 'کورسی' },
+    { id: 'korsi', name: 'کرسی' },
   ];
 
   protected readonly contactInfo = {
-    phoneDisplay: '۰۲۱-۱۲۳۴۵۶۷۸',
-    phoneHref: 'tel:+982112345678',
     email: 'support@finlares.ir',
     emailHref: 'mailto:support@finlares.ir',
-    address: 'تهران، آدرس دفتر مرکزی',
+    b2bEmail: 'b2b@finlares.ir',
+    b2bEmailHref: 'mailto:b2b@finlares.ir',
+    location: 'تهران، ایران',
   } as const;
 
   protected readonly socialMedias = {

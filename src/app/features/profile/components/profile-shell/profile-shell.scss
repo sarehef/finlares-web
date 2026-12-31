@@ -65,8 +65,22 @@
   min-inline-size: 0;
 }
 
-.fl-profile-shell__route-pill {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+.fl-profile-shell__role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: ds.space(2);
+  padding: 3px ds.space(3);
+  border-radius: ds.radius("pill");
+  background: var(--fl-portal-accent-subtle);
+  border: ds.border-width("thin") solid var(--fl-portal-accent-border);
+  color: var(--fl-portal-accent-text);
   font-size: ds.font-size("xs");
-  color: ds.color-token("text-tertiary");
+  font-weight: ds.font-weight("semibold");
+}
+
+.fl-profile-shell__role-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: ds.radius("circle");
+  background: var(--fl-portal-accent);
 }

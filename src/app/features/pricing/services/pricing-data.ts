@@ -1,140 +1,138 @@
 import { Injectable } from '@angular/core';
 
 import {
-  CommercialChannel,
-  ComparisonRow,
-  SubscriptionPlan,
+  BillingCycleId,
+  BillingCycleOption,
+  FlexibleOffering,
+  SubscriptionTier,
 } from '../models/pricing.model';
 
 /**
- * In-memory pricing & commercial model data derived from the FinLARES business plan.
- * Replace with an HTTP adapter once backend pricing endpoints are available.
+ * In-memory user-facing pricing data for FinLARES tiered subscriptions,
+ * single-signal marketplace access, and enterprise offerings.
  */
 @Injectable()
 export class PricingData {
-  readonly subscriptionPlans: readonly SubscriptionPlan[] = [
+  readonly billingCycles: readonly BillingCycleOption[] = [
     {
       id: 'monthly',
-      name: 'ماهانه',
+      label: 'ماهانه',
+      months: 1,
       durationLabel: '۱ ماهه',
-      totalPriceToman: 690_000,
-      monthlyEquivalentToman: 690_000,
-      features: ['ارزیابی ریسک سرمایه‌گذاری', 'دسترسی به تحلیل‌های هوش مالی'],
-      ctaLabel: 'شروع ارزیابی ریسک',
-      ctaRoute: '/risk-assessment',
+      discountPercent: 0,
     },
     {
       id: 'quarterly',
-      name: 'سه‌ماهه',
+      label: 'سه‌ماهه',
+      months: 3,
       durationLabel: '۳ ماهه',
-      totalPriceToman: 1_860_000,
-      monthlyEquivalentToman: 620_000,
+      discountPercent: 10,
       discountBadge: '۱۰٪ تخفیف',
-      recommendedBadge: 'پیشنهاد شده',
-      recommended: true,
-      features: ['ارزیابی ریسک سرمایه‌گذاری', 'دسترسی به تحلیل‌های هوش مالی'],
-      ctaLabel: 'شروع ارزیابی ریسک',
-      ctaRoute: '/risk-assessment',
     },
     {
       id: 'semiannual',
-      name: 'شش‌ماهه',
+      label: 'شش‌ماهه',
+      months: 6,
       durationLabel: '۶ ماهه',
-      totalPriceToman: 3_500_000,
-      monthlyEquivalentToman: 583_000,
+      discountPercent: 15,
       discountBadge: '۱۵٪ تخفیف',
-      highlightBadge: 'اقتصادی‌ترین',
-      highlighted: true,
-      features: ['ارزیابی ریسک سرمایه‌گذاری', 'دسترسی به تحلیل‌های هوش مالی'],
-      ctaLabel: 'شروع ارزیابی ریسک',
-      ctaRoute: '/risk-assessment',
     },
   ];
 
-  readonly commercialChannels: readonly CommercialChannel[] = [
+  readonly subscriptionTiers: readonly SubscriptionTier[] = [
+    {
+      id: 'basic',
+      name: 'پایه',
+      tagline: 'شروع منظم سرمایه‌گذاری متناسب با پروفایل ریسک شما',
+      baseMonthlyToman: 690_000,
+      features: [
+        { id: 'risk-portfolio', label: 'ارزیابی ریسک و پیشنهاد سبد شخصی', included: true },
+        { id: 'market-analysis', label: 'گزارش‌های تحلیلی و پایش روزانه بازار', included: true },
+        { id: 'fit-score', label: 'امتیاز تناسب اختصاصی سیگنال‌ها با سبد شما', included: false },
+        { id: 'alerts-telegram', label: 'هشدار بازتعادل سبد و اتصال به ربات تلگرام', included: false },
+        { id: 'custom-reports', label: 'بازبینی دوره‌ای سبد و گزارش تحلیلی سفارشی', included: false },
+        { id: 'consultation', label: 'جلسات مشاوره اختصاصی سرمایه‌گذاری', included: false },
+        { id: 'priority-support', label: 'پشتیبانی اختصاصی و دسترسی زودهنگام', included: false },
+      ],
+    },
+    {
+      id: 'pro',
+      name: 'حرفه‌ای',
+      tagline: 'تحلیل عمیق‌تر بازار و سنجش تناسب سیگنال‌ها با سبد شما',
+      baseMonthlyToman: 1_290_000,
+      recommendedBadge: 'پیشنهاد ویژه',
+      recommended: true,
+      features: [
+        { id: 'risk-portfolio', label: 'ارزیابی ریسک و پیشنهاد سبد شخصی', included: true },
+        { id: 'market-analysis', label: 'گزارش‌های تحلیلی و پایش روزانه بازار', included: true },
+        { id: 'fit-score', label: 'امتیاز تناسب اختصاصی سیگنال‌ها با سبد شما', included: true },
+        { id: 'alerts-telegram', label: 'هشدار بازتعادل سبد و اتصال به ربات تلگرام', included: true },
+        { id: 'custom-reports', label: 'بازبینی دوره‌ای سبد و گزارش تحلیلی سفارشی', included: false },
+        { id: 'consultation', label: 'جلسات مشاوره اختصاصی سرمایه‌گذاری', included: false },
+        { id: 'priority-support', label: 'پشتیبانی اختصاصی و دسترسی زودهنگام', included: false },
+      ],
+    },
+    {
+      id: 'platinum',
+      name: 'پلاتینیوم',
+      tagline: 'همراهی کامل هوش مالی همراه با مشاوره‌های اختصاصی',
+      baseMonthlyToman: 2_490_000,
+      highlightBadge: 'مشاوره اختصاصی',
+      highlighted: true,
+      features: [
+        { id: 'risk-portfolio', label: 'ارزیابی ریسک و پیشنهاد سبد شخصی', included: true },
+        { id: 'market-analysis', label: 'گزارش‌های تحلیلی و پایش روزانه بازار', included: true },
+        { id: 'fit-score', label: 'امتیاز تناسب اختصاصی سیگنال‌ها با سبد شما', included: true },
+        { id: 'alerts-telegram', label: 'هشدار بازتعادل سبد و اتصال به ربات تلگرام', included: true },
+        { id: 'custom-reports', label: 'بازبینی دوره‌ای سبد و گزارش تحلیلی سفارشی', included: true },
+        { id: 'consultation', label: 'جلسات مشاوره اختصاصی سرمایه‌گذاری', included: true },
+        { id: 'priority-support', label: 'پشتیبانی اختصاصی و دسترسی زودهنگام', included: true },
+      ],
+    },
+  ];
+
+  readonly flexibleOfferings: readonly FlexibleOffering[] = [
     {
       id: 'marketplace',
-      audience: 'C2B',
-      englishName: 'Signal Marketplace',
-      title: 'بازارگاه سیگنال‌های مالی',
-      rateDisplay: '۱۵٪',
-      rateCaption: 'کارمزد از هر تراکنش',
-      noteParts: [{ text: 'وابسته به حدنصاب عملکرد تحلیلگر' }],
-      phaseLabel: 'مرحله ۳ (آزمایشی) و ۴ (تجاری)',
-      ctaLabel: 'مشاهده بازارکده سیگنال',
+      audienceLabel: 'کاربران فردی',
+      title: 'خرید تکی سیگنال',
+      pricingHeadline: 'پرداخت به‌ازای هر سیگنال',
+      pricingSubline: 'بدون نیاز به اشتراک دوره‌ای',
+      description:
+        'سابقه کامل و شفاف تحلیلگران را بررسی کنید، امتیاز تناسب هر سیگنال را با شرایط خودتان بسنجید و فقط سیگنال‌های منتخب را تهیه کنید.',
+      ctaLabel: 'ورود به بازارکده سیگنال',
       ctaRoute: '/analysts',
     },
     {
       id: 'api',
-      audience: 'B2B',
-      englishName: 'Financial Intelligence API',
-      title: 'رابط برنامه‌نویسی هوش مالی',
-      rateDisplay: '۱.۳×',
-      rateCaption: 'هزینه مستقیم پردازش مدل',
-      noteParts: [
-        { text: 'مدل مصرفی (' },
-        { text: 'Pay-as-you-go', ltr: true },
-        { text: ') + هزینه ثابت سازمانی' },
-      ],
-      phaseLabel: 'مرحله ۳ (آزمایشی) و ۴ (تجاری)',
-      ctaLabel: 'درخواست همکاری سازمانی',
+      audienceLabel: 'سازمان‌ها و نهادهای مالی',
+      title: 'API هوش مالی بر پایه توکن',
+      pricingHeadline: 'تعرفه مصرفی بر پایه توکن',
+      pricingSubline: 'همراه با توافق‌نامه سطح سرویس (SLA)',
+      description:
+        'اتصال مستقیم کارگزاری‌ها، صرافی‌ها، صندوق‌ها و فین‌تک‌ها به هسته هوش مالی فین‌لارس برای دریافت تحلیل‌های ساختاریافته و تخصیص سبد.',
+      ctaLabel: 'درخواست دمو و استعلام',
       ctaRoute: '/b2b',
     },
     {
-      id: 'custom',
-      audience: 'B2B',
-      englishName: 'Customized Solutions',
-      title: 'راهکارهای اختصاصی هوش مالی',
-      rateDisplay: 'قراردادی',
-      rateCaption: 'استعلام سفارشی',
-      noteParts: [
-        { text: 'طراحی، پیاده‌سازی و نگهداری مستمر با ' },
-        { text: 'SLA', ltr: true },
-      ],
-      phaseLabel: 'مرحله ۴ (تجاری)',
-      ctaLabel: 'تماس برای استعلام پروژه',
+      id: 'copy-plugin',
+      audienceLabel: 'پلتفرم‌های معاملاتی',
+      title: 'پلاگین کپی‌تریدینگ سازمانی',
+      pricingHeadline: 'یکپارچه‌سازی و پشتیبانی اختصاصی',
+      pricingSubline: 'قابل نصب روی پلتفرم‌های مالی و معاملاتی',
+      description:
+        'ارائه قابلیت کپی‌تریدینگ هوشمند و مدیریت خودکار ریسک درون بستر سازمان شما (مانند پلتفرم‌های واسطی چون کرسی) با کمترین پیچیدگی فنی.',
+      ctaLabel: 'درخواست دمو و همکاری',
       ctaRoute: '/b2b',
     },
   ];
 
-  readonly comparisonRows: readonly ComparisonRow[] = [
-    {
-      id: 'subscription',
-      channel: 'سرویس اشتراکی هوش سرمایه‌گذاری',
-      audience: 'C2B',
-      revenueModel: 'اشتراک دوره‌ای',
-      baseRate: 'از ۶۹۰٬۰۰۰ تومان / ماه',
-      phasePrefix: 'مرحله ۱',
-      phaseCode: 'MVP',
-      phaseTone: 'teal',
-    },
-    {
-      id: 'marketplace',
-      channel: 'بازارگاه سیگنال‌های مالی',
-      audience: 'C2B',
-      revenueModel: 'کارمزد تراکنش',
-      baseRate: '۱۵٪ از هر تراکنش',
-      phasePrefix: 'مرحله ۳ و ۴',
-      phaseTone: 'neutral',
-    },
-    {
-      id: 'api',
-      channel: 'رابط برنامه‌نویسی هوش مالی',
-      audience: 'B2B',
-      revenueModel: 'مصرفی + هزینه ثابت سازمانی',
-      baseRate: '۱.۳× هزینه مستقیم پردازش',
-      phasePrefix: 'مرحله ۳ و ۴',
-      phaseTone: 'neutral',
-    },
-    {
-      id: 'custom',
-      channel: 'راهکارهای اختصاصی هوش مالی',
-      audience: 'B2B',
-      revenueModel: 'قرارداد پروژه و نگهداری',
-      baseRate: 'استعلام سفارشی',
-      phasePrefix: 'مرحله ۴',
-      phaseTone: 'gold',
-    },
-  ];
+  getCycle(id: BillingCycleId): BillingCycleOption {
+    return this.billingCycles.find((c) => c.id === id) ?? this.billingCycles[0];
+  }
+
+  computeTotalPriceToman(tier: SubscriptionTier, cycle: BillingCycleOption): number {
+    const raw = tier.baseMonthlyToman * cycle.months * (1 - cycle.discountPercent / 100);
+    return Math.round(raw / 10_000) * 10_000;
+  }
 }
-

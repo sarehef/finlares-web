@@ -1,9 +1,9 @@
 <div class="d-flex flex-column gap-4">
-  <header class="fl-glass-card d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+  <header class="fl-portal-header d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
     <div class="d-flex flex-column gap-1">
-      <h1 class="ds-type-h3 mb-0">میز کار و انتشار سیگنال</h1>
+      <h1 class="ds-type-h2 mb-0">میز کار و انتشار سیگنال</h1>
       <p class="ds-type-body-sm text-body-secondary mb-0">
-        ثبت سناریوی جدید با محاسبه خودکار نسبت ریسک به ریوارد و ذخیره در تاریخچه محلی.
+        ثبت سیگنال جدید با قیمت فروش تکی، افق زمانی، محاسبه خودکار نسبت سود به زیان و وضعیت «فعال».
       </p>
     </div>
     <a class="btn btn-outline-primary btn-sm text-nowrap" routerLink="/profile/my-signals">
@@ -12,8 +12,8 @@
   </header>
 
   <app-disclaimer-banner
-    badge="حالت پیش‌نمایش محلی"
-    message="در نسخه نهایی، سیگنال‌های ثبت‌شده تغییرناپذیر و دارای مهر زمانی هستند و امکان حذف آن‌ها وجود ندارد."
+    badge="ثبت تغییرناپذیر"
+    message="سیگنال‌های ثبت‌شده با مهر زمانی دقیق و وضعیت «فعال» ثبت می‌شوند و پس از انتشار قابل حذف نیستند (صرفاً قابل اصلاح با ثبت سابقه هستند)."
     tone="warning"
   />
 
@@ -48,6 +48,19 @@
             </select>
           </div>
           <div class="col-12 col-sm-6">
+            <label class="form-label ds-type-label" for="studio-price-toman">قیمت سیگنال در بازارکده (تومان)</label>
+            <input id="studio-price-toman" type="number" step="5000" min="10000" class="form-control" dir="ltr" formControlName="priceToman" />
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label ds-type-label" for="studio-horizon">افق زمانی پیشنهادی</label>
+            <select id="studio-horizon" class="form-select" formControlName="horizonLabel">
+              <option value="کوتاه‌مدت (۳ تا ۵ روز)">کوتاه‌مدت (۳ تا ۵ روز)</option>
+              <option value="کوتاه‌مدت (۱ تا ۲ هفته)">کوتاه‌مدت (۱ تا ۲ هفته)</option>
+              <option value="میان‌مدت (۲ تا ۴ هفته)">میان‌مدت (۲ تا ۴ هفته)</option>
+              <option value="میان‌مدت (۱ تا ۳ ماه)">میان‌مدت (۱ تا ۳ ماه)</option>
+            </select>
+          </div>
+          <div class="col-12 col-sm-6">
             <label class="form-label ds-type-label" for="studio-target-price">حد سود (سطح قیمت)</label>
             <input id="studio-target-price" type="text" class="form-control" formControlName="targetPrice" />
           </div>
@@ -72,20 +85,22 @@
               placeholder="شرح منطق ورود، محدوده مرجع و شرایط ابطال سناریو..."
               formControlName="originalNote"
               [class.is-invalid]="form.controls.originalNote.touched && form.controls.originalNote.invalid"
+              [attr.aria-invalid]="form.controls.originalNote.touched && form.controls.originalNote.invalid ? 'true' : null"
+              [attr.aria-describedby]="form.controls.originalNote.touched && form.controls.originalNote.invalid ? 'studio-note-error' : null"
             ></textarea>
             @if (form.controls.originalNote.touched && form.controls.originalNote.invalid) {
-              <div class="invalid-feedback">یادداشت تحلیلی باید حداقل ۸ نویسه باشد.</div>
+              <div id="studio-note-error" class="invalid-feedback">یادداشت تحلیلی باید حداقل ۸ نویسه باشد.</div>
             }
           </div>
         </div>
 
         <div class="d-flex justify-content-end pt-2">
-          <button type="submit" class="btn btn-primary px-4">ثبت سیگنال جدید</button>
+          <button type="submit" class="btn btn-primary px-4">انتشار سیگنال فعال</button>
         </div>
 
         @if (publishedId(); as id) {
           <div class="fl-audit-rule fl-audit-rule--success ds-type-body-sm text-body-secondary" role="status">
-            سیگنال با شناسه <span lang="en" dir="ltr">{{ id }}</span> ثبت شد و در تاریخچه قابل مشاهده است.
+            سیگنال با شناسه <span lang="en" dir="ltr">{{ id }}</span> و وضعیت «فعال» در تاریخچه ثبت شد.
           </div>
         }
       </form>
@@ -94,8 +109,8 @@
     <div class="col-12 col-xl-4">
       <aside class="fl-glass-card d-flex flex-column gap-3" aria-label="پیش‌نمایش کارت سیگنال">
         <div class="d-flex align-items-center justify-content-between">
-          <span class="ds-type-label text-body-secondary">پیش‌نمایش زنده</span>
-          <span class="fl-meta-tag fl-meta-tag--gold">
+          <span class="ds-type-label text-body-secondary">پیش‌نمایش بازارکده</span>
+          <span class="fl-meta-tag">
             {{ directionLabels[form.controls.direction.value] }}
           </span>
         </div>
@@ -107,12 +122,20 @@
 
         <div class="d-flex flex-column gap-2 pt-2 border-top border-secondary-subtle ds-type-body-sm">
           <div class="d-flex justify-content-between">
+            <span class="text-body-secondary">افق زمانی</span>
+            <span>{{ form.controls.horizonLabel.value }}</span>
+          </div>
+          <div class="d-flex justify-content-between">
             <span class="text-body-secondary">حد سود / حد ضرر</span>
             <span class="ds-numeric">{{ form.controls.targetPrice.value }} / {{ form.controls.stopPrice.value }}</span>
           </div>
           <div class="d-flex justify-content-between">
             <span class="text-body-secondary">نسبت سود به زیان</span>
             <span class="ds-numeric fw-bold">{{ riskReward() | faNumber }}</span>
+          </div>
+          <div class="d-flex justify-content-between pt-2 border-top border-secondary-subtle">
+            <span class="text-body-secondary">قیمت فروش تکی</span>
+            <span class="ds-numeric fw-bold">{{ formatAmount(form.controls.priceToman.value) }} تومان</span>
           </div>
         </div>
       </aside>

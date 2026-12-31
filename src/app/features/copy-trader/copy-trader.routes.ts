@@ -3,7 +3,7 @@ import { Routes } from '@angular/router';
 const routes: Routes = [
   {
     path: '',
-    title: 'کپی تریدر',
+    title: 'کپی‌تریدر',
     loadComponent: () => import('./components/copy-trader-page/copy-trader-page'),
   },
 ];

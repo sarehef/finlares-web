@@ -94,7 +94,7 @@ export function getCategoryKey(
 }
 
 export function getAuthorInitials(name: string): string {
-  if (name.includes('FinLARES')) return 'FL';
+  if (name.includes('FinLARES') || name.includes('فین‌لارس')) return 'FL';
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return '؟';
   if (parts.length === 1) return parts[0].slice(0, 2);

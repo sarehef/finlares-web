@@ -58,9 +58,10 @@ describe('CatalogPage', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
+    expect(el.querySelector('h1')?.textContent?.trim()).toBe('آزمایشگاه محصول');
     expect(el.querySelectorAll('.fl-channel-card--upcoming').length).toBe(3);
-    expect(el.textContent).toContain('راهکارهای سازمانی و مسیر توسعه');
-    expect(el.textContent).toContain('B2B Financial Intelligence API');
-    expect(el.textContent).toContain('Customized Financial Intelligence Solutions');
+    expect(el.textContent).toContain('سرویس‌های سازمانی و مسیر توسعه بعدی');
+    expect(el.textContent).toContain('Token-Based Agentic AI API');
+    expect(el.textContent).toContain('Enterprise Copy-Trading Plugin');
   });
 });

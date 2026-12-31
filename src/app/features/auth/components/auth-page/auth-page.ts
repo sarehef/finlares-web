@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   AbstractControl,
@@ -50,6 +50,7 @@ export default class AuthPage {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected readonly activeMode = signal<AuthMode>('login');
   protected readonly returnUrl = signal<string>('/profile');
@@ -107,6 +108,10 @@ export default class AuthPage {
 
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
+      const firstInvalidId = this.loginForm.controls.identifier.invalid
+        ? '#login-identifier'
+        : '#login-password';
+      this.host.nativeElement.querySelector<HTMLElement>(firstInvalidId)?.focus();
       return;
     }
 
@@ -126,6 +131,17 @@ export default class AuthPage {
 
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();
+      const firstInvalidId = this.registerForm.controls.displayName.invalid
+        ? '#register-name'
+        : this.registerForm.controls.identifier.invalid
+          ? '#register-identifier'
+          : this.registerForm.controls.password.invalid
+            ? '#register-password'
+            : this.registerForm.controls.confirmPassword.invalid ||
+                this.registerForm.hasError('passwordMismatch')
+              ? '#register-confirm-password'
+              : '#register-accept-terms';
+      this.host.nativeElement.querySelector<HTMLElement>(firstInvalidId)?.focus();
       return;
     }
 

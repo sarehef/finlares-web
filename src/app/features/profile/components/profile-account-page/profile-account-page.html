@@ -1,14 +1,14 @@
 <div class="d-flex flex-column gap-4">
-  <header class="fl-glass-card d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+  <header class="fl-portal-header d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
     <div class="d-flex flex-column gap-1">
-      <h1 class="ds-type-h3 mb-0">اطلاعات حساب و هویت</h1>
+      <h1 class="ds-type-h2 mb-0">اطلاعات حساب و هویت</h1>
       <p class="ds-type-body-sm text-body-secondary mb-0">
         مشخصات فردی، اطلاعات تماس و وضعیت تایید حساب شما در فین‌لارس.
       </p>
     </div>
-    <span class="fl-meta-tag" [class.fl-meta-tag--gold]="store.role() === 'analyst'">
-      <span class="fl-status-dot" [class.fl-status-dot--gold]="store.role() === 'analyst'" aria-hidden="true"></span>
-      <span>وضعیت تایید: {{ store.activeAccount().verified ? 'تاییدشده (نمایشی)' : 'در انتظار' }}</span>
+    <span class="fl-meta-tag">
+      <span class="fl-status-dot" aria-hidden="true"></span>
+      <span>وضعیت حساب: {{ store.activeAccount().verified ? 'تاییدشده' : 'در انتظار' }}</span>
     </span>
   </header>
 
@@ -19,13 +19,17 @@
           <label class="form-label ds-type-label" for="account-display-name">نام نمایشی</label>
           <input
             id="account-display-name"
+            name="displayName"
             type="text"
             class="form-control"
+            autocomplete="name"
             formControlName="displayName"
             [class.is-invalid]="form.controls.displayName.touched && form.controls.displayName.invalid"
+            [attr.aria-invalid]="form.controls.displayName.touched && form.controls.displayName.invalid ? 'true' : null"
+            [attr.aria-describedby]="form.controls.displayName.touched && form.controls.displayName.invalid ? 'account-display-name-error' : null"
           />
           @if (form.controls.displayName.touched && form.controls.displayName.invalid) {
-            <div class="invalid-feedback">لطفاً نام نمایشی معتبر وارد کنید.</div>
+            <div id="account-display-name-error" class="invalid-feedback">لطفاً نام نمایشی معتبر وارد کنید.</div>
           }
         </div>
 
@@ -43,14 +47,21 @@
           <label class="form-label ds-type-label" for="account-email">ایمیل</label>
           <input
             id="account-email"
+            name="email"
             type="email"
             class="form-control"
             dir="ltr"
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
             formControlName="email"
             [class.is-invalid]="form.controls.email.touched && form.controls.email.invalid"
+            [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid ? 'true' : null"
+            [attr.aria-describedby]="form.controls.email.touched && form.controls.email.invalid ? 'account-email-error' : null"
           />
           @if (form.controls.email.touched && form.controls.email.invalid) {
-            <div class="invalid-feedback">نشانی ایمیل معتبر نیست.</div>
+            <div id="account-email-error" class="invalid-feedback">نشانی ایمیل معتبر نیست.</div>
           }
         </div>
 
@@ -58,7 +69,10 @@
           <label class="form-label ds-type-label" for="account-phone">شماره تماس</label>
           <input
             id="account-phone"
+            name="phone"
             type="tel"
+            inputmode="tel"
+            autocomplete="tel"
             class="form-control"
             dir="ltr"
             formControlName="phone"

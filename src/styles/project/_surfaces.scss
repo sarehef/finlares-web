@@ -19,6 +19,7 @@ $_band-paper-card: color.mix(project.$brand-primary, $_band-paper-base, 48%);
 :root {
   color-scheme: dark;
   --fl-color-accent: #{map.get(project.$brand-extra, "accent")};
+  --fl-color-accent-text: #{ds.palette("accent", 200)};
   --fl-color-burgundy: #{ds.color-token("secondary")};
   --fl-color-burgundy-subtle: color-mix(in srgb, var(--fl-color-burgundy) 22%, #{ds.color-token("surface-sunken")});
   --fl-color-burgundy-text: #{ds.color-token("secondary-text")};
@@ -27,8 +28,155 @@ $_band-paper-card: color.mix(project.$brand-primary, $_band-paper-base, 48%);
   --fl-color-gold-subtle: color-mix(in srgb, var(--fl-color-gold) 20%, #{ds.color-token("surface-sunken")});
   --fl-color-gold-text: #{ds.palette("gold", 200)};
   --fl-color-gold-border: color-mix(in srgb, var(--fl-color-gold) 55%, transparent);
+  --fl-portal-user: #{map.get(project.$brand-extra, "portal-user")};
+  --fl-portal-user-text: #{ds.palette("portal-user", 200)};
+  --fl-portal-analyst: #{map.get(project.$brand-extra, "portal-analyst")};
+  --fl-portal-analyst-text: #{ds.palette("portal-analyst", 200)};
   --fl-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ds-header-height: #{ds.layout-size("header-height")};
+}
+
+// Role-scoped portal theme system (Emerald for investor, Indigo for analyst)
+// Applies distinctly across sidebar, hero, cards, hovers, shadows, links, and active controls.
+[data-portal-role="user"] {
+  --fl-portal-accent: var(--fl-portal-user);
+  --fl-portal-accent-text: var(--fl-portal-user-text);
+  --fl-portal-accent-on: #071912;
+  --fl-portal-accent-subtle: color-mix(in srgb, var(--fl-portal-user) 16%, transparent);
+  --fl-portal-accent-subtle-strong: color-mix(in srgb, var(--fl-portal-user) 24%, transparent);
+  --fl-portal-accent-border: color-mix(in srgb, var(--fl-portal-user) 45%, transparent);
+  --fl-portal-accent-border-strong: color-mix(in srgb, var(--fl-portal-user) 72%, transparent);
+  --fl-portal-accent-glow: color-mix(in srgb, var(--fl-portal-user) 24%, #{ds.color-token("surface")});
+  --fl-portal-card-tint: color-mix(in srgb, var(--fl-portal-user) 6%, #{ds.color-token("surface")});
+  --fl-portal-shadow: 0 10px 28px -12px color-mix(in srgb, var(--fl-portal-user) 36%, transparent);
+  --fl-portal-shadow-hover: 0 14px 34px -10px color-mix(in srgb, var(--fl-portal-user) 52%, transparent);
+}
+
+[data-portal-role="analyst"] {
+  --fl-portal-accent: var(--fl-portal-analyst);
+  --fl-portal-accent-text: var(--fl-portal-analyst-text);
+  --fl-portal-accent-on: #0f0a21;
+  --fl-portal-accent-subtle: color-mix(in srgb, var(--fl-portal-analyst) 18%, transparent);
+  --fl-portal-accent-subtle-strong: color-mix(in srgb, var(--fl-portal-analyst) 28%, transparent);
+  --fl-portal-accent-border: color-mix(in srgb, var(--fl-portal-analyst) 48%, transparent);
+  --fl-portal-accent-border-strong: color-mix(in srgb, var(--fl-portal-analyst) 76%, transparent);
+  --fl-portal-accent-glow: color-mix(in srgb, var(--fl-portal-analyst) 26%, #{ds.color-token("surface")});
+  --fl-portal-card-tint: color-mix(in srgb, var(--fl-portal-analyst) 7%, #{ds.color-token("surface")});
+  --fl-portal-shadow: 0 10px 28px -12px color-mix(in srgb, var(--fl-portal-analyst) 40%, transparent);
+  --fl-portal-shadow-hover: 0 14px 34px -10px color-mix(in srgb, var(--fl-portal-analyst) 58%, transparent);
+}
+
+// Portal-wide role theming for all `/profile` child pages (cards, shadows, hovers, buttons, active pills).
+[data-portal-role] {
+  .fl-glass-card,
+  .fl-metric-card,
+  .fl-shortcut-card,
+  .fl-activity-list,
+  .fl-distribution-card,
+  .fl-studio-action-card {
+    background: var(--fl-portal-card-tint);
+    border-color: color-mix(in srgb, var(--fl-portal-accent) 24%, #{ds.color-token("border")});
+    border-top-color: var(--fl-portal-accent-border);
+    box-shadow: var(--fl-portal-shadow);
+    transition: border-color 180ms var(--fl-ease), box-shadow 180ms var(--fl-ease), transform 180ms var(--fl-ease);
+
+    &:hover {
+      border-color: var(--fl-portal-accent-border-strong);
+      box-shadow: var(--fl-portal-shadow-hover);
+    }
+  }
+
+  .fl-icon-tile,
+  .fl-shortcut-card__arrow {
+    background: var(--fl-portal-accent-subtle);
+    border: ds.border-width("thin") solid var(--fl-portal-accent-border);
+    color: var(--fl-portal-accent-text);
+  }
+
+  .fl-shortcut-card:hover {
+    transform: translateY(-2px);
+
+    .fl-shortcut-card__arrow {
+      background: var(--fl-portal-accent);
+      color: var(--fl-portal-accent-on);
+    }
+  }
+
+  .fl-ticker-chip {
+    background: var(--fl-portal-accent-subtle);
+    border: ds.border-width("thin") solid var(--fl-portal-accent-border);
+    color: var(--fl-portal-accent-text);
+  }
+
+  .fl-meta-tag {
+    background: var(--fl-portal-accent-subtle);
+    border-color: var(--fl-portal-accent-border);
+    color: var(--fl-portal-accent-text);
+  }
+
+  .btn-primary {
+    background-color: var(--fl-portal-accent);
+    border-color: var(--fl-portal-accent);
+    color: var(--fl-portal-accent-on);
+    box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--fl-portal-accent) 55%, transparent);
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--fl-portal-accent-text);
+      border-color: var(--fl-portal-accent-text);
+      color: var(--fl-portal-accent-on);
+      box-shadow: var(--fl-portal-shadow-hover);
+    }
+  }
+
+  .btn-outline-primary {
+    border-color: var(--fl-portal-accent-border-strong);
+    color: var(--fl-portal-accent-text);
+
+    &:hover,
+    &:focus-visible,
+    &[aria-pressed="true"] {
+      background-color: var(--fl-portal-accent-subtle-strong);
+      border-color: var(--fl-portal-accent);
+      color: var(--fl-portal-accent-text);
+      box-shadow: var(--fl-portal-shadow);
+    }
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    border-color: var(--fl-portal-accent);
+    box-shadow: 0 0 0 0.2rem var(--fl-portal-accent-subtle);
+  }
+
+  .form-check-input:checked {
+    background-color: var(--fl-portal-accent);
+    border-color: var(--fl-portal-accent);
+  }
+}
+
+.fl-progress-bar {
+  block-size: ds.space(2);
+}
+
+@media (forced-colors: active) {
+  [data-portal-role] {
+    .fl-glass-card,
+    .fl-metric-card,
+    .fl-shortcut-card,
+    .fl-distribution-card,
+    .fl-studio-action-card,
+    .fl-overview-hero,
+    .fl-profile-sidebar {
+      border: 1px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .fl-profile-sidebar__link.active,
+    .fl-role-switcher__btn.is-active {
+      outline: 2px solid Highlight;
+    }
+  }
 }
 
 html {
@@ -307,6 +455,12 @@ a.fl-glass-card:hover,
 
 .fl-section-divider {
   border-block-start: ds.border-width("thin") solid ds.color-token("border-subtle");
+}
+
+// Unboxed editorial header inside the `/profile` portal (retains subtle role accent hairline).
+.fl-portal-header {
+  padding-block-end: ds.space(4);
+  border-block-end: ds.border-width("thin") solid var(--fl-portal-accent-border, ds.color-token("border-subtle"));
 }
 
 // ==========================================

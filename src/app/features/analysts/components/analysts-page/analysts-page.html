@@ -3,7 +3,7 @@
   <header class="d-flex flex-column gap-2 ds-measure">
     <h1 class="ds-type-h1 mb-0">بازارکده سیگنال</h1>
     <p class="ds-type-body text-body-secondary mb-0">
-      مقایسه و فیلتر سیگنال‌های تحلیلی بر اساس حد سود، حد ضرر، نسبت ریسک به ریوارد و اسکور فینلرس.
+      مقایسه و انتخاب سیگنال‌های تحلیلی با سابقه شفاف بر اساس حد سود، حد ضرر، نسبت ریسک به ریوارد و امتیاز فین‌لارس.
     </p>
   </header>
 
@@ -23,7 +23,7 @@
     }
     @case ('success') {
       <!-- Search & Filter Toolbar (Figma #2:6) -->
-      <section class="fl-marketplace-toolbar" aria-label="جستجو و فیلتر سیگنال‌ها">
+      <search class="fl-marketplace-toolbar" aria-label="جستجو و فیلتر سیگنال‌ها">
         <div class="fl-filter-row">
           <!-- Search Input (320px on desktop) -->
           <div class="fl-search-box">
@@ -83,7 +83,7 @@
           </div>
 
           <div class="fl-select-box">
-            <label for="filter-score" class="fl-select-box__label">حداقل اسکور فینلرس</label>
+            <label for="filter-score" class="fl-select-box__label">حداقل امتیاز فین‌لارس</label>
             <select
               id="filter-score"
               class="fl-select-box__control"
@@ -225,7 +225,7 @@
             </button>
           </div>
         </div>
-      </section>
+      </search>
 
       <!-- Signals Grid (28 cards per page: 7 rows × 4 cols on desktop, 20px gap) -->
       <section #signalsGridSection class="fl-signals-section" aria-label="فهرست سیگنال‌ها">

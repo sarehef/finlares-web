@@ -8,6 +8,7 @@
     <a
       class="fl-signal-analyst-link d-flex align-items-center gap-2 min-w-0"
       [routerLink]="['/analysts', item().signal.analystId]"
+      [queryParams]="{ signal: item().signal.id }"
       [attr.aria-label]="'مشاهده پروفایل ' + item().signal.analystName"
     >
       <span class="fl-signal-avatar" aria-hidden="true">{{ item().analystInitials }}</span>

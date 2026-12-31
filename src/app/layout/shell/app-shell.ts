@@ -37,17 +37,19 @@ export class AppShell {
   protected readonly isScrolled = signal(false);
 
   protected readonly navItems: readonly NavItem[] = [
-    { label: 'فین لارس', path: '/', exact: true },
+    { label: 'فین‌لارس', path: '/', exact: true },
     {
       label: 'محصولات',
       path: '/products',
       children: [
         { label: 'بازارکده سیگنال', path: '/analysts' },
-        { label: 'کپی تریدر', path: '/copy-trader' },
+        { label: 'سبد هوشمند و ریسک‌سنجی', path: '/portfolio' },
+        { label: 'کپی‌تریدر', path: '/copy-trader' },
+        { label: 'راهکارهای سازمانی', path: '/b2b' },
       ],
     },
     { label: 'نیوز فید و بلاگ', path: '/feed' },
-    { label: 'کاتالوگ MVP and Prototype', path: '/catalog' },
+    { label: 'آزمایشگاه محصول', path: '/catalog' },
     { label: 'تعرفه‌ها', path: '/pricing' },
     { label: 'درباره ما', path: '/about' },
     { label: 'تماس با ما', path: '/contact' },

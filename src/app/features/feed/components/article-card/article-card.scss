@@ -6,26 +6,26 @@
 }
 
 .fl-article-card {
-  --fl-category-dot: #38a3a5;
-  --fl-pill-bg: rgba(15, 29, 34, 0.9);
-  --fl-pill-border: rgba(56, 163, 165, 0.42);
-  --fl-avatar-bg: rgba(56, 163, 165, 0.16);
-  --fl-avatar-border: rgba(56, 163, 165, 0.31);
+  --fl-category-dot: var(--fl-color-accent);
+  --fl-pill-bg: color-mix(in srgb, var(--fl-color-accent) 16%, #{ds.color-token("surface-sunken")});
+  --fl-pill-border: color-mix(in srgb, var(--fl-color-accent) 44%, transparent);
+  --fl-avatar-bg: color-mix(in srgb, var(--fl-color-accent) 16%, transparent);
+  --fl-avatar-border: color-mix(in srgb, var(--fl-color-accent) 32%, transparent);
 
   display: flex;
   flex-direction: column;
   block-size: 100%;
   overflow: hidden;
-  border-radius: 1rem;
-  background-color: rgba(17, 23, 32, 0.82);
-  border: ds.border-width("thin") solid rgba(230, 241, 245, 0.12);
+  border-radius: ds.radius("xl");
+  background-color: color-mix(in srgb, ds.color-token("surface") 88%, transparent);
+  border: ds.border-width("thin") solid ds.color-token("border");
   color: ds.color-token("text-primary");
   transition:
     background-color ds.duration("fast") var(--fl-ease),
     border-color ds.duration("fast") var(--fl-ease);
 
   &:hover {
-    background-color: rgba(21, 29, 40, 0.9);
+    background-color: ds.color-token("surface-raised");
     border-color: var(--fl-pill-border);
 
     @media (prefers-reduced-motion: no-preference) {
@@ -40,27 +40,27 @@
   }
 
   &[data-category="gold"] {
-    --fl-category-dot: #b49a5a;
-    --fl-pill-bg: rgba(27, 28, 27, 0.9);
-    --fl-pill-border: rgba(180, 154, 90, 0.42);
-    --fl-avatar-bg: rgba(180, 154, 90, 0.16);
-    --fl-avatar-border: rgba(180, 154, 90, 0.31);
+    --fl-category-dot: var(--fl-color-gold);
+    --fl-pill-bg: color-mix(in srgb, var(--fl-color-gold) 18%, #{ds.color-token("surface-sunken")});
+    --fl-pill-border: color-mix(in srgb, var(--fl-color-gold) 44%, transparent);
+    --fl-avatar-bg: color-mix(in srgb, var(--fl-color-gold) 16%, transparent);
+    --fl-avatar-border: color-mix(in srgb, var(--fl-color-gold) 32%, transparent);
   }
 
   &[data-category="crypto"] {
-    --fl-category-dot: #5b8dbe;
-    --fl-pill-bg: rgba(19, 27, 36, 0.9);
-    --fl-pill-border: rgba(91, 141, 190, 0.42);
-    --fl-avatar-bg: rgba(91, 141, 190, 0.16);
-    --fl-avatar-border: rgba(91, 141, 190, 0.31);
+    --fl-category-dot: #{ds.color-token("info")};
+    --fl-pill-bg: color-mix(in srgb, #{ds.color-token("info")} 16%, #{ds.color-token("surface-sunken")});
+    --fl-pill-border: color-mix(in srgb, #{ds.color-token("info")} 44%, transparent);
+    --fl-avatar-bg: color-mix(in srgb, #{ds.color-token("info")} 16%, transparent);
+    --fl-avatar-border: color-mix(in srgb, #{ds.color-token("info")} 32%, transparent);
   }
 
   &[data-category="macro"] {
-    --fl-category-dot: #b47a83;
-    --fl-pill-bg: rgba(27, 25, 30, 0.9);
-    --fl-pill-border: rgba(180, 122, 131, 0.42);
-    --fl-avatar-bg: rgba(180, 122, 131, 0.16);
-    --fl-avatar-border: rgba(180, 122, 131, 0.31);
+    --fl-category-dot: var(--fl-color-burgundy);
+    --fl-pill-bg: color-mix(in srgb, var(--fl-color-burgundy) 18%, #{ds.color-token("surface-sunken")});
+    --fl-pill-border: color-mix(in srgb, var(--fl-color-burgundy) 44%, transparent);
+    --fl-avatar-bg: color-mix(in srgb, var(--fl-color-burgundy) 16%, transparent);
+    --fl-avatar-border: color-mix(in srgb, var(--fl-color-burgundy) 32%, transparent);
   }
 }
 
@@ -68,7 +68,7 @@
   position: relative;
   aspect-ratio: 16 / 9;
   inline-size: 100%;
-  background-color: #111720;
+  background-color: ds.color-token("surface");
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -91,10 +91,10 @@
 .fl-article-cover__fade {
   background: linear-gradient(
     180deg,
-    rgba(17, 23, 32, 0) 0%,
-    rgba(17, 23, 32, 0) 45%,
-    rgba(17, 23, 32, 0.68) 82%,
-    rgba(17, 23, 32, 0.95) 100%
+    transparent 0%,
+    transparent 45%,
+    color-mix(in srgb, ds.color-token("surface") 68%, transparent) 82%,
+    color-mix(in srgb, ds.color-token("surface") 96%, transparent) 100%
   );
   pointer-events: none;
 }
@@ -141,8 +141,8 @@
   inline-size: 1.75rem;
   block-size: 1.75rem;
   border-radius: ds.radius("pill");
-  border: ds.border-width("thin") solid rgba(230, 241, 245, 0.17);
-  background-color: rgba(11, 15, 20, 0.88);
+  border: ds.border-width("thin") solid ds.color-token("border-strong");
+  background-color: color-mix(in srgb, ds.color-token("background") 88%, transparent);
   color: ds.color-token("text-primary");
   cursor: pointer;
   transition:
@@ -152,8 +152,8 @@
 
   &:hover,
   &.is-active {
-    border-color: color-mix(in srgb, var(--fl-color-accent) 80%, transparent);
-    color: var(--fl-color-accent);
+    border-color: var(--fl-color-accent);
+    color: var(--fl-color-accent-text);
   }
 
   &:focus-visible {
@@ -186,7 +186,7 @@
   transition: color ds.duration("fast") var(--fl-ease);
 
   &:hover {
-    color: var(--fl-color-accent);
+    color: var(--fl-color-accent-text);
   }
 
   &:focus-visible {
@@ -201,14 +201,14 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   min-block-size: 2.5rem;
-  font-size: 0.8125rem;
-  line-height: 1.25rem;
-  color: rgba(230, 241, 245, 0.68);
+  font-size: ds.font-size("sm");
+  line-height: 1.35rem;
+  color: ds.color-token("text-secondary");
 }
 
 .fl-card-divider {
   block-size: ds.border-width("thin");
-  background-color: rgba(230, 241, 245, 0.08);
+  background-color: ds.color-token("border-subtle");
   margin-block-start: auto;
 }
 
@@ -235,7 +235,7 @@
 }
 
 .fl-article-author {
-  font-size: 0.75rem;
+  font-size: ds.font-size("xs");
   font-weight: ds.font-weight("semibold");
   line-height: 1.0625rem;
   color: ds.color-token("text-primary");
@@ -245,13 +245,13 @@
   align-self: flex-start;
   font-size: 0.6875rem;
   line-height: 0.875rem;
-  color: rgba(230, 241, 245, 0.68);
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: ds.color-token("text-tertiary");
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .fl-read-time {
   font-size: 0.6875rem;
   line-height: 1.0625rem;
-  color: rgba(230, 241, 245, 0.68);
+  color: ds.color-token("text-secondary");
   white-space: nowrap;
 }

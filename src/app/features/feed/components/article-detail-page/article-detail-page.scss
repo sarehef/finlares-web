@@ -14,13 +14,13 @@
   display: inline-flex;
   align-items: center;
   gap: ds.space(1);
-  color: rgba(230, 241, 245, 0.68);
+  color: ds.color-token("text-secondary");
   font-size: ds.font-size("sm");
   font-weight: ds.font-weight("medium");
   text-decoration: none;
 
   &:hover {
-    color: var(--fl-color-accent);
+    color: var(--fl-color-accent-text);
   }
 
   &:focus-visible {
@@ -34,9 +34,9 @@
   aspect-ratio: 16 / 9;
   inline-size: 100%;
   overflow: hidden;
-  border-radius: 1rem;
-  border: ds.border-width("thin") solid rgba(230, 241, 245, 0.12);
-  background-color: #111720;
+  border-radius: ds.radius("xl");
+  border: ds.border-width("thin") solid ds.color-token("border");
+  background-color: ds.color-token("surface");
 
   @include ds.media-up("md") {
     aspect-ratio: 21 / 9;
@@ -59,10 +59,10 @@
 .fl-detail-banner__vignette {
   background: linear-gradient(
     180deg,
-    rgba(11, 15, 20, 0) 0%,
-    rgba(11, 15, 20, 0) 52%,
-    rgba(11, 15, 20, 0.24) 85%,
-    rgba(11, 15, 20, 0.72) 100%
+    transparent 0%,
+    transparent 52%,
+    color-mix(in srgb, ds.color-token("background") 28%, transparent) 85%,
+    color-mix(in srgb, ds.color-token("background") 74%, transparent) 100%
   );
   pointer-events: none;
 }
@@ -74,15 +74,15 @@
   inline-size: 2.25rem;
   block-size: 2.25rem;
   border-radius: ds.radius("pill");
-  background-color: rgba(11, 15, 20, 0.88);
-  border: ds.border-width("thin") solid rgba(230, 241, 245, 0.17);
+  background-color: color-mix(in srgb, ds.color-token("background") 88%, transparent);
+  border: ds.border-width("thin") solid ds.color-token("border-strong");
   color: ds.color-token("text-primary");
   cursor: pointer;
 
   &:hover,
   &.is-active {
-    border-color: color-mix(in srgb, var(--fl-color-accent) 80%, transparent);
-    color: var(--fl-color-accent);
+    border-color: var(--fl-color-accent);
+    color: var(--fl-color-accent-text);
   }
 
   &:focus-visible {
@@ -104,8 +104,8 @@
   inline-size: 1.875rem;
   block-size: 1.875rem;
   border-radius: ds.radius("pill");
-  background-color: rgba(56, 163, 165, 0.16);
-  border: ds.border-width("thin") solid rgba(56, 163, 165, 0.31);
+  background-color: color-mix(in srgb, var(--fl-color-accent) 16%, transparent);
+  border: ds.border-width("thin") solid color-mix(in srgb, var(--fl-color-accent) 32%, transparent);
   color: ds.color-token("text-primary");
   font-size: 0.6875rem;
   font-weight: ds.font-weight("bold");
@@ -115,7 +115,7 @@
   inline-size: 3px;
   block-size: 3px;
   border-radius: ds.radius("circle");
-  background-color: #65747e;
+  background-color: ds.color-token("text-tertiary");
 }
 
 .fl-takeaways-box {
@@ -128,14 +128,14 @@
 .fl-article-body {
   font-size: ds.font-size("md");
   line-height: 1.95;
-  color: rgba(230, 241, 245, 0.9);
+  color: ds.color-token("text-primary");
 }
 
 .fl-detail-tag {
   font-size: ds.font-size("xs");
-  color: rgba(230, 241, 245, 0.72);
-  background-color: rgba(17, 23, 32, 0.7);
-  border: ds.border-width("thin") solid rgba(230, 241, 245, 0.1);
+  color: ds.color-token("text-secondary");
+  background-color: ds.color-token("surface");
+  border: ds.border-width("thin") solid ds.color-token("border");
   padding: 2px ds.space(2);
   border-radius: ds.radius("sm");
 }

@@ -102,16 +102,23 @@
                 <label for="login-identifier" class="fl-auth-field__label">
                   ایمیل یا شماره موبایل
                 </label>
-                <input id="login-identifier" type="text" class="fl-auth-input" dir="ltr" autocomplete="username"
+                <input id="login-identifier" name="identifier" type="text" class="fl-auth-input" dir="ltr" autocomplete="username"
+                  autocorrect="off" autocapitalize="none" spellcheck="false"
                   formControlName="identifier" placeholder="name@example.com / 0912…" [class.is-invalid]="
                       loginForm.controls.identifier.invalid &&
                       (loginForm.controls.identifier.touched || loginSubmitted())
+                    " [attr.aria-invalid]="
+                      loginForm.controls.identifier.invalid &&
+                      (loginForm.controls.identifier.touched || loginSubmitted()) ? 'true' : null
+                    " [attr.aria-describedby]="
+                      loginForm.controls.identifier.invalid &&
+                      (loginForm.controls.identifier.touched || loginSubmitted()) ? 'login-identifier-error' : null
                     " />
                 @if (
                 loginForm.controls.identifier.invalid &&
                 (loginForm.controls.identifier.touched || loginSubmitted())
                 ) {
-                <span class="fl-auth-field__error" aria-live="polite">
+                <span id="login-identifier-error" class="fl-auth-field__error" aria-live="polite">
                   @if (loginForm.controls.identifier.hasError('required')) {
                   وارد کردن ایمیل یا شماره موبایل الزامی است.
                   } @else {
@@ -124,13 +131,20 @@
               <div class="fl-auth-field">
                 <label for="login-password" class="fl-auth-field__label">رمز عبور</label>
                 <div class="fl-auth-input-wrap" dir="ltr">
-                  <input id="login-password" [type]="showLoginPassword() ? 'text' : 'password'"
+                  <input id="login-password" name="password" [type]="showLoginPassword() ? 'text' : 'password'"
                     class="fl-auth-input fl-auth-input--with-toggle" dir="ltr" autocomplete="current-password"
                     formControlName="password" placeholder="••••••••" [class.is-invalid]="
                         loginForm.controls.password.invalid &&
                         (loginForm.controls.password.touched || loginSubmitted())
+                      " [attr.aria-invalid]="
+                        loginForm.controls.password.invalid &&
+                        (loginForm.controls.password.touched || loginSubmitted()) ? 'true' : null
+                      " [attr.aria-describedby]="
+                        loginForm.controls.password.invalid &&
+                        (loginForm.controls.password.touched || loginSubmitted()) ? 'login-password-error' : null
                       " />
                   <button type="button" class="fl-auth-eye-btn"
+                    [attr.aria-pressed]="showLoginPassword()"
                     [attr.aria-label]="showLoginPassword() ? 'مخفی کردن رمز عبور' : 'نمایش رمز عبور'"
                     (click)="showLoginPassword.set(!showLoginPassword())">
                     @if (showLoginPassword()) {
@@ -154,7 +168,7 @@
                 loginForm.controls.password.invalid &&
                 (loginForm.controls.password.touched || loginSubmitted())
                 ) {
-                <span class="fl-auth-field__error" aria-live="polite">
+                <span id="login-password-error" class="fl-auth-field__error" aria-live="polite">
                   @if (loginForm.controls.password.hasError('required')) {
                   وارد کردن رمز عبور الزامی است.
                   } @else {
@@ -209,16 +223,22 @@
             <form class="fl-auth-form" [formGroup]="registerForm" (ngSubmit)="onRegisterSubmit()" novalidate>
               <div class="fl-auth-field">
                 <label for="register-name" class="fl-auth-field__label">نام و نام خانوادگی</label>
-                <input id="register-name" type="text" class="fl-auth-input" autocomplete="name"
+                <input id="register-name" name="displayName" type="text" class="fl-auth-input" autocomplete="name"
                   formControlName="displayName" placeholder="نام کامل شما" [class.is-invalid]="
                       registerForm.controls.displayName.invalid &&
                       (registerForm.controls.displayName.touched || registerSubmitted())
+                    " [attr.aria-invalid]="
+                      registerForm.controls.displayName.invalid &&
+                      (registerForm.controls.displayName.touched || registerSubmitted()) ? 'true' : null
+                    " [attr.aria-describedby]="
+                      registerForm.controls.displayName.invalid &&
+                      (registerForm.controls.displayName.touched || registerSubmitted()) ? 'register-name-error' : null
                     " />
                 @if (
                 registerForm.controls.displayName.invalid &&
                 (registerForm.controls.displayName.touched || registerSubmitted())
                 ) {
-                <span class="fl-auth-field__error" aria-live="polite">
+                <span id="register-name-error" class="fl-auth-field__error" aria-live="polite">
                   نام و نام خانوادگی باید حداقل ۳ کاراکتر باشد.
                 </span>
                 }
@@ -228,16 +248,23 @@
                 <label for="register-identifier" class="fl-auth-field__label">
                   ایمیل یا شماره موبایل
                 </label>
-                <input id="register-identifier" type="text" class="fl-auth-input" dir="ltr" autocomplete="username"
+                <input id="register-identifier" name="identifier" type="text" class="fl-auth-input" dir="ltr" autocomplete="username"
+                  autocorrect="off" autocapitalize="none" spellcheck="false"
                   formControlName="identifier" placeholder="name@example.com / 0912…" [class.is-invalid]="
                       registerForm.controls.identifier.invalid &&
                       (registerForm.controls.identifier.touched || registerSubmitted())
+                    " [attr.aria-invalid]="
+                      registerForm.controls.identifier.invalid &&
+                      (registerForm.controls.identifier.touched || registerSubmitted()) ? 'true' : null
+                    " [attr.aria-describedby]="
+                      registerForm.controls.identifier.invalid &&
+                      (registerForm.controls.identifier.touched || registerSubmitted()) ? 'register-identifier-error' : null
                     " />
                 @if (
                 registerForm.controls.identifier.invalid &&
                 (registerForm.controls.identifier.touched || registerSubmitted())
                 ) {
-                <span class="fl-auth-field__error" aria-live="polite">
+                <span id="register-identifier-error" class="fl-auth-field__error" aria-live="polite">
                   لطفاً یک ایمیل یا شماره موبایل معتبر وارد کنید.
                 </span>
                 }
@@ -247,13 +274,21 @@
                 <div class="fl-auth-field">
                   <label for="register-password" class="fl-auth-field__label">رمز عبور</label>
                   <div class="fl-auth-input-wrap" dir="ltr">
-                    <input id="register-password" [type]="showRegisterPassword() ? 'text' : 'password'"
+                    <input id="register-password" name="password" [type]="showRegisterPassword() ? 'text' : 'password'"
                       class="fl-auth-input fl-auth-input--with-toggle" dir="ltr" autocomplete="new-password"
                       formControlName="password" placeholder="••••••••" [class.is-invalid]="
                           registerForm.controls.password.invalid &&
                           (registerForm.controls.password.touched || registerSubmitted())
+                        " [attr.aria-invalid]="
+                          registerForm.controls.password.invalid &&
+                          (registerForm.controls.password.touched || registerSubmitted()) ? 'true' : null
+                        " [attr.aria-describedby]="
+                          registerForm.controls.password.invalid &&
+                          (registerForm.controls.password.touched || registerSubmitted()) ? 'register-password-error' : null
                         " />
-                    <button type="button" class="fl-auth-eye-btn" [attr.aria-label]="
+                    <button type="button" class="fl-auth-eye-btn"
+                      [attr.aria-pressed]="showRegisterPassword()"
+                      [attr.aria-label]="
                           showRegisterPassword() ? 'مخفی کردن رمز عبور' : 'نمایش رمز عبور'
                         " (click)="showRegisterPassword.set(!showRegisterPassword())">
                       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -270,14 +305,23 @@
                     تکرار رمز عبور
                   </label>
                   <div class="fl-auth-input-wrap" dir="ltr">
-                    <input id="register-confirm-password" [type]="showConfirmPassword() ? 'text' : 'password'"
+                    <input id="register-confirm-password" name="confirmPassword" [type]="showConfirmPassword() ? 'text' : 'password'"
                       class="fl-auth-input fl-auth-input--with-toggle" dir="ltr" autocomplete="new-password"
                       formControlName="confirmPassword" placeholder="••••••••" [class.is-invalid]="
                           (registerForm.controls.confirmPassword.invalid ||
                             registerForm.hasError('passwordMismatch')) &&
                           (registerForm.controls.confirmPassword.touched || registerSubmitted())
+                        " [attr.aria-invalid]="
+                          (registerForm.controls.confirmPassword.invalid ||
+                            registerForm.hasError('passwordMismatch')) &&
+                          (registerForm.controls.confirmPassword.touched || registerSubmitted()) ? 'true' : null
+                        " [attr.aria-describedby]="
+                          registerForm.hasError('passwordMismatch') &&
+                          (registerForm.controls.confirmPassword.touched || registerSubmitted()) ? 'register-confirm-error' : null
                         " />
-                    <button type="button" class="fl-auth-eye-btn" [attr.aria-label]="
+                    <button type="button" class="fl-auth-eye-btn"
+                      [attr.aria-pressed]="showConfirmPassword()"
+                      [attr.aria-label]="
                           showConfirmPassword() ? 'مخفی کردن تکرار رمز' : 'نمایش تکرار رمز'
                         " (click)="showConfirmPassword.set(!showConfirmPassword())">
                       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -294,14 +338,14 @@
               registerForm.controls.password.invalid &&
               (registerForm.controls.password.touched || registerSubmitted())
               ) {
-              <span class="fl-auth-field__error" aria-live="polite">
+              <span id="register-password-error" class="fl-auth-field__error" aria-live="polite">
                 رمز عبور باید حداقل ۶ کاراکتر باشد.
               </span>
               } @else if (
               registerForm.hasError('passwordMismatch') &&
               (registerForm.controls.confirmPassword.touched || registerSubmitted())
               ) {
-              <span class="fl-auth-field__error" aria-live="polite">
+              <span id="register-confirm-error" class="fl-auth-field__error" aria-live="polite">
                 رمز عبور و تکرار آن یکسان نیستند.
               </span>
               }
@@ -309,7 +353,15 @@
               <div class="fl-auth-actions">
                 <div class="fl-auth-session-row">
                   <label class="fl-auth-checkbox">
-                    <input type="checkbox" formControlName="acceptTerms" />
+                    <input id="register-accept-terms" type="checkbox" formControlName="acceptTerms"
+                      [attr.aria-invalid]="
+                        registerForm.controls.acceptTerms.invalid &&
+                        (registerForm.controls.acceptTerms.touched || registerSubmitted()) ? 'true' : null
+                      "
+                      [attr.aria-describedby]="
+                        registerForm.controls.acceptTerms.invalid &&
+                        (registerForm.controls.acceptTerms.touched || registerSubmitted()) ? 'register-terms-error' : null
+                      " />
                     <span>
                       <a class="fl-auth-terms-link" routerLink="/terms">قوانین و مقررات</a>
                       را می‌پذیرم
@@ -320,7 +372,7 @@
                 registerForm.controls.acceptTerms.invalid &&
                 (registerForm.controls.acceptTerms.touched || registerSubmitted())
                 ) {
-                <span class="fl-auth-field__error" aria-live="polite">
+                <span id="register-terms-error" class="fl-auth-field__error" aria-live="polite">
                   پذیرش قوانین و مقررات الزامی است.
                 </span>
                 }

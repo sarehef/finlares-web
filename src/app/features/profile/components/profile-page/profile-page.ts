@@ -5,7 +5,9 @@ import { CartStore } from '../../../../core/services/cart-store';
 import { RiskProfileStore } from '../../../../core/services/risk-profile-store';
 import { FaNumberPipe } from '../../../../shared/pipes/fa-number-pipe';
 import {
+  PORTFOLIO_PREVIEW_BY_RISK,
   RISK_PROFILE_LABELS,
+  RiskLevelKey,
   SIGNAL_DIRECTION_LABELS,
   SIGNAL_OUTCOME_LABELS,
   formatToman,
@@ -13,8 +15,8 @@ import {
 import { ProfileStore } from '../../services/profile-store';
 
 /**
- * Dual-role overview dashboard at `/profile` mirroring the Investor and
- * Verified Analyst Figma frames.
+ * Dual-role overview dashboard at `/profile` tailored to FinLARES investor
+ * and independent analyst workflows with subtle role-scoped theming.
  */
 @Component({
   selector: 'app-profile-page',
@@ -30,23 +32,39 @@ export default class ProfilePage {
   protected readonly directionLabels = SIGNAL_DIRECTION_LABELS;
   protected readonly statusLabels = SIGNAL_OUTCOME_LABELS;
 
+  protected readonly activeRiskKey = computed<RiskLevelKey>(
+    () => this.riskStore.profileId() ?? 'medium',
+  );
+
+  protected readonly hasSavedRiskProfile = computed(() => this.riskStore.savedProfile() !== null);
+
   protected readonly riskLabel = computed(() => {
     const id = this.riskStore.profileId();
-    return id ? RISK_PROFILE_LABELS[id] : 'ثبت‌نشده';
+    return id ? RISK_PROFILE_LABELS[id] : 'متعادل (پیش‌فرض)';
   });
 
   protected readonly riskScoreText = computed(() => {
     const saved = this.riskStore.savedProfile();
-    if (!saved || saved.maxScore <= 0) return '۶۸ / ۱۰۰';
+    if (!saved || saved.maxScore <= 0) return 'ارزیابی انجام نشده';
     const pct = Math.round((saved.score / saved.maxScore) * 100);
-    return `${new Intl.NumberFormat('fa-IR').format(pct)} / ۱۰۰`;
+    return `امتیاز ${new Intl.NumberFormat('fa-IR').format(pct)} از ۱۰۰`;
   });
 
-  protected readonly recentSignals = computed(() => this.store.analystSignals().slice(0, 3));
+  protected readonly portfolioPreview = computed(
+    () => PORTFOLIO_PREVIEW_BY_RISK[this.activeRiskKey()],
+  );
+
+  protected readonly telegramConnected = computed(() => this.store.preferences().telegramAlerts);
+
+  protected readonly recentSignals = computed(() => this.store.analystSignals().slice(0, 4));
 
   protected readonly formattedEarnings = computed(() =>
     formatToman(this.store.analystMetrics().estimatedEarningsToman),
   );
+
+  protected formatAmount(amount: number): string {
+    return formatToman(amount);
+  }
 
   protected segmentWidthPct(count: number): number {
     const total = this.store.analystMetrics().totalSignals;

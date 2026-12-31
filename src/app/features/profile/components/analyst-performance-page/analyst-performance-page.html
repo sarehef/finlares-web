@@ -1,6 +1,6 @@
 <div class="d-flex flex-column gap-4">
-  <header class="fl-glass-card d-flex flex-column gap-1">
-    <h1 class="ds-type-h3 mb-0">عملکرد و اعتبار تحلیلگر</h1>
+  <header class="fl-portal-header d-flex flex-column gap-1">
+    <h1 class="ds-type-h2 mb-0">عملکرد و اعتبار تحلیلگر</h1>
     <p class="ds-type-body-sm text-body-secondary mb-0">
       خلاصه شفاف شاخص‌های ارزیابی بر اساس کل تاریخچه سیگنال‌های ثبت‌شده.
     </p>
@@ -33,15 +33,63 @@
     </div>
   </section>
 
+  <section class="fl-glass-card d-flex flex-column gap-3" aria-labelledby="perf-qual-title">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <h2 id="perf-qual-title" class="ds-type-h5 mb-0">معیارهای احراز اعتبار و فروش در بازارکده</h2>
+      <span class="fl-meta-tag">
+        {{ store.analystQualification().qualified ? 'تاییدشده برای فروش' : 'در حال تکمیل حدنصاب' }}
+      </span>
+    </div>
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+      @for (gate of store.analystQualification().gates; track gate.id) {
+        <div class="col">
+          <div class="p-3 border rounded h-100 d-flex flex-column gap-1">
+            <span class="ds-type-caption text-body-secondary">{{ gate.label }}</span>
+            <span class="ds-type-h5 mb-0 ds-numeric">{{ gate.currentDisplay }}</span>
+            <span class="ds-type-caption text-body-secondary">
+              {{ gate.met ? '✓ احراز شده' : 'در انتظار' }} · {{ gate.targetDisplay }}
+            </span>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
   <section class="fl-glass-card d-flex flex-column gap-3" aria-labelledby="breakdown-title">
     <h2 id="breakdown-title" class="ds-type-h5 mb-0">تفکیک نتایج سیگنال‌ها</h2>
+
+    @if (store.analystMetrics().activeCount > 0) {
+      <div class="d-flex flex-column gap-2">
+        <div class="d-flex justify-content-between ds-type-body-sm">
+          <span>فعال</span>
+          <span class="ds-numeric">{{ store.analystMetrics().activeCount | faNumber }} ({{ ratioPct(store.analystMetrics().activeCount) | faNumber }}٪)</span>
+        </div>
+        <div
+          class="progress fl-progress-bar"
+          role="progressbar"
+          [attr.aria-valuenow]="ratioPct(store.analystMetrics().activeCount)"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-label="سهم سیگنال‌های فعال"
+        >
+          <div class="progress-bar bg-primary" [style.width.%]="ratioPct(store.analystMetrics().activeCount)"></div>
+        </div>
+      </div>
+    }
 
     <div class="d-flex flex-column gap-2">
       <div class="d-flex justify-content-between ds-type-body-sm">
         <span>موفق</span>
         <span class="ds-numeric">{{ store.analystMetrics().successfulCount | faNumber }} ({{ ratioPct(store.analystMetrics().successfulCount) | faNumber }}٪)</span>
       </div>
-      <div class="progress" style="height: 0.5rem;">
+      <div
+        class="progress fl-progress-bar"
+        role="progressbar"
+        [attr.aria-valuenow]="ratioPct(store.analystMetrics().successfulCount)"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-label="سهم سیگنال‌های موفق"
+      >
         <div class="progress-bar bg-success" [style.width.%]="ratioPct(store.analystMetrics().successfulCount)"></div>
       </div>
     </div>
@@ -51,7 +99,14 @@
         <span>ناموفق</span>
         <span class="ds-numeric">{{ store.analystMetrics().failedCount | faNumber }} ({{ ratioPct(store.analystMetrics().failedCount) | faNumber }}٪)</span>
       </div>
-      <div class="progress" style="height: 0.5rem;">
+      <div
+        class="progress fl-progress-bar"
+        role="progressbar"
+        [attr.aria-valuenow]="ratioPct(store.analystMetrics().failedCount)"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-label="سهم سیگنال‌های ناموفق"
+      >
         <div class="progress-bar bg-danger" [style.width.%]="ratioPct(store.analystMetrics().failedCount)"></div>
       </div>
     </div>
@@ -61,7 +116,14 @@
         <span>اصلاح‌شده</span>
         <span class="ds-numeric">{{ store.analystMetrics().modifiedCount | faNumber }} ({{ ratioPct(store.analystMetrics().modifiedCount) | faNumber }}٪)</span>
       </div>
-      <div class="progress" style="height: 0.5rem;">
+      <div
+        class="progress fl-progress-bar"
+        role="progressbar"
+        [attr.aria-valuenow]="ratioPct(store.analystMetrics().modifiedCount)"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-label="سهم سیگنال‌های اصلاح‌شده"
+      >
         <div class="progress-bar bg-warning" [style.width.%]="ratioPct(store.analystMetrics().modifiedCount)"></div>
       </div>
     </div>
@@ -71,7 +133,14 @@
         <span>لغوشده</span>
         <span class="ds-numeric">{{ store.analystMetrics().canceledCount | faNumber }} ({{ ratioPct(store.analystMetrics().canceledCount) | faNumber }}٪)</span>
       </div>
-      <div class="progress" style="height: 0.5rem;">
+      <div
+        class="progress fl-progress-bar"
+        role="progressbar"
+        [attr.aria-valuenow]="ratioPct(store.analystMetrics().canceledCount)"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-label="سهم سیگنال‌های لغوشده"
+      >
         <div class="progress-bar bg-secondary" [style.width.%]="ratioPct(store.analystMetrics().canceledCount)"></div>
       </div>
     </div>

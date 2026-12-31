@@ -6,6 +6,7 @@ import {
   AccountInfo,
   AnalystMetricsSummary,
   AnalystOwnedSignal,
+  AnalystQualificationSummary,
   COMMON_NAV_SECTION,
   CreateSignalInput,
   FollowedAnalystSummary,
@@ -16,6 +17,7 @@ import {
   SubscriptionInvoice,
   USER_NAV_SECTION,
   computeAnalystMetrics,
+  computeAnalystQualification,
   computeRiskReward,
   formatPersianDateTime,
 } from '../models/profile.model';
@@ -83,6 +85,12 @@ export class ProfileStore {
     computeAnalystMetrics(this.analystSignals(), 9.4, 18_500_000, 84, 342),
   );
 
+  readonly analystQualification = computed<AnalystQualificationSummary>(() =>
+    computeAnalystQualification(this.analystMetrics()),
+  );
+
+  readonly activePlanLabel = signal<string>('پایه');
+
   setRole(nextRole: ProfileRole): void {
     if (this.role() === nextRole) return;
     this.role.set(nextRole);
@@ -144,7 +152,9 @@ export class ProfileStore {
       takeProfitPct: input.takeProfitPct,
       stopLossPct: input.stopLossPct,
       riskReward: computeRiskReward(input.takeProfitPct, input.stopLossPct),
-      status: 'modified',
+      priceToman: input.priceToman,
+      horizonLabel: input.horizonLabel.trim() || 'کوتاه‌مدت (۱ تا ۲ هفته)',
+      status: 'active',
       originalNote: input.originalNote.trim(),
       modificationNote: null,
       createdAtIso: nowIso,

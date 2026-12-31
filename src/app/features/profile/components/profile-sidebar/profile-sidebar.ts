@@ -7,9 +7,11 @@ import { FaNumberPipe } from '../../../../shared/pipes/fa-number-pipe';
 import { ProfileRole } from '../../models/profile.model';
 import { ProfileStore } from '../../services/profile-store';
 
+const COMMON_ROUTES = new Set(['/profile', '/profile/account', '/profile/settings']);
+
 /**
  * Right-side (RTL inline-start) navigation sidebar for `/profile`.
- * Displays account identity, demo role switcher, role-scoped links, and local mode notice.
+ * Applies subtle emerald (investor) vs. indigo (analyst) theme accents via `--fl-portal-*`.
  */
 @Component({
   selector: 'app-profile-sidebar',
@@ -26,7 +28,14 @@ export class ProfileSidebar {
   readonly navigated = output<void>();
 
   protected switchRole(nextRole: ProfileRole): void {
+    if (this.store.role() === nextRole) return;
     this.store.setRole(nextRole);
+
+    const currentPath = this.router.url.split('?')[0]?.split('#')[0] || '/profile';
+    if (!COMMON_ROUTES.has(currentPath)) {
+      void this.router.navigate(['/profile']);
+    }
+    this.navigated.emit();
   }
 
   protected logout(): void {

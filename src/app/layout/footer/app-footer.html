@@ -1,6 +1,6 @@
 <div class="fl-footer__inner">
   <div class="fl-footer__grid">
-    <!-- Top row: 3 columns in RTL (دسترسی سریع · راهنمایی و آموزش · همکاران تجاری) -->
+    <!-- Top row: 3 columns in RTL (دسترسی سریع · راهنمایی و آموزش · اکوسیستم و همراهان) -->
     <div class="row row-cols-1 row-cols-md-3 fl-footer__row d-none d-md-flex">
       <nav class="col fl-footer__col" aria-label="دسترسی سریع">
         <h2 class="fl-footer__heading mb-0">دسترسی سریع</h2>
@@ -24,8 +24,8 @@
         </ul>
       </nav>
 
-      <section class="col fl-footer__col" aria-label="همکاران تجاری">
-        <h2 class="fl-footer__heading mb-0">همکاران تجاری</h2>
+      <section class="col fl-footer__col" aria-label="اکوسیستم و همراهان">
+        <h2 class="fl-footer__heading mb-0">اکوسیستم و همراهان</h2>
         <ul class="fl-partner-list">
           @for (partner of partners; track partner.id) {
             <li class="fl-partner-badge">{{ partner.name }}</li>
@@ -42,8 +42,8 @@
         <div class="fl-footer__brand-intro">
           <strong dir="ltr" lang="en" class="fl-footer__brand">FinLARES</strong>
           <p class="fl-footer__description mb-0">
-            فین‌لارس، پلتفرم تحلیل بازارهای مالی و دسترسی به داده‌های بازار<br class="d-none d-md-inline" />
-            برای تصمیم‌گیری آگاهانه در سرمایه‌گذاری.
+            فین‌لارس، دستیار هوشمند سرمایه‌گذاری مبتنی بر شواهد بازار<br class="d-none d-md-inline" />
+            برای تصمیم‌گیری شفاف، سنجیده و متناسب با ریسک شما.
           </p>
         </div>
         <p class="fl-footer__copyright mb-0">
@@ -57,14 +57,6 @@
           <ul class="fl-footer__contact-list">
             <li class="fl-footer__contact-item">
               <svg class="fl-footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
-              <a class="fl-footer__contact-link" [href]="contactInfo.phoneHref">
-                <bdi dir="ltr">{{ contactInfo.phoneDisplay }}</bdi>
-              </a>
-            </li>
-            <li class="fl-footer__contact-item">
-              <svg class="fl-footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect width="20" height="16" x="2" y="4" rx="2" />
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
@@ -74,10 +66,20 @@
             </li>
             <li class="fl-footer__contact-item">
               <svg class="fl-footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+              </svg>
+              <a class="fl-footer__contact-link" [href]="contactInfo.b2bEmailHref">
+                <bdi dir="ltr" lang="en">{{ contactInfo.b2bEmail }}</bdi>
+              </a>
+            </li>
+            <li class="fl-footer__contact-item">
+              <svg class="fl-footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
-              <span>{{ contactInfo.address }}</span>
+              <span>{{ contactInfo.location }}</span>
             </li>
           </ul>
         </div>
