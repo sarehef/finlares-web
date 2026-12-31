@@ -11,14 +11,8 @@
     </div>
 
     <figure class="fl-pricing__diagram mb-0">
-      <div class="fl-pricing__topology-frame">
-        <img src="assets/images/pricing-engine-topology.svg" alt="چهار کانال تجاری متصل به یک موتور مشترک هوش مالی"
-          width="454" height="123" class="fl-pricing__topology-img" />
-      </div>
-      <figcaption class="fl-pricing__diagram-caption">
-        <span class="fl-pricing__caption-muted">یک موتور مشترک هوش مالی</span>
-        <span class="fl-pricing__caption-accent">۴ کانال تجاری</span>
-      </figcaption>
+      <img src="assets/images/pricing-engine-topology.svg" alt="چهار کانال تجاری متصل به یک موتور مشترک هوش مالی"
+        width="454" height="123" class="fl-pricing__topology-img" />
     </figure>
   </header>
 
@@ -43,17 +37,27 @@
       @for (plan of subscriptionPlans; track plan.id) {
       <div class="col">
         <article class="fl-pricing-card fl-pricing-card--sub h-100"
-          [class.fl-pricing-card--featured]="plan.highlighted">
+          [class.fl-pricing-card--featured]="plan.highlighted"
+          [class.fl-pricing-card--recommended]="plan.recommended">
           <div class="fl-pricing-card__top">
             <div class="fl-pricing-card__term">
               <h3 class="fl-pricing-card__name mb-0">{{ plan.name }}</h3>
               <span class="fl-pricing-card__duration">{{ plan.durationLabel }}</span>
             </div>
 
-            @if (plan.discountBadge) {
-            <span class="fl-pricing-badge fl-pricing-badge--gold">
-              {{ plan.discountBadge }}
-            </span>
+            @if (plan.recommendedBadge || plan.discountBadge) {
+            <div class="fl-pricing-card__badges">
+              @if (plan.recommendedBadge) {
+              <span class="fl-pricing-badge fl-pricing-badge--burgundy">
+                {{ plan.recommendedBadge }}
+              </span>
+              }
+              @if (plan.discountBadge) {
+              <span class="fl-pricing-badge fl-pricing-badge--gold">
+                {{ plan.discountBadge }}
+              </span>
+              }
+            </div>
             }
           </div>
 
@@ -86,7 +90,6 @@
 
           <div class="d-flex flex-column gap-2 mt-auto">
             <button type="button" class="fl-pricing-cta"
-              [class.fl-pricing-cta--primary]="plan.highlighted && !isInCart(plan)"
               [class.fl-pricing-cta--added]="isInCart(plan)"
               [attr.aria-pressed]="isInCart(plan)"
               (click)="togglePlanInCart(plan)">

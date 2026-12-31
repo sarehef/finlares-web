@@ -30,6 +30,8 @@ export class PricingData {
       totalPriceToman: 1_860_000,
       monthlyEquivalentToman: 620_000,
       discountBadge: '۱۰٪ تخفیف',
+      recommendedBadge: 'پیشنهاد شده',
+      recommended: true,
       features: ['ارزیابی ریسک سرمایه‌گذاری', 'دسترسی به تحلیل‌های هوش مالی'],
       ctaLabel: 'شروع ارزیابی ریسک',
       ctaRoute: '/risk-assessment',

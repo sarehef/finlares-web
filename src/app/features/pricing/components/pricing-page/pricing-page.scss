@@ -70,20 +70,12 @@ $muted: #a2adb8;
     flex-shrink: 0;
   }
 
-  &__topology-frame {
-    border-radius: 13px;
-    border: 1px solid $line;
-    background: #0d141b;
-    overflow: hidden;
-  }
-
   &__topology-img {
     display: block;
     inline-size: 100%;
     block-size: auto;
   }
 
-  &__diagram-caption,
   &__signature {
     display: flex;
     flex-wrap: wrap;
@@ -93,10 +85,6 @@ $muted: #a2adb8;
     font-size: 12px;
     font-weight: 500;
     color: $muted;
-  }
-
-  &__caption-accent {
-    color: #79c9c7;
   }
 
   &__section,
@@ -208,11 +196,24 @@ $muted: #a2adb8;
     border-color: rgba(180, 154, 90, 0.4);
   }
 
+  &--recommended {
+    background: ds.color-token("secondary-subtle");
+    border-color: ds.color-token("secondary-border");
+  }
+
   &__top {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: ds.space(2);
+  }
+
+  &__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
   }
 
   &__term,
@@ -393,6 +394,12 @@ $muted: #a2adb8;
     background: rgba(180, 154, 90, 0.13);
     border-color: rgba(180, 154, 90, 0.23);
     color: $gold;
+  }
+
+  &--burgundy {
+    background: rgba(180, 122, 131, 0.16);
+    border-color: ds.color-token("secondary-border");
+    color: ds.color-token("secondary-text");
   }
 
   &--teal {

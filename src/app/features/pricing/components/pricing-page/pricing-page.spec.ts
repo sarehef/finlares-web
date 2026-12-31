@@ -27,6 +27,9 @@ describe('PricingPage', () => {
 
     const topologyImg = compiled.querySelector<HTMLImageElement>('img.fl-pricing__topology-img');
     expect(topologyImg?.getAttribute('src')).toBe('assets/images/pricing-engine-topology.svg');
+    expect(compiled.querySelector('.fl-pricing__topology-frame')).toBeNull();
+    expect(compiled.querySelector('.fl-pricing__diagram-caption')).toBeNull();
+    expect(compiled.textContent).not.toContain('۴ کانال تجاری');
 
     const subCards = compiled.querySelectorAll('.fl-pricing-card--sub');
     expect(subCards.length).toBe(3);
@@ -34,6 +37,10 @@ describe('PricingPage', () => {
     expect(compiled.textContent).toContain('۱٬۸۶۰٬۰۰۰');
     expect(compiled.textContent).toContain('۳٬۵۰۰٬۰۰۰');
     expect(compiled.querySelector('.fl-pricing-card--featured')).toBeTruthy();
+    expect(compiled.querySelector('.fl-pricing-card--recommended')).toBeTruthy();
+    expect(subCards[1].textContent).toContain('۱۰٪ تخفیف');
+    expect(subCards[1].textContent).toContain('پیشنهاد شده');
+    expect(compiled.querySelector('.fl-pricing-cta--primary')).toBeNull();
 
     const channelCards = compiled.querySelectorAll('.fl-pricing-card--channel');
     expect(channelCards.length).toBe(3);
