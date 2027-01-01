@@ -1,10 +1,155 @@
 import { Service } from '@angular/core';
 
-import { EngineCapability, ProductChannel } from '../models/home.model';
+import {
+  EngineCapability,
+  LedgerSampleRow,
+  NarrativeStep,
+  ProductChannel,
+  RiskPreset,
+  SolutionPathway,
+} from '../models/home.model';
 
 /** Route-scoped content provider for shared platform narrative and active product cards. */
 @Service({ autoProvided: false })
 export class HomeContent {
+  readonly narrativeSteps: readonly NarrativeStep[] = [
+    {
+      id: 'step-01',
+      indexLabel: '۰۱ • نقطه شروع',
+      title: 'نمی‌دونی با پولات چیکار کنی؟',
+      description:
+        'وسط این‌همه نوسان قیمت، بین ترس از تورم و ترس از ضرر موندن طبیعی است. قدم اول قبل از خرید و فروش، این است که بدانی کجای راه ایستاده‌ای.',
+      visualId: 'inflation-anchor',
+      accent: 'teal',
+      cardTitle: 'قدرت خرید در گذر زمان',
+      cardSubtitle: 'تورم و نوسان بازار',
+      ctaLabel: 'شروع مسیر',
+      ctaFragment: 'step-02',
+      isHeroTitle: true,
+    },
+    {
+      id: 'step-02',
+      indexLabel: '۰۲ • ریشه دغدغه',
+      title: 'چرا سرمایه‌گذاری‌های قبلی آن‌طور که می‌خواستی پیش نرفت؟',
+      description:
+        'شنیده‌ها، تصمیم‌های لحظه‌ای و دنبال‌کردن پیشنهادهای عمومی، معمولاً به ورود دیرهنگام و ضررهای فرسایشی ختم می‌شود. مشکل لزوماً «بازار» نیست؛ نبودن یک چارچوب روشن برای تصمیم‌گیری است.',
+      visualId: 'past-mistakes',
+      accent: 'sage',
+      cardTitle: 'دو شیوه تصمیم‌گیری',
+      cardSubtitle: 'از واکنش تا تصمیم‌گیری منظم',
+      reversed: true,
+    },
+    {
+      id: 'step-03',
+      indexLabel: '۰۳ • راه‌حل اصلی',
+      title: 'راه‌حل ما حدس‌زدن یک سهم طلایی نیست؛ سبدچینی هوشمند است',
+      description:
+        'فین‌لارس به‌جای تکیه بر تک‌پیشنهادهای پراکنده، داده‌های بازار و اخبار روز را کنار هم می‌گذارد تا تصویری متوازن از دارایی‌ها بسازد و ریسک را در کل سبد پخش کند.',
+      visualId: 'smart-portfolio',
+      accent: 'gold',
+      cardTitle: 'ترکیب یک سبد متوازن',
+      cardSubtitle: 'پخش ریسک بین دارایی‌ها',
+      ctaLabel: 'آشنایی با سبد هوشمند',
+      ctaRoute: '/portfolio',
+    },
+    {
+      id: 'step-04',
+      indexLabel: '۰۴ • تمایز واقعی',
+      title: 'سبد تو نباید کپی سبد دیگران باشد',
+      description:
+        'هدف مالی، افق زمانی و تحمل ریسک هرکس متفاوت است. ما بر اساس شخصیت سرمایه‌گذاری خودت، ترکیب سبد و حدود ریسک را دقیقاً برای تو تنظیم می‌کنیم.',
+      visualId: 'personalization',
+      accent: 'burgundy',
+      cardTitle: 'سبد بر اساس میزان ریسک',
+      cardSubtitle: 'ترکیب پیشنهادی دارایی‌ها',
+      ctaLabel: 'تست ریسک‌سنجی',
+      ctaRoute: '/risk-assessment',
+      reversed: true,
+    },
+    {
+      id: 'step-05',
+      indexLabel: '۰۵ • شفافیت کامل',
+      title: 'قبل از اعتماد، کارنامه واقعی را ببین',
+      description:
+        'همه تحلیل‌ها و پیشنهادها با تاریخ ثبت و نتیجه واقعی (موفق، ناموفق و اصلاح‌شده) نمایش داده می‌شوند تا بدون پنهان‌کاری و با آگاهی کامل تصمیم بگیری.',
+      visualId: 'transparent-ledger',
+      accent: 'burgundy',
+      cardTitle: 'کارنامه پیشنهادها',
+      cardSubtitle: 'تاریخ ثبت و نتیجه',
+      ctaLabel: 'مشاهده بازارکده',
+      ctaRoute: '/analysts',
+    },
+  ];
+
+  readonly riskPresets: readonly RiskPreset[] = [
+    { id: 'low', label: 'کم‌ریسک', bourse: 15, gold: 25, fixedIncome: 60 },
+    { id: 'balanced', label: 'متعادل', bourse: 45, gold: 25, fixedIncome: 30 },
+    { id: 'high', label: 'پرریسک', bourse: 70, gold: 20, fixedIncome: 10 },
+  ];
+
+  readonly ledgerSampleRows: readonly LedgerSampleRow[] = [
+    {
+      id: 'balanced-basket',
+      name: 'سبد متوازن',
+      date: '۱۴۰۳/۰۷/۱۲',
+      outcome: 'success',
+      outcomeLabel: 'موفق',
+    },
+    {
+      id: 'gold-fund',
+      name: 'صندوق طلا',
+      date: '۱۴۰۳/۰۷/۲۰',
+      outcome: 'failed',
+      outcomeLabel: 'ناموفق',
+    },
+    {
+      id: 'equity-basket',
+      name: 'سبد سهام',
+      date: '۱۴۰۳/۰۸/۰۳',
+      outcome: 'adjusted',
+      outcomeLabel: 'اصلاح‌شده',
+    },
+  ];
+
+  readonly solutionPathways: readonly SolutionPathway[] = [
+    {
+      id: 'smart-portfolio',
+      title: 'سبدچینی هوشمند',
+      description: 'استفاده مستقیم از پلتفرم برای ریسک‌سنجی و ساخت سبد اختصاصی.',
+      route: '/risk-assessment',
+      actionLabel: 'شروع ریسک‌سنجی',
+      tint: 'gold',
+      icon: 'portfolio',
+    },
+    {
+      id: 'signal-marketplace',
+      title: 'بازارکده سیگنال',
+      description: 'خرید تکی سیگنال از تحلیلگران مختلف با کارنامه شفاف و امتیاز تناسب با ریسک شما.',
+      route: '/analysts',
+      actionLabel: 'ورود به بازارکده',
+      tint: 'teal',
+      icon: 'signals',
+    },
+    {
+      id: 'enterprise-api',
+      title: 'راهکار سازمانی و API',
+      description: 'اتصال کسب‌وکارها و پلتفرم‌ها (مانند کرسی) به API هوش مالی و پلاگین کپی‌تریدینگ سازمانی.',
+      route: '/b2b',
+      actionLabel: 'درخواست همکاری',
+      tint: 'slate',
+      icon: 'enterprise',
+    },
+    {
+      id: 'copy-trader',
+      title: 'کپی‌تریدر هوشمند',
+      description: 'دنبال‌کردن کنترل‌شده استراتژی‌های منتخب با سقف افت سرمایه و مدیریت ریسک.',
+      route: '/copy-trader',
+      actionLabel: 'مشاهده استراتژی‌ها',
+      tint: 'burgundy',
+      icon: 'copy',
+    },
+  ];
+
   readonly engineCapabilities: readonly EngineCapability[] = [
     {
       id: 'evidence',

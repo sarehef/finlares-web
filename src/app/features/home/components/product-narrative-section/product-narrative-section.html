@@ -1,0 +1,183 @@
+<section class="fl-band fl-narrative" aria-label="آشنایی با فین‌لارس">
+  <!-- Chapters 01–05 with scroll-filling helical coil spine -->
+  <div #narrativeTrack class="fl-narrative__track">
+    <div class="fl-narrative__coil fl-narrative__coil--desktop" aria-hidden="true">
+      <app-narrative-coil [progress]="coilProgress()" />
+    </div>
+    <div class="fl-narrative__coil fl-narrative__coil--mobile" aria-hidden="true">
+      <app-narrative-coil [progress]="coilProgress()" [compact]="true" />
+    </div>
+
+    <div class="fl-narrative__steps">
+      @for (step of content.narrativeSteps; track step.id) {
+        <div
+          [attr.id]="step.id"
+          data-narrative-reveal
+          class="fl-narrative__row"
+          [class.fl-narrative__row--reversed]="step.reversed"
+          [class.is-revealed]="isRevealed(step.id)"
+        >
+          <!-- Story / Copy Column -->
+          <div class="fl-narrative__copy">
+            <div class="fl-narrative__eyebrow" [attr.data-accent]="step.accent">
+              <span class="fl-narrative__eyebrow-rule" aria-hidden="true"></span>
+              <span>{{ step.indexLabel }}</span>
+            </div>
+
+            <h2
+              class="fl-narrative__title mb-0"
+              [class.fl-narrative__title--hero]="step.isHeroTitle"
+            >
+              {{ step.title }}
+            </h2>
+
+            <p class="fl-narrative__desc mb-0">{{ step.description }}</p>
+
+            @if (step.ctaLabel && step.ctaFragment) {
+              <button
+                type="button"
+                class="fl-narrative__cta"
+                [attr.data-accent]="step.accent"
+                (click)="scrollToStep(step.ctaFragment)"
+              >
+                <span>{{ step.ctaLabel }}</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M12.5 8H3.5M7 4.5 3.5 8 7 11.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            } @else if (step.ctaLabel && step.ctaRoute) {
+              <a
+                class="fl-narrative__cta"
+                [attr.data-accent]="step.accent"
+                [routerLink]="step.ctaRoute"
+              >
+                <span>{{ step.ctaLabel }}</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M12.5 8H3.5M7 4.5 3.5 8 7 11.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            }
+          </div>
+
+          <!-- Visual Card Column -->
+          <div class="fl-narrative__media">
+            <app-narrative-visual
+              [visualId]="step.visualId"
+              [title]="step.cardTitle"
+              [subtitle]="step.cardSubtitle"
+              [accent]="step.accent"
+              [riskPresets]="content.riskPresets"
+              [ledgerRows]="content.ledgerSampleRows"
+            />
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Chapter 06: 4 Product Entry Pathways -->
+  <div
+    id="step-06"
+    data-narrative-reveal
+    class="fl-pathways"
+    [class.is-revealed]="isRevealed('step-06')"
+  >
+    <div class="fl-pathways__head">
+      <span class="fl-pathways__eyebrow">۰۶ • از اینجا شروع کن</span>
+      <h2 class="fl-pathways__title mb-0">چطور از فین‌لارس استفاده کنی؟</h2>
+      <p class="fl-pathways__desc mb-0">
+        بسته به اینکه سرمایه‌گذار فردی هستی یا یک مجموعه مالی، از هر مسیری که برایت مناسب‌تر است شروع کن.
+      </p>
+    </div>
+
+    <div class="fl-pathways__stage">
+      <!-- Subtle branching connector SVG behind desktop 2x2 grid -->
+      <svg
+        class="fl-pathways__branches"
+        viewBox="0 0 1040 280"
+        preserveAspectRatio="none"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M520 0 V70 M520 70 C520 120 260 60 260 140 M520 70 C520 120 780 60 780 140" stroke="rgba(180,122,131,0.28)" stroke-width="1.5" />
+        <path d="M260 140 V280 M780 140 V280" stroke="rgba(180,122,131,0.16)" stroke-width="1.2" stroke-dasharray="4 6" />
+      </svg>
+
+      <div class="fl-pathways__grid">
+        @for (item of content.solutionPathways; track item.id) {
+          <a
+            class="fl-pathway-card"
+            [attr.data-tint]="item.tint"
+            [routerLink]="item.route"
+          >
+            <div class="fl-pathway-card__body">
+              <div class="fl-pathway-card__head">
+                <span class="fl-pathway-card__icon" aria-hidden="true">
+                  @switch (item.icon) {
+                    @case ('portfolio') {
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="8" />
+                        <path d="M12 4v8l5.5 3.2" />
+                      </svg>
+                    }
+                    @case ('signals') {
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 17l5-5 4 4 7-8" />
+                        <path d="M15 8h5v5" />
+                      </svg>
+                    }
+                    @case ('enterprise') {
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="4" width="6" height="6" rx="1.2" />
+                        <rect x="14" y="4" width="6" height="6" rx="1.2" />
+                        <rect x="9" y="14" width="6" height="6" rx="1.2" />
+                        <path d="M7 10v2a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-2" />
+                      </svg>
+                    }
+                    @case ('copy') {
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="8" y="8" width="11" height="11" rx="2" />
+                        <path d="M5 16V7a2 2 0 0 1 2-2h9" />
+                      </svg>
+                    }
+                  }
+                </span>
+                <h3 class="fl-pathway-card__title mb-0">{{ item.title }}</h3>
+              </div>
+
+              <p class="fl-pathway-card__desc mb-0">{{ item.description }}</p>
+            </div>
+
+            <span class="fl-pathway-card__action">
+              <span>{{ item.actionLabel }}</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M12.5 8H3.5M7 4.5 3.5 8 7 11.5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom rule matching Figma -->
+  <div class="fl-narrative__end-rule" aria-hidden="true"></div>
+</section>

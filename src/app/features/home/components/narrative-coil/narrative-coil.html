@@ -1,0 +1,53 @@
+<svg
+  class="fl-coil"
+  [class.fl-coil--compact]="compact()"
+  [attr.viewBox]="viewBox()"
+  preserveAspectRatio="none"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <linearGradient [attr.id]="gradientId()" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38A3A5" />
+      <stop offset="38%" stop-color="#65C2C1" />
+      <stop offset="68%" stop-color="#B49A5A" />
+      <stop offset="100%" stop-color="#B47A83" />
+    </linearGradient>
+  </defs>
+
+  <!-- Base unlit track -->
+  <path
+    class="fl-coil__track"
+    [attr.d]="pathData()"
+    pathLength="1"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    vector-effect="non-scaling-stroke"
+  />
+
+  <!-- Soft halo under filled stroke -->
+  <path
+    class="fl-coil__glow"
+    [attr.d]="pathData()"
+    [attr.stroke]="'url(#' + gradientId() + ')'"
+    pathLength="1"
+    stroke-dasharray="1"
+    [attr.stroke-dashoffset]="dashOffset()"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    vector-effect="non-scaling-stroke"
+  />
+
+  <!-- Primary scroll-filling stroke -->
+  <path
+    class="fl-coil__fill"
+    [attr.d]="pathData()"
+    [attr.stroke]="'url(#' + gradientId() + ')'"
+    pathLength="1"
+    stroke-dasharray="1"
+    [attr.stroke-dashoffset]="dashOffset()"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    vector-effect="non-scaling-stroke"
+  />
+</svg>

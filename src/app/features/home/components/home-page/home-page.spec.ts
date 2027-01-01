@@ -13,7 +13,7 @@ describe('HomePage', () => {
     }).compileComponents();
   });
 
-  it('should render only the hero banner and live market price section on the home page', async () => {
+  it('should render the hero banner, live market prices, and 6-chapter product narrative', async () => {
     const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
@@ -34,10 +34,10 @@ describe('HomePage', () => {
     expect(hero?.querySelectorAll('.fl-hero__stage img').length).toBe(4);
     expect(el.querySelector('app-live-price-section')).not.toBeNull();
 
-    expect(el.querySelector('.fl-intro')).toBeNull();
-    expect(el.querySelector('.fl-pipeline')).toBeNull();
-    expect(el.querySelector('.fl-channel-card--active')).toBeNull();
-    expect(el.querySelector('.fl-channel-card--upcoming')).toBeNull();
+    expect(el.querySelector('app-product-narrative-section')).not.toBeNull();
+    expect(el.querySelectorAll('.fl-narrative__row').length).toBe(5);
+    expect(el.querySelectorAll('app-narrative-coil').length).toBe(2);
+    expect(el.querySelectorAll('.fl-pathway-card').length).toBe(4);
     expect(el.querySelector('app-disclaimer-banner')).toBeNull();
   });
 });

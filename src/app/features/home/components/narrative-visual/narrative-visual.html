@@ -1,0 +1,247 @@
+<article class="fl-nv-card" [attr.data-accent]="accent()">
+  <header class="fl-nv-card__head">
+    <div class="fl-nv-card__meta">
+      <h3 class="fl-nv-card__title mb-0">{{ title() }}</h3>
+      <p class="fl-nv-card__subtitle mb-0">{{ subtitle() }}</p>
+    </div>
+    <span class="fl-nv-badge">نمونه</span>
+  </header>
+
+  @switch (visualId()) {
+    @case ('inflation-anchor') {
+      <div class="fl-nv-chart" aria-hidden="true">
+        <svg viewBox="0 0 472 145" class="fl-nv-svg" fill="none">
+          <defs>
+            <linearGradient id="fl-inf-teal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38A3A5" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#38A3A5" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <!-- Subtle grid lines -->
+          <line x1="0" y1="28" x2="472" y2="28" stroke="rgba(230,241,245,0.06)" stroke-dasharray="4 4" />
+          <line x1="0" y1="74" x2="472" y2="74" stroke="rgba(230,241,245,0.06)" stroke-dasharray="4 4" />
+          <line x1="0" y1="120" x2="472" y2="120" stroke="rgba(230,241,245,0.08)" />
+          <!-- Inflation upward curve -->
+          <path
+            d="M 8 118 C 90 108, 165 92, 235 76 C 310 58, 385 38, 464 20 L 464 130 L 8 130 Z"
+            fill="url(#fl-inf-teal)"
+          />
+          <path
+            d="M 8 118 C 90 108, 165 92, 235 76 C 310 58, 385 38, 464 20"
+            stroke="#38A3A5"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+          <!-- Purchasing power erosion curve -->
+          <path
+            d="M 8 52 C 78 66, 130 56, 198 78 C 272 100, 348 94, 464 122"
+            stroke="#B49A5A"
+            stroke-width="2.2"
+            stroke-dasharray="5 5"
+            stroke-linecap="round"
+          />
+          <circle cx="464" cy="20" r="4" fill="#38A3A5" />
+          <circle cx="464" cy="122" r="4" fill="#B49A5A" />
+        </svg>
+      </div>
+      <div class="fl-nv-legend">
+        <span class="fl-nv-legend__item">
+          <span class="fl-nv-dot fl-nv-dot--teal" aria-hidden="true"></span>
+          تورم
+        </span>
+        <span class="fl-nv-legend__item">
+          <span class="fl-nv-dot fl-nv-dot--gold" aria-hidden="true"></span>
+          قدرت خرید
+        </span>
+      </div>
+    }
+
+    @case ('past-mistakes') {
+      <div class="fl-nv-compare">
+        <div class="fl-nv-compare__panel">
+          <svg viewBox="0 0 212 96" class="fl-nv-svg" fill="none" aria-hidden="true">
+            <line x1="8" y1="84" x2="204" y2="84" stroke="rgba(230,241,245,0.08)" />
+            <polyline
+              points="10,62 38,24 68,72 98,32 132,76 164,40 200,66"
+              stroke="#B47A83"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="38" cy="24" r="3" fill="#B47A83" />
+            <circle cx="68" cy="72" r="3" fill="#B47A83" />
+            <circle cx="132" cy="76" r="3" fill="#B47A83" />
+            <circle cx="200" cy="66" r="3" fill="#B47A83" />
+          </svg>
+          <span class="fl-nv-compare__label">تصمیم هیجانی پراکنده</span>
+        </div>
+
+        <div class="fl-nv-compare__panel fl-nv-compare__panel--calm">
+          <svg viewBox="0 0 212 96" class="fl-nv-svg" fill="none" aria-hidden="true">
+            <line x1="8" y1="84" x2="204" y2="84" stroke="rgba(230,241,245,0.08)" />
+            <path
+              d="M 10 74 C 60 66, 110 48, 200 22"
+              stroke="#38A3A5"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <circle cx="10" cy="74" r="3" fill="#38A3A5" />
+            <circle cx="104" cy="48" r="3" fill="#38A3A5" />
+            <circle cx="200" cy="22" r="3.5" fill="#65C2C1" />
+          </svg>
+          <span class="fl-nv-compare__label">چارچوب منظم</span>
+        </div>
+      </div>
+    }
+
+    @case ('smart-portfolio') {
+      <div class="fl-nv-donut-wrap">
+        <div class="fl-nv-donut" role="img" aria-label="توزیع نمونه سبد: بورس ۴۵ درصد، طلا ۲۵ درصد، درآمد ثابت ۳۰ درصد">
+          <svg viewBox="0 0 149 149" fill="none">
+            <circle cx="74.5" cy="74.5" r="56" stroke="rgba(230,241,245,0.08)" stroke-width="18" />
+            <!-- Bourse 45% (circumference ~351.86 -> 158.3) -->
+            <circle
+              cx="74.5"
+              cy="74.5"
+              r="56"
+              stroke="#38A3A5"
+              stroke-width="18"
+              stroke-dasharray="154 352"
+              stroke-dashoffset="0"
+              transform="rotate(-90 74.5 74.5)"
+            />
+            <!-- Gold 25% (~87.9) -->
+            <circle
+              cx="74.5"
+              cy="74.5"
+              r="56"
+              stroke="#B49A5A"
+              stroke-width="18"
+              stroke-dasharray="84 352"
+              stroke-dashoffset="-158"
+              transform="rotate(-90 74.5 74.5)"
+            />
+            <!-- Fixed Income 30% (~105.5) -->
+            <circle
+              cx="74.5"
+              cy="74.5"
+              r="56"
+              stroke="#70869A"
+              stroke-width="18"
+              stroke-dasharray="102 352"
+              stroke-dashoffset="-246"
+              transform="rotate(-90 74.5 74.5)"
+            />
+          </svg>
+          <span class="fl-nv-donut__center">سبد</span>
+        </div>
+
+        <ul class="fl-nv-alloc-list mb-0 list-unstyled">
+          <li class="fl-nv-alloc-list__row">
+            <span class="fl-nv-legend__item">
+              <span class="fl-nv-dot fl-nv-dot--teal" aria-hidden="true"></span>
+              بورس
+            </span>
+            <span class="fl-nv-alloc-list__val">۴۵٪</span>
+          </li>
+          <li class="fl-nv-alloc-list__row">
+            <span class="fl-nv-legend__item">
+              <span class="fl-nv-dot fl-nv-dot--gold" aria-hidden="true"></span>
+              طلا
+            </span>
+            <span class="fl-nv-alloc-list__val">۲۵٪</span>
+          </li>
+          <li class="fl-nv-alloc-list__row">
+            <span class="fl-nv-legend__item">
+              <span class="fl-nv-dot fl-nv-dot--slate" aria-hidden="true"></span>
+              درآمد ثابت
+            </span>
+            <span class="fl-nv-alloc-list__val">۳۰٪</span>
+          </li>
+        </ul>
+      </div>
+    }
+
+    @case ('personalization') {
+      <div class="fl-nv-risk">
+        <div class="fl-nv-segmented" role="tablist" aria-label="انتخاب میزان ریسک">
+          @for (preset of riskPresets(); track preset.id) {
+            <button
+              type="button"
+              role="tab"
+              class="fl-nv-segmented__btn"
+              [class.is-active]="selectedRiskId() === preset.id"
+              [attr.aria-selected]="selectedRiskId() === preset.id"
+              (click)="selectRisk(preset.id)"
+            >
+              {{ preset.label }}
+            </button>
+          }
+        </div>
+
+        <div class="fl-nv-bars" aria-live="polite">
+          <div class="fl-nv-bar-row">
+            <div class="fl-nv-bar-row__meta">
+              <span>بورس</span>
+              <span class="fl-nv-bar-row__val">{{ formatPercent(activePreset().bourse) }}</span>
+            </div>
+            <div class="fl-nv-bar-track">
+              <span
+                class="fl-nv-bar-fill fl-nv-bar-fill--teal"
+                [style.inline-size.%]="activePreset().bourse"
+              ></span>
+            </div>
+          </div>
+
+          <div class="fl-nv-bar-row">
+            <div class="fl-nv-bar-row__meta">
+              <span>طلا</span>
+              <span class="fl-nv-bar-row__val">{{ formatPercent(activePreset().gold) }}</span>
+            </div>
+            <div class="fl-nv-bar-track">
+              <span
+                class="fl-nv-bar-fill fl-nv-bar-fill--gold"
+                [style.inline-size.%]="activePreset().gold"
+              ></span>
+            </div>
+          </div>
+
+          <div class="fl-nv-bar-row">
+            <div class="fl-nv-bar-row__meta">
+              <span>درآمد ثابت</span>
+              <span class="fl-nv-bar-row__val">{{ formatPercent(activePreset().fixedIncome) }}</span>
+            </div>
+            <div class="fl-nv-bar-track">
+              <span
+                class="fl-nv-bar-fill fl-nv-bar-fill--slate"
+                [style.inline-size.%]="activePreset().fixedIncome"
+              ></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    @case ('transparent-ledger') {
+      <div class="fl-nv-ledger" role="table" aria-label="نمونه کارنامه پیشنهادها">
+        <div class="fl-nv-ledger__row fl-nv-ledger__row--head" role="row">
+          <span role="columnheader">پیشنهاد</span>
+          <span role="columnheader">تاریخ ثبت</span>
+          <span role="columnheader" class="text-end">نتیجه</span>
+        </div>
+
+        @for (row of ledgerRows(); track row.id) {
+          <div class="fl-nv-ledger__row" role="row">
+            <span role="cell" class="fl-nv-ledger__name">{{ row.name }}</span>
+            <span role="cell" class="fl-nv-ledger__date">{{ row.date }}</span>
+            <span role="cell" class="text-end">
+              <span class="fl-nv-outcome" [attr.data-outcome]="row.outcome">
+                {{ row.outcomeLabel }}
+              </span>
+            </span>
+          </div>
+        }
+      </div>
+    }
+  }
+</article>
